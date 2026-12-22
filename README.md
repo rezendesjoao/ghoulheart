@@ -1,0 +1,66 @@
+# Tokyo Ghoul × Daggerheart
+
+Módulo do Foundry VTT com o homebrew de Tokyo Ghoul para o sistema [Daggerheart](https://github.com/Foundryborne/daggerheart), em português.
+
+Feito e testado no **Foundry 14.371** com o **Daggerheart 2.13.6**.
+
+## Instalar
+
+No Foundry, abra **Instalar Módulo** e cole este endereço no campo do manifesto:
+
+```
+https://github.com/rezendesjoao/tokyo-ghoul-dh/releases/latest/download/module.json
+```
+
+Depois entre no mundo e ligue o módulo em **Gerenciar Módulos**. Na primeira vez, ele pergunta ao mestre se quer copiar os diários para a barra lateral.
+
+## O que vem
+
+Tudo fica na pasta **Tokyo Ghoul × Daggerheart** da aba de compêndios.
+
+| Compêndio | Quem vê | O que tem |
+|---|---|---|
+| Personagem | Todos | 4 classes Kagune, 116 Fundações, Especializações e Maestrias, o Ghoul e 9 variantes, Meio-Humano, 9 comunidades, 27 cartas do domínio Kagune, Pele de Ghoul |
+| Itens e Peças Únicas | Todos | 17 consumíveis e 10 peças únicas |
+| Quinques e Arsenal | Mestre | 15 Quinques, 9 truques de oficina e o arsenal da Comissão |
+| Adversários | Mestre | 39 adversários, do recruta ao Colosso do Subsolo |
+| Ambientes | Mestre | 13 ambientes |
+| Diários dos Jogadores | Todos | Manual, classes, domínio, Kakuja e itens |
+| Diários do Mestre | Mestre | Mundo, Quinques, bestiário e caderno do mestre |
+
+## Criar um personagem
+
+Use o assistente do próprio sistema: o botão **Criar personagem**, no alto de uma ficha vazia. Com o módulo ligado, ele mostra só:
+
+- as classes **Ukaku, Koukaku, Rinkaku e Bikaku**, cada uma com seus dois Atributos do Kagune;
+- o **Ghoul** e suas 9 variantes;
+- as **9 comunidades** da cidade;
+- as cartas do domínio **Kagune** e do outro domínio da classe (Graça, Valor, Lâmina ou Falange, que são as oficiais do sistema).
+
+A Pele de Ghoul já entra como armadura. Ao terminar, abre a janela **Escolhas do Kagune**, para as Fundações. Ela sabe quantas a sua variante dá.
+
+## Subir de nível
+
+A janela de avanço ganha a opção **Evoluir o Kagune**, uma vez por patamar. Ao salvar, o módulo troca a Pele de Ghoul pela do patamar novo e abre as escolhas que chegaram: Especialização no nível 2, Maestria e o Despertar da variante no nível 5.
+
+A janela também fica no menu do alto da ficha.
+
+## Configurações
+
+| Opção | O que faz |
+|---|---|
+| Só opções de Tokyo Ghoul na criação de personagem | Ligada de fábrica. Desligue em mesas mistas: as opções oficiais e o Meio-Humano voltam a aparecer. |
+| Abrir as escolhas do Kagune sozinho | Por jogador. Desligada, a janela só abre pelo menu da ficha. |
+| Importar os diários | Copia os 10 diários para a aba Diários, com pasta e permissões. Rodar de novo atualiza o texto e não duplica. |
+
+## O que fica com você
+
+- **Uma vez por cena:** o sistema não conta esse limite. O texto avisa.
+- **Contadores** (Cristais, Placas, Tentáculos, Fome, Travas) ficam na linha da habilidade. No Pêndulo, 0 é Guarda e 1 é Bote.
+- **Bônus opcionais**, como a Rajada, aparecem na janela da rolagem para marcar.
+- **Exposição, Dossiê, Laços, Peso e Fator RC** não têm campo na ficha. As regras estão nos diários.
+- **Kakuja, Quimera e mutações** estão só nos diários.
+
+## Aviso
+
+Conteúdo de fã, gratuito e não oficial. Tokyo Ghoul é de Sui Ishida e da Shueisha. Daggerheart é da Darrington Press. Este módulo não é afiliado a nenhum deles nem endossado por eles.

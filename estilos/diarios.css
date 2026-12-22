@@ -1,0 +1,829 @@
+/* ============================================================
+   Tokyo Ghoul × Daggerheart — Manual do Predador
+   Tema escopado para journals do Foundry VTT.
+   Tudo vive dentro de .tg-codex para não vazar na interface.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+.tg-codex{
+  --ink:#ede2d3;--ink-soft:#b8a690;--ink-dim:#7d6a55;
+  --bg-void:#050202;--bg-deep:#0d0707;--bg-pane:#150b0a;--bg-card:#1c1010;
+  --blood:#7c1d1d;--blood-bright:#c41e3a;--blood-glow:#ff3340;
+  --blood-soft:rgba(196,30,58,.12);
+  --gold:#a8801f;--bone:#d4c9b5;--steel:#2a1f1f;--line:#3d1f1f;
+  --shadow:rgba(0,0,0,.6);
+
+  font-family:'Spectral',serif;
+  color:var(--ink);
+  line-height:1.65;
+  background:
+    radial-gradient(circle at 12% 5%, rgba(196,30,58,.12) 0, transparent 45%),
+    radial-gradient(circle at 90% 95%, rgba(124,29,29,.14) 0, transparent 50%),
+    var(--bg-void);
+  padding:24px 22px 40px;
+  border-radius:8px;
+  position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* textura diagonal sutil */
+.tg-codex::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;
+  background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(196,30,58,.012) 4px 5px);
+  mix-blend-mode:overlay;z-index:0;
+}
+.tg-codex > *{position:relative;z-index:1}
+
+/* ---- reset leve só dentro do codex ---- */
+.tg-codex *{box-sizing:border-box}
+
+/* ---------- TOP BAR ---------- */
+.tg-codex .topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;margin-bottom:32px;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);border-radius:10px;
+}
+.tg-codex .topbar a{
+  text-decoration:none;color:var(--ink-soft);
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;transition:color .2s;
+}
+.tg-codex .topbar a:hover{color:var(--blood-glow)}
+.tg-codex .topbar .chapter{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.78rem;letter-spacing:.3em;
+  color:var(--blood-bright);text-transform:uppercase;
+}
+
+/* ---------- HERO ---------- */
+.tg-codex .page-hero{text-align:center;margin-bottom:50px;padding:20px 0}
+.tg-codex .page-hero .kick{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.4em;
+  text-transform:uppercase;color:var(--blood-glow);margin-bottom:10px;
+}
+.tg-codex .page-hero h1{
+  font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2rem,5vw,3.4rem);
+  letter-spacing:.04em;line-height:1;margin-bottom:14px;border:0;
+  background:linear-gradient(180deg,#fbe6c2 0%,#ffe0e0 30%,#c41e3a 70%,#5a0808 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tg-codex .page-hero .sub{font-style:italic;color:var(--ink-soft);font-size:1.02rem}
+
+/* ---------- SEÇÕES ---------- */
+.tg-codex section.part{margin-bottom:55px;position:relative}
+.tg-codex section.part > .part-head{
+  display:flex;align-items:baseline;gap:16px;margin-bottom:20px;
+  border-bottom:1px solid var(--line);padding-bottom:14px;
+}
+.tg-codex section.part .part-num{
+  font-family:'Cinzel',serif;font-weight:900;font-size:2.2rem;
+  color:var(--blood-bright);line-height:1;
+  text-shadow:0 0 18px rgba(196,30,58,.4);
+}
+.tg-codex section.part h2{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.6rem;
+  color:var(--ink);letter-spacing:.03em;border:0;
+}
+.tg-codex section.part h2 .sub{
+  display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+  letter-spacing:.3em;color:var(--ink-dim);text-transform:uppercase;
+  font-weight:400;margin-top:4px;
+}
+
+.tg-codex h3{
+  font-family:'Cinzel',serif;font-weight:600;font-size:1.15rem;
+  color:var(--blood-bright);margin:30px 0 14px;letter-spacing:.04em;
+  border-left:3px solid var(--blood);padding-left:12px;border-bottom:0;
+}
+.tg-codex h4{
+  font-family:'Cinzel',serif;font-weight:600;font-size:1rem;
+  color:var(--ink);margin:18px 0 8px;letter-spacing:.02em;border:0;
+}
+
+.tg-codex p{margin-bottom:12px;color:var(--ink-soft);font-size:1.02rem}
+.tg-codex p strong, .tg-codex li strong{color:var(--ink);font-weight:600}
+.tg-codex em{color:var(--ink);font-style:italic}
+
+.tg-codex ul,.tg-codex ol{margin:10px 0 14px 22px;color:var(--ink-soft)}
+.tg-codex ul li,.tg-codex ol li{margin-bottom:6px;font-size:.97rem}
+.tg-codex ul li::marker{color:var(--blood-bright)}
+
+.tg-codex blockquote{
+  margin:16px 0;padding:14px 18px 14px 22px;
+  background:rgba(124,29,29,.08);border-left:3px solid var(--blood-bright);
+  border-radius:0 6px 6px 0;font-style:italic;color:var(--ink);
+}
+.tg-codex blockquote .source{
+  display:block;font-style:normal;font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;letter-spacing:.2em;color:var(--blood-bright);
+  text-transform:uppercase;margin-top:8px;
+}
+
+/* ---------- CARD ---------- */
+.tg-codex .card{
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);border-radius:10px;padding:20px 22px;
+  margin:18px 0;position:relative;
+  box-shadow:0 12px 28px -14px var(--shadow);
+}
+.tg-codex .card::before{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(196,30,58,.1);
+  border-radius:6px;pointer-events:none;
+}
+.tg-codex .card-title{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.1rem;
+  color:var(--blood-bright);margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+.tg-codex .card-title .glyph{color:var(--gold);font-size:.9rem}
+
+/* ---------- TABELA ---------- */
+.tg-codex table{
+  width:100%;border-collapse:collapse;margin:14px 0;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;
+}
+.tg-codex th{
+  background:linear-gradient(180deg,#2a0e0e,#1a0707);
+  font-family:'Cinzel',serif;font-weight:600;font-size:.82rem;
+  color:var(--blood-bright);letter-spacing:.08em;text-transform:uppercase;
+  padding:11px 12px;text-align:left;border-bottom:2px solid var(--blood);
+}
+.tg-codex td{
+  padding:10px 12px;font-size:.92rem;color:var(--ink-soft);
+  border-bottom:1px solid rgba(61,31,31,.5);
+}
+.tg-codex tr:last-child td{border-bottom:0}
+.tg-codex td:first-child{color:var(--ink);font-weight:500}
+.tg-codex td strong{color:var(--blood-bright)}
+
+/* ---------- CHIP ---------- */
+.tg-codex .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.tg-codex .chip{
+  display:inline-flex;gap:6px;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;
+  background:rgba(196,30,58,.1);border:1px solid rgba(196,30,58,.35);
+  border-radius:5px;padding:5px 10px;color:var(--ink);
+}
+.tg-codex .chip .lab{font-weight:500;opacity:.7;text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;color:var(--ink-soft)}
+.tg-codex .chip .val{font-weight:600;font-size:.82rem;color:var(--blood-glow)}
+
+/* ---------- DIVISOR ---------- */
+.tg-codex .divider{
+  height:0;border:0;border-top:1px solid var(--gold);
+  margin:32px auto;opacity:.5;max-width:80%;position:relative;
+}
+.tg-codex .divider::after{
+  content:"◆";position:absolute;left:50%;top:-10px;transform:translateX(-50%);
+  background:var(--bg-void);color:var(--blood-bright);font-size:.85rem;padding:0 10px;
+}
+
+/* ---------- VARIANTE ---------- */
+.tg-codex .variant{
+  margin:14px 0;padding:16px 20px;
+  background:linear-gradient(180deg,var(--bg-card),#0e0606);
+  border:1px solid var(--line);border-radius:8px;position:relative;
+  border-left:4px solid var(--blood);
+}
+.tg-codex .variant h4{color:var(--blood-glow);margin:0 0 6px;font-size:1.1rem}
+.tg-codex .variant .feat-name{
+  font-family:'Cinzel',serif;font-weight:700;color:var(--ink);
+  font-size:.95rem;margin-top:10px;display:block;
+}
+.tg-codex .variant .feat-name::before{content:"❖ ";color:var(--blood-bright)}
+
+/* ---------- HUNGER METER ---------- */
+.tg-codex .hunger-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.tg-codex .stage{
+  padding:14px 12px;text-align:center;border-radius:8px;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);position:relative;
+}
+.tg-codex .stage .num{
+  font-family:'Cinzel',serif;font-weight:900;font-size:1.8rem;
+  line-height:1;display:block;margin-bottom:6px;
+}
+.tg-codex .stage .nome{
+  font-family:'Cinzel',serif;font-weight:600;font-size:.8rem;
+  letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:8px;
+}
+.tg-codex .stage .efeito{font-size:.78rem;color:var(--ink-soft);line-height:1.4}
+.tg-codex .stage.s0 .num{color:#6a9a6a} .tg-codex .stage.s0 .nome{color:#8ab28a}
+.tg-codex .stage.s1 .num{color:#c9a13a} .tg-codex .stage.s1 .nome{color:#d8b65a}
+.tg-codex .stage.s2 .num{color:var(--blood-glow)} .tg-codex .stage.s2 .nome{color:var(--blood-bright)}
+.tg-codex .stage.s3 .num{color:#ff5555;text-shadow:0 0 14px rgba(255,51,64,.5)} .tg-codex .stage.s3 .nome{color:#ff7077}
+.tg-codex .stage.s3{border-color:var(--blood-bright);box-shadow:0 0 22px rgba(196,30,58,.15)}
+
+/* ---------- TOC ---------- */
+.tg-codex .toc{
+  padding:16px;background:rgba(13,7,7,.85);
+  border:1px solid var(--line);border-radius:8px;margin-bottom:24px;
+}
+.tg-codex .toc h5{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--blood-bright);margin-bottom:10px;
+}
+.tg-codex .toc ul{margin:0;list-style:none;padding:0}
+.tg-codex .toc li{margin:0;font-size:.85rem}
+.tg-codex .toc a{
+  display:block;padding:4px 0;color:var(--ink-soft);text-decoration:none;
+  border-left:2px solid transparent;padding-left:8px;transition:.2s;
+}
+.tg-codex .toc a:hover{color:var(--blood-glow);border-left-color:var(--blood-bright)}
+
+/* ---------- FOOTER ---------- */
+.tg-codex footer.foot{
+  text-align:center;margin-top:50px;padding-top:24px;
+  border-top:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;
+  color:var(--ink-dim);text-transform:uppercase;
+}
+.tg-codex footer.foot .glyph{color:var(--blood-bright);margin:0 8px}
+
+/* ============================================================
+   COMPONENTES KAGUNE — classes, stats, características
+   ============================================================ */
+
+/* ---------- KCLASS (banner + body por tipo) ---------- */
+.tg-codex .kclass{margin:0 0 40px;scroll-margin-top:20px}
+.tg-codex .kclass-banner{
+  padding:24px 24px 22px;border-radius:14px 14px 0 0;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a0a0a 0%,#0d0505 80%);
+  border:1px solid var(--line);border-bottom:0;
+}
+.tg-codex .kclass-banner::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+}
+.tg-codex .kclass.k-ukaku .kclass-banner::before{background:linear-gradient(90deg,transparent,#ff8a4a,transparent)}
+.tg-codex .kclass.k-koukaku .kclass-banner::before{background:linear-gradient(90deg,transparent,#8a9aa6,transparent)}
+.tg-codex .kclass.k-rinkaku .kclass-banner::before{background:linear-gradient(90deg,transparent,#ff3340,transparent)}
+.tg-codex .kclass.k-bikaku .kclass-banner::before{background:linear-gradient(90deg,transparent,#c9a13a,transparent)}
+.tg-codex .kclass-body{
+  padding:24px;border-radius:0 0 14px 14px;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);border-top:0;
+}
+
+/* ---------- STATS STRIP (atributos da classe) — pills verticais ---------- */
+.tg-codex .stats-strip{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin:0 0 24px;
+  padding:16px;
+  background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.25));
+  border-radius:10px;
+  border:1px solid var(--line);
+  position:relative;
+}
+.tg-codex .stats-strip::before{
+  content:"ATRIBUTOS";
+  position:absolute;top:-8px;left:14px;
+  background:var(--bg-void);padding:0 8px;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;
+  letter-spacing:.3em;color:var(--blood-bright);font-weight:700;
+}
+.tg-codex .stat-pill{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start;
+  gap:4px;
+  padding:10px 14px;
+  background:linear-gradient(180deg,rgba(196,30,58,.14),rgba(124,29,29,.04));
+  border:1px solid rgba(196,30,58,.3);
+  border-left:3px solid var(--blood-bright);
+  border-radius:6px;
+  position:relative;
+  min-height:58px;
+  justify-content:center;
+  transition:border-color .2s,box-shadow .2s;
+}
+.tg-codex .stat-pill:hover{
+  border-color:var(--blood-bright);
+  box-shadow:0 0 14px rgba(196,30,58,.18);
+}
+.tg-codex .stat-pill .lab{
+  display:block !important;
+  font-family:'JetBrains Mono',monospace !important;
+  font-size:.62rem !important;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--blood-glow) !important;
+  font-weight:700;
+  opacity:.9;
+  margin:0;padding:0;line-height:1.1;
+}
+.tg-codex .stat-pill .val{
+  display:block !important;
+  font-family:'Cinzel',serif !important;
+  font-size:1rem !important;
+  color:var(--ink) !important;
+  font-weight:700;
+  letter-spacing:.02em;
+  line-height:1.25;
+  margin:0;padding:0;
+}
+
+/* ---------- HOPE FEATURE (característica de esperança) ---------- */
+.tg-codex .hope-feat{
+  margin:0 0 24px;padding:16px 18px;
+  background:linear-gradient(135deg,rgba(196,30,58,.12),rgba(124,29,29,.04));
+  border:1px solid rgba(196,30,58,.4);border-radius:8px;
+  border-left:4px solid var(--blood-glow);
+}
+.tg-codex .hope-feat .label{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--blood-glow);margin-bottom:6px;display:block;
+}
+.tg-codex .hope-feat .name{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.15rem;
+  color:var(--ink);margin-bottom:8px;display:block;
+}
+.tg-codex .hope-feat .desc{
+  font-size:.95rem;color:var(--ink-soft);line-height:1.55;display:block;
+}
+
+/* ---------- FEAT GROUP / LIST / ITEM ---------- */
+.tg-codex .feat-group{margin:0 0 28px}
+.tg-codex .feat-group h3{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.9rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--blood-bright);padding:8px 14px;
+  background:linear-gradient(90deg,rgba(124,29,29,.3),transparent);
+  border-left:4px solid var(--blood-bright);margin:0 0 14px;border-bottom:0;
+}
+.tg-codex .feat-group h3 .count{
+  color:var(--ink-dim);font-size:.72rem;margin-left:10px;
+  letter-spacing:.15em;font-weight:400;
+}
+.tg-codex .feat-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;
+}
+.tg-codex .feat-item{
+  padding:13px 16px;border-radius:7px;
+  background:linear-gradient(135deg,var(--bg-card),#0e0606);
+  border:1px solid var(--line);position:relative;
+}
+.tg-codex .feat-item .num{
+  position:absolute;top:8px;right:12px;
+  font-family:'Cinzel',serif;font-weight:900;font-size:1rem;
+  color:var(--blood-bright);opacity:.5;line-height:1;
+}
+.tg-codex .feat-item .name{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1rem;
+  color:var(--ink);margin-bottom:5px;padding-right:24px;display:block;
+}
+.tg-codex .feat-item .desc{
+  font-size:.86rem;color:var(--ink-soft);line-height:1.55;display:block;
+}
+.tg-codex .feat-item .desc em{color:var(--blood-glow);font-style:italic}
+.tg-codex .feat-item .desc strong{color:var(--ink)}
+.tg-codex .feat-item.spec{border-left:3px solid var(--gold)}
+.tg-codex .feat-item.spec .num{color:var(--gold)}
+.tg-codex .feat-item.mastery{
+  border-left:3px solid var(--blood-glow);
+  background:linear-gradient(135deg,#1f0808,#0e0303);
+}
+.tg-codex .feat-item.mastery .num{color:var(--blood-glow)}
+
+/* ---------- TRIÂNGULO DE VANTAGENS ---------- */
+.tg-codex .triangle-section{
+  margin:24px 0;padding:26px 24px;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);border-radius:14px;text-align:center;
+}
+.tg-codex .triangle-section h3{
+  font-family:'Cinzel',serif;font-weight:700;color:var(--blood-bright);
+  font-size:1.1rem;letter-spacing:.18em;text-transform:uppercase;
+  margin:0 0 22px;border:0;padding:0;
+}
+.tg-codex .triangle-diagram{
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:10px;
+}
+.tg-codex .tri-node{
+  padding:10px 16px;border-radius:8px;border:1px solid var(--line);
+  background:#1a0d0d;font-family:'Cinzel',serif;font-weight:700;
+  letter-spacing:.05em;font-size:.95rem;
+}
+.tg-codex .tri-node.ukaku{color:#ff8a4a;border-color:#ff8a4a}
+.tg-codex .tri-node.koukaku{color:#8a9aa6;border-color:#8a9aa6}
+.tg-codex .tri-node.rinkaku{color:#ff3340;border-color:#ff3340;box-shadow:0 0 12px rgba(255,51,64,.2)}
+.tg-codex .tri-node.bikaku{color:#c9a13a;border-color:#c9a13a}
+.tg-codex .tri-arrow{
+  color:var(--blood-bright);font-size:1.2rem;opacity:.7;font-family:'Cinzel',serif;
+}
+.tg-codex .triangle-section .rule{
+  margin-top:18px;font-size:.92rem;color:var(--ink-soft);line-height:1.6;
+}
+.tg-codex .triangle-section .rule strong{color:var(--blood-glow)}
+
+/* ============================================================
+   MUNDO — Distritos, Facções, Avaliação de Ameaça
+   ============================================================ */
+
+/* ---------- DISTRITOS ---------- */
+.tg-codex .districts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;margin:16px 0;
+}
+.tg-codex .district{
+  padding:16px 18px;border-radius:10px;position:relative;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);
+  box-shadow:0 10px 22px -14px var(--shadow);
+}
+.tg-codex .district .name{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;
+  color:var(--blood-bright);margin-bottom:4px;letter-spacing:.02em;display:block;
+}
+.tg-codex .district .tag{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);
+  margin-bottom:10px;display:block;
+}
+.tg-codex .district .row{margin-bottom:5px;font-size:.86rem;color:var(--ink-soft)}
+.tg-codex .district .row b{
+  color:var(--ink);font-weight:600;font-family:'Cinzel',serif;
+  font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;margin-right:6px;
+}
+.tg-codex .district.risk-low{border-left:3px solid #6a9a6a}
+.tg-codex .district.risk-med{border-left:3px solid var(--gold)}
+.tg-codex .district.risk-high{border-left:3px solid var(--blood-bright)}
+.tg-codex .district.risk-extreme{
+  border-left:3px solid var(--blood-glow);
+  box-shadow:0 10px 22px -14px var(--shadow),0 0 18px rgba(196,30,58,.12);
+}
+
+/* ---------- FACÇÕES ---------- */
+.tg-codex .factions{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:12px;margin:14px 0;
+}
+.tg-codex .faction{
+  padding:14px 16px;border-radius:8px;
+  background:linear-gradient(135deg,#1a0a0a 0%,#0d0505 80%);
+  border:1px solid var(--line);
+}
+.tg-codex .faction h4{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1rem;
+  color:var(--ink);margin:0 0 4px;border:0;
+}
+.tg-codex .faction h4::before{content:"▼ ";color:var(--blood-bright);font-size:.85rem}
+.tg-codex .faction .pos{
+  font-family:'JetBrains Mono',monospace;font-size:.64rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--blood-glow);
+  margin-bottom:8px;display:block;
+}
+.tg-codex .faction .desc{
+  font-size:.84rem;color:var(--ink-soft);line-height:1.55;display:block;
+}
+
+/* ---------- AVALIAÇÃO DE AMEAÇA ---------- */
+.tg-codex .threat-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin:18px 0;
+}
+.tg-codex .threat{
+  padding:16px 12px;text-align:center;border-radius:10px;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);position:relative;
+}
+.tg-codex .threat .rank{
+  font-family:'Cinzel',serif;font-weight:900;font-size:2rem;line-height:1;
+  display:block;margin-bottom:6px;letter-spacing:.05em;
+}
+.tg-codex .threat .pat{
+  font-family:'JetBrains Mono',monospace;font-size:.66rem;
+  letter-spacing:.18em;color:var(--ink-dim);text-transform:uppercase;
+  margin-bottom:10px;display:block;
+}
+.tg-codex .threat .desc{font-size:.78rem;color:var(--ink-soft);line-height:1.4;display:block}
+.tg-codex .threat.t-c .rank{color:#8aa68a} .tg-codex .threat.t-c{border-left:3px solid #6a9a6a}
+.tg-codex .threat.t-b .rank{color:#c9c25a} .tg-codex .threat.t-b{border-left:3px solid #c9a13a}
+.tg-codex .threat.t-a .rank{color:#c97a3a} .tg-codex .threat.t-a{border-left:3px solid #c9612e}
+.tg-codex .threat.t-s .rank{color:var(--blood-bright)} .tg-codex .threat.t-s{border-left:3px solid var(--blood-bright)}
+.tg-codex .threat.t-ss .rank{color:var(--blood-glow);text-shadow:0 0 12px rgba(255,51,64,.5)}
+.tg-codex .threat.t-ss{border-left:3px solid var(--blood-glow)}
+.tg-codex .threat.t-sss .rank{color:#ff6680;text-shadow:0 0 18px rgba(255,80,100,.7)}
+.tg-codex .threat.t-sss{
+  border-left:3px solid #ff5070;
+  box-shadow:0 0 28px rgba(196,30,58,.18);
+  background:linear-gradient(180deg,#250a0a,#0d0505);
+}
+
+/* ============================================================
+   BESTIÁRIO — Statblock cards
+   ============================================================ */
+
+.tg-codex .blocks{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px;
+}
+.tg-codex .statblock{
+  position:relative;color:var(--ink);
+  background:
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(196,30,58,.025) 28px 29px),
+    linear-gradient(180deg,#1a0d0d,#0f0606);
+  border:1px solid #3d1f1f;border-radius:12px;
+  padding:0 0 22px;overflow:hidden;
+  box-shadow:0 18px 46px -16px #000, inset 0 0 60px rgba(124,29,29,.08);
+}
+.tg-codex .statblock::before{
+  content:"";position:absolute;inset:6px;
+  border:1px solid rgba(196,30,58,.18);border-radius:8px;pointer-events:none;
+}
+.tg-codex .sb-head{
+  background:linear-gradient(180deg,var(--blood),#4a0d0d);
+  color:#f6e7cf;padding:18px 22px 14px;position:relative;
+  border-bottom:3px solid var(--gold);
+}
+.tg-codex .sb-name{
+  font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.2rem,2.2vw,1.55rem);
+  letter-spacing:.02em;line-height:1.05;text-shadow:0 2px 3px rgba(0,0,0,.5);
+  color:#f6e7cf;
+}
+.tg-codex .sb-tier{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:#f4c886;margin-top:6px;
+}
+.tg-codex .sb-rate{
+  position:absolute;top:14px;right:18px;
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:900;font-size:1rem;
+  color:#fff;letter-spacing:.05em;
+  box-shadow:0 0 16px rgba(255,80,100,.5),inset 0 0 10px rgba(0,0,0,.4);
+  border:2px solid #ffe0e0;
+}
+.tg-codex .sb-rate.r-c{background:radial-gradient(circle at 35% 30%,#8aa68a,#3a5a3a)}
+.tg-codex .sb-rate.r-b{background:radial-gradient(circle at 35% 30%,#c9c25a,#7a6a1a)}
+.tg-codex .sb-rate.r-a{background:radial-gradient(circle at 35% 30%,#c97a3a,#6a3010)}
+.tg-codex .sb-rate.r-s{background:radial-gradient(circle at 35% 30%,var(--blood-bright),#5a0808)}
+.tg-codex .sb-rate.r-ss{
+  background:radial-gradient(circle at 35% 30%,#ff3340,#5a0808);
+  box-shadow:0 0 24px rgba(255,51,64,.7),inset 0 0 10px rgba(0,0,0,.4);
+}
+.tg-codex .sb-rate.r-sss{
+  background:radial-gradient(circle at 35% 30%,#ff6680,#3a0010);
+  box-shadow:0 0 30px rgba(255,80,120,.85),inset 0 0 12px rgba(0,0,0,.4);
+  font-size:.85rem;
+}
+.tg-codex .sb-body{padding:16px 22px 0}
+.tg-codex .sb-desc{
+  font-style:italic;font-size:.95rem;color:var(--ink-soft);
+  margin-bottom:12px;line-height:1.55;
+}
+.tg-codex .sb-motives{font-size:.88rem;margin-bottom:14px;color:var(--ink)}
+.tg-codex .sb-motives b{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blood-glow);margin-right:6px;
+}
+.tg-codex .stat-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+
+/* ---------- ATAQUES ---------- */
+.tg-codex .atk{
+  margin:0 0 8px;padding:11px 13px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(196,30,58,.13),rgba(124,29,29,.05));
+  border:1px solid rgba(196,30,58,.35);
+}
+.tg-codex .atk-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.tg-codex .atk-name{font-family:'Cinzel',serif;font-weight:700;font-size:.98rem;color:#ffd6c0}
+.tg-codex .atk-bonus{
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  background:var(--blood-bright);color:#fff;border-radius:5px;
+  padding:2px 7px;font-size:.78rem;
+}
+.tg-codex .atk-meta{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--ink-soft)}
+.tg-codex .atk-dmg{font-weight:600;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.tg-codex .atk-extra{display:block;margin-top:5px;font-style:italic;font-size:.84rem;color:var(--ink-soft)}
+
+/* ---------- EXPERIÊNCIA ---------- */
+.tg-codex .exp{margin:0 22px 14px;font-size:.88rem;color:var(--ink-soft)}
+.tg-codex .exp b{
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blood-bright);margin-right:6px;
+}
+.tg-codex .exp .e{
+  display:inline-block;background:rgba(168,128,31,.16);
+  border:1px solid rgba(168,128,31,.4);border-radius:5px;
+  padding:2px 8px;margin:2px 4px 2px 0;
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;color:#f4c886;
+}
+
+/* ---------- CARACTERÍSTICAS DE ADVERSÁRIO ---------- */
+.tg-codex .feat-head{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;color:#fff;text-align:center;
+  background:var(--steel);margin:0 0 12px;padding:6px;
+  border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);
+}
+.tg-codex .feat{padding:0 22px;margin-bottom:13px}
+.tg-codex .f-name{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.97rem;
+  color:var(--ink);display:inline;
+}
+.tg-codex .f-tag{
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:2px 7px;border-radius:4px;margin-left:6px;
+  vertical-align:middle;font-weight:600;display:inline-block;
+}
+.tg-codex .f-tag.passive{background:#2a1f10;color:#e6c08a;border:1px solid #4a3a1a}
+.tg-codex .f-tag.action{background:var(--blood-bright);color:#fff}
+.tg-codex .f-tag.reaction{background:var(--gold);color:#1a0a00}
+.tg-codex .f-tag.fear{background:#1a0606;color:#ff7077;border:1px solid var(--blood-bright)}
+.tg-codex .f-desc{
+  display:block;margin-top:4px;font-size:.9rem;line-height:1.55;color:var(--ink-soft);
+}
+
+/* ============================================================
+   KAKUJA, QUIMERA, DOMÍNIO, QUINQUE
+   ============================================================ */
+
+/* ---------- KAKUJA BOX ---------- */
+.tg-codex .kakuja-box{
+  margin:22px 0;padding:22px 24px;border-radius:14px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1f0808 0%,#0a0303 60%,#1a0606 100%);
+  border:2px solid var(--blood-bright);
+  box-shadow:0 0 36px rgba(196,30,58,.2),inset 0 0 40px rgba(0,0,0,.4);
+}
+.tg-codex .kakuja-box::before{
+  content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:repeating-linear-gradient(45deg,transparent 0 30px,rgba(196,30,58,.04) 30px 31px);
+  pointer-events:none;
+}
+.tg-codex .kakuja-box .label{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--blood-glow);margin-bottom:10px;
+  position:relative;display:block;
+}
+.tg-codex .kakuja-box .label::before{content:"❖ ";color:#c9a13a}
+.tg-codex .kakuja-box h3{
+  font-family:'Cinzel',serif;font-weight:800;color:var(--ink);font-size:1.4rem;
+  margin:0 0 16px;border:0;padding:0;letter-spacing:.04em;position:relative;
+}
+.tg-codex .kakuja-box .rows{display:grid;gap:8px;position:relative}
+.tg-codex .kakuja-box .row{display:flex;gap:12px;font-size:.95rem;flex-wrap:wrap}
+.tg-codex .kakuja-box .row b{
+  font-family:'Cinzel',serif;color:var(--blood-glow);min-width:120px;
+  font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+}
+.tg-codex .kakuja-box .row span{color:var(--ink);flex:1;min-width:200px}
+
+/* ---------- FORMAS KAKUJA ---------- */
+.tg-codex .forms{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;margin:18px 0;
+}
+.tg-codex .form-card{
+  padding:16px 18px;border-radius:10px;position:relative;
+  background:linear-gradient(180deg,var(--bg-card),#0e0606);
+  border:1px solid var(--line);border-top:3px solid var(--blood-bright);
+}
+.tg-codex .form-card .num{
+  font-family:'Cinzel',serif;font-weight:900;font-size:1.6rem;
+  color:var(--blood-bright);line-height:1;margin-bottom:6px;display:block;
+  text-shadow:0 0 12px rgba(196,30,58,.3);
+}
+.tg-codex .form-card h4{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;
+  color:var(--ink);margin:0 0 8px;border:0;
+}
+.tg-codex .form-card p{
+  font-size:.86rem;color:var(--ink-soft);line-height:1.55;margin:0;
+}
+
+/* ---------- QUIMERA ---------- */
+.tg-codex .quimera-box{
+  margin:22px 0;padding:22px 24px;border-radius:12px;
+  background:linear-gradient(135deg,#0a1a1a 0%,#0a0505 70%);
+  border:1px solid rgba(160,80,160,.3);
+  box-shadow:0 0 26px rgba(80,40,80,.15);
+}
+.tg-codex .quimera-box h3{
+  color:#c084c8;border-left-color:#c084c8;
+}
+.tg-codex .quimera-box .warn{
+  margin-top:14px;padding:10px 14px;background:rgba(196,30,58,.1);
+  border-left:3px solid var(--blood-bright);border-radius:0 6px 6px 0;
+  font-size:.9rem;color:var(--ink);
+}
+.tg-codex .quimera-box .warn b{
+  color:var(--blood-glow);font-family:'Cinzel',serif;font-size:.76rem;
+  letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ---------- DOMÍNIO KAGUNE: cartas ---------- */
+.tg-codex .domain-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;
+}
+.tg-codex .domain-card{
+  background:linear-gradient(180deg,#160808 0%,#0a0303 100%);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;
+  box-shadow:0 10px 24px -14px var(--shadow);
+}
+.tg-codex .domain-card::before{
+  content:"";position:absolute;inset:5px;
+  border:1px solid rgba(196,30,58,.15);border-radius:6px;pointer-events:none;
+}
+.tg-codex .domain-card .head{
+  padding:12px 14px;background:linear-gradient(180deg,#3a0e0e,#1a0606);
+  border-bottom:2px solid var(--gold);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  position:relative;
+}
+.tg-codex .domain-card .head .nm{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1rem;
+  color:#ffe0d0;letter-spacing:.02em;
+}
+.tg-codex .domain-card .head .lvl{
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  letter-spacing:.1em;color:#c9a13a;background:rgba(0,0,0,.4);
+  padding:3px 8px;border-radius:4px;text-transform:uppercase;white-space:nowrap;
+}
+.tg-codex .domain-card .body{
+  padding:12px 14px;flex:1;display:flex;flex-direction:column;position:relative;
+}
+.tg-codex .domain-card .tags{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tg-codex .domain-card .tag{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:2px 6px;border-radius:4px;font-weight:600;
+  display:inline-block;
+}
+.tg-codex .tag.t-pass{background:#2a1f10;color:#e6c08a}
+.tg-codex .tag.t-act{background:var(--blood-bright);color:#fff}
+.tg-codex .tag.t-feit{background:#1a3a5a;color:#a0d0ff}
+.tg-codex .tag.t-down{background:#3a2a10;color:#f4c886}
+.tg-codex .tag.t-cost{
+  background:rgba(196,30,58,.18);color:var(--blood-glow);
+  border:1px solid rgba(196,30,58,.4);
+}
+.tg-codex .domain-card .desc{
+  font-size:.86rem;color:var(--ink-soft);line-height:1.55;flex:1;display:block;
+}
+.tg-codex .domain-card .desc strong{color:var(--ink)}
+.tg-codex .domain-card .desc em{color:var(--blood-glow);font-style:italic}
+
+/* ---------- QUINQUE ---------- */
+.tg-codex .quinque-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:12px;margin:16px 0;
+}
+.tg-codex .quinque-item{
+  padding:14px 16px;border-radius:10px;position:relative;
+  background:linear-gradient(180deg,var(--bg-pane),var(--bg-deep));
+  border:1px solid var(--line);
+}
+.tg-codex .quinque-item .qhead{
+  font-family:'Cinzel',serif;font-weight:700;color:var(--ink);font-size:1rem;
+  margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.tg-codex .quinque-item .qhead .rare{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;color:#c9a13a;
+}
+.tg-codex .quinque-item .row{
+  font-size:.84rem;color:var(--ink-soft);margin-bottom:4px;
+}
+.tg-codex .quinque-item .row b{
+  color:var(--ink);font-family:'Cinzel',serif;font-size:.76rem;
+  letter-spacing:.06em;text-transform:uppercase;margin-right:6px;font-weight:600;
+}
+.tg-codex .quinque-item.rare-lendario{
+  border-color:var(--blood-bright);
+  box-shadow:0 0 18px rgba(196,30,58,.1);
+}
+.tg-codex .quinque-item.rare-lendario .qhead{
+  border-bottom-color:var(--blood-bright);
+}
+
+/* ---------- responsivo ---------- */
+@media(max-width:640px){
+  .tg-codex .hunger-stages{grid-template-columns:repeat(2,1fr)}
+  .tg-codex .blocks{grid-template-columns:1fr}
+  .tg-codex .feat-list{grid-template-columns:1fr}
+  .tg-codex .domain-grid{grid-template-columns:1fr}
+  .tg-codex .quinque-list{grid-template-columns:1fr}
+  .tg-codex .stats-strip{grid-template-columns:repeat(2,1fr) !important}
+}
+@media(max-width:420px){
+  .tg-codex .stats-strip{grid-template-columns:1fr !important}
+}
+
+/* ============================================================
+   AJUSTES PRÓPRIOS DO FOUNDRY
+   O Foundry envolve o conteúdo da página em .journal-entry-content
+   e injeta seus próprios estilos. Quando a página tem a classe
+   .tg-codex, neutralizamos o tema padrão para dentro do codex.
+   ============================================================ */
+.journal-entry-content .tg-codex,
+.journal-page-content .tg-codex{
+  background-color:var(--bg-void);
+}
+/* impede que links do Foundry fiquem com a cor padrão dentro do tema */
+.tg-codex a[class]{color:inherit}
+.tg-codex a.content-link{
+  background:rgba(196,30,58,.12);border:1px solid rgba(196,30,58,.35);
+  color:var(--ink);border-radius:4px;padding:1px 5px;
+}
+.tg-codex a.content-link i{color:var(--blood-bright)}

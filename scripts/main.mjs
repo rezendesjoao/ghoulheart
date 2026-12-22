@@ -1,0 +1,48 @@
+import { MOD } from './comum.mjs';
+import { prepararAssistente, prepararNavegador } from './assistente.mjs';
+import { prepararAvanco } from './avanco.mjs';
+import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
+import { EscolhasDoKagune } from './escolhas.mjs';
+import { atualizarPele, prepararFicha } from './ficha.mjs';
+import { aplicarTextos } from './textos.mjs';
+
+Hooks.once('init', () => {
+  // o domínio Kagune passa a existir para o sistema como qualquer domínio oficial, sem mexer nas configurações do mundo
+  CONFIG.DH.DOMAIN.domains.kagune = {
+    id: 'kagune',
+    label: 'Kagune',
+    src: `modules/${MOD}/assets/kagune.svg`,
+    description: 'Corpo, fome, caça e o que vem depois. As quatro classes de ghoul compartilham este domínio.',
+    color: '#8c1c2e',
+  };
+
+  game.settings.register(MOD, 'restringir', {
+    name: 'Só opções de Tokyo Ghoul na criação de personagem',
+    hint: 'O assistente de criação, a subida de nível e os botões da ficha mostram só as classes, ancestralidades, comunidades e cartas do cenário. As cartas de Graça, Valor, Lâmina e Falange continuam sendo as oficiais. Desligue em mesas mistas.',
+    scope: 'world', config: true, type: Boolean, default: true,
+  });
+  game.settings.register(MOD, 'oferecerEscolhas', {
+    name: 'Abrir as escolhas do Kagune sozinho',
+    hint: 'Ao terminar a criação e ao subir de nível, abre a janela para escolher Fundações, Especialização e Maestria. Ela também fica no menu do alto da ficha.',
+    scope: 'client', config: true, type: Boolean, default: true,
+  });
+  game.settings.register(MOD, 'boasVindas', { scope: 'world', config: false, type: Boolean, default: false });
+  game.settings.registerMenu(MOD, 'importarDiarios', {
+    name: 'Diários na barra lateral',
+    label: 'Importar os diários',
+    hint: 'Copia os 10 diários para a aba Diários deste mundo, com pasta e permissões prontas. Rodar de novo atualiza o texto.',
+    icon: 'fa-solid fa-book-open', type: ImportarDiarios, restricted: true,
+  });
+
+  prepararAssistente();
+  prepararAvanco();
+  prepararFicha();
+  game.modules.get(MOD).api = { EscolhasDoKagune, atualizarPele, importarDiarios };
+});
+
+Hooks.once('i18nInit', aplicarTextos);
+
+Hooks.once('ready', async () => {
+  prepararNavegador();
+  await boasVindas();
+});

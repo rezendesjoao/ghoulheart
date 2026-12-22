@@ -1,0 +1,59 @@
+{
+  "id": "tokyo-ghoul-dh",
+  "title": "Tokyo Ghoul × Daggerheart",
+  "description": "Homebrew de Tokyo Ghoul para Daggerheart, em português: as 4 classes Kagune, o domínio Kagune, o Ghoul e suas 9 variantes, 9 comunidades, Quinques, adversários, ambientes e os diários completos. Restringe o assistente de criação de personagem às opções do cenário.",
+  "version": "0.1.0",
+  "url": "https://github.com/rezendesjoao/tokyo-ghoul-dh",
+  "manifest": "https://github.com/rezendesjoao/tokyo-ghoul-dh/releases/latest/download/module.json",
+  "download": "https://github.com/rezendesjoao/tokyo-ghoul-dh/releases/download/v0.1.0/module.zip",
+  "bugs": "https://github.com/rezendesjoao/tokyo-ghoul-dh/issues",
+  "compatibility": { "minimum": "14", "verified": "14.371" },
+  "relationships": {
+    "systems": [
+      {
+        "id": "daggerheart",
+        "type": "system",
+        "manifest": "https://github.com/Foundryborne/daggerheart/releases/latest/download/system.json",
+        "compatibility": { "minimum": "2.13.0", "verified": "2.13.6" }
+      }
+    ]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["estilos/diarios.css", "estilos/modulo.css"],
+  "packs": [
+    {
+      "name": "personagem", "label": "Personagem", "path": "packs/personagem", "type": "Item", "system": "daggerheart",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "itens", "label": "Itens e Peças Únicas", "path": "packs/itens", "type": "Item", "system": "daggerheart",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "quinques", "label": "Quinques e Arsenal", "path": "packs/quinques", "type": "Item", "system": "daggerheart",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "adversarios", "label": "Adversários", "path": "packs/adversarios", "type": "Actor", "system": "daggerheart",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "ambientes", "label": "Ambientes", "path": "packs/ambientes", "type": "Actor", "system": "daggerheart",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "diarios", "label": "Diários dos Jogadores", "path": "packs/diarios", "type": "JournalEntry",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "diarios-mestre", "label": "Diários do Mestre", "path": "packs/diarios-mestre", "type": "JournalEntry",
+      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Tokyo Ghoul × Daggerheart", "sorting": "m", "color": "#7c1d1d",
+      "packs": ["personagem", "itens", "quinques", "adversarios", "ambientes", "diarios", "diarios-mestre"]
+    }
+  ]
+}

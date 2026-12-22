@@ -1,0 +1,52 @@
+<div class="tg-corpo">
+  <header class="tg-topo">
+    <img src="{{classe.img}}" alt="">
+    <div>
+      <h2>{{classe.name}}</h2>
+      <p>{{ator.name}} · nível {{nivel}}</p>
+    </div>
+  </header>
+  {{#if extras}}
+    <p class="tg-aviso">Evoluir o Kagune deu {{extras}} {{#if (eq extras 1)}}escolha extra{{else}}escolhas extras{{/if}}, para usar no grupo que você quiser. {{#if extrasLivres}}Falta usar {{extrasLivres}}.{{/if}}</p>
+  {{/if}}
+  {{#if passouDoLimite}}
+    <p class="tg-aviso tg-aviso--forte">Você marcou mais do que tem direito agora. Só confirme se a história ou uma regra especial permitir.</p>
+  {{/if}}
+  {{#each grupos}}
+    <section class="tg-grupo">
+      <h3>{{titulo}} <span class="tg-conta tg-conta--{{estado}}">{{#if trancado}}a partir do nível {{nivel}}{{else}}{{conta}}{{/if}}</span></h3>
+      {{#unless trancado}}
+        <div class="tg-grade">
+          {{#each opcoes}}
+            <div class="tg-opcao {{#if marcada}}marcada{{/if}}">
+              <button type="button" class="tg-marcar" data-action="alternar" data-uuid="{{uuid}}" data-grupo="{{../id}}" aria-pressed="{{#if marcada}}true{{else}}false{{/if}}">
+                <img src="{{img}}" alt="">
+                <span class="tg-nome">{{nome}}</span>
+                <span class="tg-linha">{{linha}}</span>
+                <span class="tg-texto">{{texto}}</span>
+              </button>
+              <button type="button" class="tg-ver" data-action="abrir" data-uuid="{{uuid}}" data-tooltip="Abrir {{nome}}" aria-label="Abrir {{nome}}"><i class="fa-solid fa-up-right-from-square"></i></button>
+            </div>
+          {{/each}}
+        </div>
+      {{/unless}}
+    </section>
+  {{/each}}
+  {{#if despertar}}
+    <section class="tg-grupo">
+      <h3>Despertar da variante <span class="tg-conta">{{#if despertar.liberado}}nível 5{{else}}a partir do nível 5{{/if}}</span></h3>
+      {{#if despertar.liberado}}
+        <p class="tg-dica">Marque depois de uma cena em que essa origem pese na história.</p>
+        <div class="tg-grade">
+          <div class="tg-opcao {{#if despertar.marcada}}marcada{{/if}}">
+            <button type="button" class="tg-marcar" data-action="alternar" data-uuid="{{despertar.uuid}}" aria-pressed="{{#if despertar.marcada}}true{{else}}false{{/if}}">
+              <img src="{{despertar.img}}" alt="">
+              <span class="tg-nome">{{despertar.nome}}</span>
+              <span class="tg-texto">{{despertar.texto}}</span>
+            </button>
+          </div>
+        </div>
+      {{/if}}
+    </section>
+  {{/if}}
+</div>
