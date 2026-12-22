@@ -33,7 +33,7 @@ const ASSISTENTE = {
   suggestedArmor: 'Pele de Ghoul',
   suggestedPrimaryWeapon: 'Arma principal sugerida',
   suggestedSecondaryWeapon: 'Arma secundária sugerida',
-  suggestedTraits: 'Usar os atributos sugeridos',
+  suggestedTraits: 'Sugeridos',
   suggestedWeapons: 'Armas sugeridas',
   title: '{actor}: criação de personagem',
   traitIncreases: 'Distribua os atributos',

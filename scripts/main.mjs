@@ -5,6 +5,7 @@ import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
 import { aplicarTextos } from './textos.mjs';
+import { arteNasCartas, prepararVisual } from './visual.mjs';
 
 Hooks.once('init', () => {
   // o domínio Kagune passa a existir para o sistema como qualquer domínio oficial, sem mexer nas configurações do mundo
@@ -13,7 +14,7 @@ Hooks.once('init', () => {
     label: 'Kagune',
     src: `modules/${MOD}/assets/kagune.svg`,
     description: 'Corpo, fome, caça e o que vem depois. As quatro classes de ghoul compartilham este domínio.',
-    color: '#8c1c2e',
+    color: '#1c1c1e',
   };
 
   game.settings.register(MOD, 'restringir', {
@@ -34,6 +35,7 @@ Hooks.once('init', () => {
     icon: 'fa-solid fa-book-open', type: ImportarDiarios, restricted: true,
   });
 
+  prepararVisual();
   prepararAssistente();
   prepararAvanco();
   prepararFicha();
@@ -44,5 +46,6 @@ Hooks.once('i18nInit', aplicarTextos);
 
 Hooks.once('ready', async () => {
   prepararNavegador();
+  await arteNasCartas();
   await boasVindas();
 });

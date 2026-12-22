@@ -1,0 +1,259 @@
+/*
+ * Fichas e janelas do Daggerheart com cara de página de mangá: nanquim sobre papel, quadros de traço grosso e retícula.
+ * scripts/visual.mjs põe .tg-manga nas janelas escolhidas nas configurações, e .tg-manga-tudo no body quando valem todas
+ * (aí os balões que aparecem ao passar o mouse nas cartas também entram).
+ * A janela usa o tema claro do sistema como base: nele o texto já é escuro sobre papel. A coluna do retrato é o contrário.
+ * A tinta de assets/tinta é desenhada por _fonte-v2/arte_manga.py.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Reggae+One&display=swap');
+
+.application.tg-manga,
+.tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style, .dh-card) {
+  color-scheme: light;
+
+  --tg-papel: #f4f3ee;
+  --tg-quadro: #fff;
+  --tg-nanquim: #0b0b0c;
+  --tg-cinza: #55534e;
+  --tg-tom: radial-gradient(circle, #0b0b0c 0.7px, transparent 1px) 0 0 / 4px 4px;
+
+  --dh-font-title: 'Reggae One';
+  --dh-font-subtitle: 'Reggae One';
+
+  /* as cores do sistema viram tinta e papel */
+  --golden: var(--tg-nanquim);
+  --golden-10: #0b0b0c14;
+  --golden-40: #0b0b0c40;
+  --golden-60: #0b0b0c60;
+  --golden-90: #0b0b0c90;
+  --golden-bg: #0b0b0c1a;
+  --golden-secondary: var(--tg-nanquim);
+  --golden-filter: brightness(0);
+  --beige-filter: brightness(0) invert(1);
+  --bright-beige-filter: brightness(0) invert(1);
+  --dark: var(--tg-nanquim);
+  --dark-blue: var(--tg-nanquim);
+  --dark-blue-10: #0b0b0c14;
+  --dark-blue-40: #0b0b0c40;
+  --dark-blue-50: #0b0b0c50;
+  --dark-blue-60: #0b0b0c60;
+  --dark-blue-90: #0b0b0c90;
+  --dark-blue-c0: #0b0b0cc0;
+  --semi-transparent-dark-blue: #0b0b0c54;
+  --deep-black: var(--tg-nanquim);
+  --primary-blue: var(--tg-nanquim);
+  --secondary-blue: var(--tg-cinza);
+  --beige: var(--tg-quadro);
+  --beige-15: #ffffff15;
+  --beige-50: #ffffff90;
+  --beige-80: #ffffffc8;
+  --gradient-hp: var(--tg-nanquim);
+  --gradient-stress: var(--tg-nanquim);
+  --gradient-green: var(--tg-quadro);
+  --gradient-red: var(--tg-nanquim);
+
+  --color-border: var(--tg-nanquim);
+  --color-fieldset-border: var(--tg-nanquim);
+  --color-text-primary: var(--tg-nanquim);
+  --color-text-emphatic: var(--tg-nanquim);
+  --color-text-subtle: var(--tg-cinza);
+  --dh-color-text-shadow-contrast: transparent;
+  --dh-button-color-bg: var(--tg-quadro);
+  --dh-button-color-border: var(--tg-nanquim);
+  --dh-button-color-text: var(--tg-nanquim);
+  --dh-trait-color-bg: var(--tg-nanquim);
+  --dh-trait-color-border: var(--tg-nanquim);
+  --dh-window-button-color-bg: var(--tg-quadro);
+  --dh-window-button-color-text: var(--tg-nanquim);
+  --dh-input-color-border: var(--tg-nanquim);
+  --dh-input-color-text: var(--tg-nanquim);
+  --dh-sidebar-status-color-bg: var(--tg-nanquim);
+  --dh-sidebar-status-color-label: var(--tg-quadro);
+  --dh-pip-on-color: var(--tg-nanquim);
+  --dh-pip-off-color: transparent;
+  --dh-warning-glow: var(--tg-nanquim);
+  --dh-card-trim-color: var(--tg-nanquim);
+  --dh-card-trim-highlight: #8a8a8a;
+  --dh-embed-bg: var(--tg-quadro);
+  --dh-embed-color-text: var(--tg-nanquim);
+  --dh-embed-color-border: var(--tg-nanquim);
+
+  color: var(--tg-nanquim);
+}
+
+/* ---------- a página ---------- */
+.application.tg-manga {
+  background: url("../assets/tinta/reticula-alto.png") left -56px / 8px 136px repeat-x, var(--tg-papel);
+  border: 3px solid var(--tg-nanquim);
+  border-radius: 0;
+  box-shadow: 0 0 0 4px var(--tg-quadro), 0 0 0 6px var(--tg-nanquim), 0 14px 44px rgb(0 0 0 / 60%);
+  backdrop-filter: none;
+}
+.application.sheet.tg-manga { background: url("../assets/tinta/reticula-pe.png") left bottom / 8px 136px repeat-x, var(--tg-papel); }
+.application.tg-manga .window-title { -webkit-text-stroke: 5px var(--tg-quadro); paint-order: stroke fill; color: var(--tg-nanquim); }
+.application.tg-manga .window-content { background: none; }
+.application.tg-manga :not(.character-sidebar-sheet, .adversary-sidebar-sheet, .character-sidebar-sheet *, .adversary-sidebar-sheet *) { scrollbar-color: var(--tg-nanquim) transparent; }
+/* o sistema desfoca o que fica atrás de campos e janelas, e isso alisa a retícula */
+.application.tg-manga * { backdrop-filter: none; }
+.application.tg-manga :is(img:not([src$=".svg"]), video) { filter: grayscale(1) contrast(1.25); }
+/* na rolagem, o dado de Esperança sai claro e o de Medo, preto */
+.application.tg-manga img[src*="/icons/dice/"] { filter: grayscale(1) contrast(1.35); }
+.application.tg-manga .window-header button { background: var(--tg-quadro); color: var(--tg-nanquim); }
+.application.tg-manga:not(.sheet) .tab-navigation { background: var(--tg-quadro); }
+
+/* a linha do sistema vira traço de pena: grosso no meio, fino nas pontas */
+.application.tg-manga line-div { height: 4px; border: 0; background: var(--color-border); mask-image: none; clip-path: polygon(0 50%, 14% 14%, 50% 0, 86% 14%, 100% 50%, 86% 86%, 50% 100%, 14% 86%); }
+.application.tg-manga side-line-div { height: 4px; border: 0; background: var(--color-border); mask-image: none; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.application.tg-manga side-line-div.invert { mask-image: none; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+
+/* ---------- quadros ---------- */
+.application.tg-manga fieldset { background: var(--tg-quadro); border: 2.5px solid var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga fieldset > legend {
+  padding: 3px 16px; background: var(--tg-nanquim); color: var(--tg-quadro); font-weight: 700;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.application.tg-manga fieldset > legend :is(a, i, span) { color: inherit; }
+/* texto nunca fica em cima da retícula: o que não vem em fieldset ganha o seu quadro */
+.application.sheet.tg-manga:not(.character) .tab.active { margin: 6px 5px 10px; padding: 8px 3px; background: var(--tg-quadro); border: 2.5px solid var(--tg-nanquim); mask-image: none; }
+.application.sheet.tg-manga:not(.character) .tab.active fieldset { border-width: 1.5px; }
+.application.tg-manga table { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); }
+.application.tg-manga table :is(th, td) { padding-inline: 5px; }
+
+/* quadros que o sistema forra com pergaminho */
+.application.tg-manga :is(
+  .card-preview-container, .preview-text-container, .preview-selected-icon-container,
+  .tab-navigation .descriptor,
+  .suggested-trait-container,
+  .simple-equipment label,
+  .ancestry-preview-feature,
+  .tier-container,
+  .refreshable-container,
+  .activity-selected-marker,
+  .domain-choice-container label,
+  .beastform-title, .advanced-form-container, .hybrid-data, .form-feature,
+  .domain-label, .adversary-type-container
+),
+.application.tg-manga.multi-action-dialog .action-container,
+.application.tg-manga.resource-dice .resource-item input { background: var(--tg-quadro); color: var(--tg-nanquim); }
+.application.tg-manga .card-preview-container { border: 2px solid var(--tg-nanquim); }
+/* imagem em preto e branco sobe uma camada: a etiqueta que fica por cima dela sobe junto */
+.application.tg-manga .simple-equipment label { z-index: 1; }
+.application.tg-manga .refreshable-container { border: 2px solid var(--tg-nanquim); border-radius: 0; }
+
+/* desenhos do sistema que têm a cor dentro do arquivo */
+.application.sheet.tg-manga .experience-value { background-image: url("../assets/tinta/placa.svg"); color: var(--tg-nanquim); }
+.application.tg-manga :is(.traits-inner-container .trait-container, .actor-img-frame .evasion) { background-image: url("../assets/tinta/escudo.svg"); color: var(--tg-nanquim); }
+.application.tg-manga :is(.domain-card-banner, .recall-cost) { filter: grayscale(1) contrast(1.6) invert(1); }
+.application.tg-manga.character-settings .traits-inner-container { gap: 0; }
+.application.tg-manga .traits-inner-container .trait-container > :first-child { font-size: 9px; letter-spacing: -0.3px; }
+/* os retratos padrão do sistema são desenhos brancos: no papel precisam ser de tinta */
+.application.tg-manga img[src*="/icons/documents/"] { filter: invert(1); }
+.application.tg-manga .tagify__tag img { filter: brightness(0) invert(1); }
+.application.tg-manga :is(.character-sidebar-sheet, .adversary-sidebar-sheet) img[src*="/icons/documents/"] { filter: none; }
+
+/* as cartas têm tema próprio por dentro: em vez de trocar cor por cor, ficam em preto e branco inteiras */
+:is(.tg-manga, .tg-manga-tudo :is(#tooltip, .locked-tooltip)) .dh-card { filter: grayscale(1) contrast(1.15); border-radius: 0; outline: 3px solid #0b0b0c; }
+
+/* ---------- balões de habilidade e item ---------- */
+.tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style.tooltip) {
+  background: var(--tg-quadro); border: 3px solid var(--tg-nanquim); border-radius: 0; outline: 0; box-shadow: 0 0 0 3px var(--tg-quadro), 0 8px 26px rgb(0 0 0 / 55%);
+}
+.tg-manga-tudo :is(#tooltip, .locked-tooltip) .dh-style.tooltip img { filter: grayscale(1) contrast(1.25); }
+:is(.application.tg-manga, .tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style.tooltip)) a.content-link { background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim); }
+:is(.application.tg-manga, .tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style.tooltip)) a.content-link i { color: inherit; }
+
+/* ---------- botões e campos ---------- */
+.application.tg-manga button:not(.plain) { border: 2px solid var(--tg-nanquim); border-radius: 0; font-weight: 700; }
+.application.tg-manga button:not(.plain):hover,
+.application.tg-manga button.reverted:not(.plain) { background: var(--tg-nanquim); color: var(--tg-quadro); }
+.application.tg-manga button.reverted:not(.plain):hover { background: var(--tg-quadro); color: var(--tg-nanquim); }
+.application.tg-manga button:disabled:not(.plain),
+.application.tg-manga button:disabled:not(.plain):hover { background: var(--tg-quadro); border-style: dashed; color: var(--tg-cinza); opacity: .75; }
+.application.tg-manga :is(.advantage-chip, .disadvantage-chip, .reaction-roll-controller) { background: var(--tg-quadro); color: var(--tg-nanquim); }
+.application.tg-manga .reaction-roll-controller { border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga :is(.advantage-chip.selected, .disadvantage-chip.selected, .reaction-roll-controller:hover) { background: var(--tg-nanquim); color: var(--tg-quadro); }
+.application.tg-manga .action-button { background: var(--tg-nanquim); color: var(--tg-quadro); }
+.application.tg-manga .action-button:hover { background: var(--tg-quadro); color: var(--tg-nanquim); }
+.application.tg-manga hr { border-color: var(--tg-nanquim); }
+.application.tg-manga .item-button { border: 2px solid var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .item-button button { border: 0; }
+.application.tg-manga .item-button button:not(:first-child) { background: var(--tg-nanquim); color: var(--tg-quadro); }
+.application.tg-manga :is(input[type="text"], input[type="number"], input[type="search"], textarea, select, .input[contenteditable]) {
+  background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; box-shadow: none; color: var(--tg-nanquim);
+}
+
+/* ---------- abas ---------- */
+/* a tarja sai do espaço entre as abas: nenhuma ocupa mais lugar do que antes */
+.application.tg-manga .sheet-tabs a { margin: 0 -10px; padding: 3px 10px; text-shadow: none; }
+.application.tg-manga .sheet-tabs a.active > * { color: inherit; }
+.application.tg-manga .sheet-tabs a.active { background: var(--tg-nanquim); color: var(--tg-quadro); text-shadow: none; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+
+/* ---------- cabeçalho da ficha ---------- */
+.application.tg-manga :is(.character-header-sheet, .adversary-header-sheet, .environment-header-sheet) { background: url("../assets/tinta/foco.svg") top / 100% calc(100% - 46px) no-repeat; }
+/* letreiro: preto com contorno de papel, para ler por cima do traço */
+.application.tg-manga :is(h1.actor-name, .actor-name > input, .item-name > input, input.item-name, .dialog-header h1, .dialog-header-inner h1, .welcome-message .title) {
+  background: none; border-color: transparent; color: var(--tg-nanquim); -webkit-text-stroke: 5px var(--tg-quadro); paint-order: stroke fill;
+}
+.application.tg-manga :is(h1.actor-name.input, .actor-name > input, .item-name > input, input.item-name):is(:hover, :focus):not(:disabled) { outline: 2px solid var(--tg-nanquim); }
+.application.tg-manga .character-traits .trait-name { border-radius: 0; color: var(--tg-quadro); text-shadow: none; }
+.application.tg-manga .character-traits .trait-name .tier-mark { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); }
+.application.tg-manga .character-traits .trait-value-area { --background: var(--tg-quadro); }
+.application.tg-manga .character-traits .trait-value-area path { stroke-width: 2.5px; }
+.application.tg-manga .spellcasting-mark { background: var(--tg-nanquim); color: var(--tg-quadro); }
+.application.tg-manga :is(.hope-section, .domains-section) { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0; }
+
+/* ---------- coluna do retrato: o quadro em nanquim ---------- */
+.application.tg-manga :is(.character-sidebar-sheet, .adversary-sidebar-sheet) {
+  color-scheme: dark;
+  --golden: #fff;
+  --beige: #fff;
+  --color-border: #fff;
+  --color-text-primary: #fff;
+  --color-text-emphatic: #fff;
+  --color-text-subtle: #b9b7b0;
+  --dh-sidebar-status-color-bg: #fff;
+  --dh-sidebar-status-color-label: #0b0b0c;
+  background: var(--tg-nanquim);
+  border-right: 3px solid var(--tg-nanquim);
+  color: #fff;
+  scrollbar-color: #fff transparent;
+}
+.application.tg-manga .portrait { border-bottom: 0; }
+.application.tg-manga .portrait::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 110px; pointer-events: none;
+  background: url("../assets/tinta/reticula.png") left bottom / 7px 110px repeat-x;
+}
+/* o número inverte onde a tinta da barra passa por baixo dele */
+.application.tg-manga .status-bar progress.progress-bar { background: #fff; border: 2px solid #fff; border-radius: 0; outline: 2px solid var(--tg-nanquim); }
+.application.tg-manga .status-bar progress.progress-bar::-webkit-progress-bar { background: #fff; border-radius: 0; }
+.application.tg-manga .status-bar progress.progress-bar::-webkit-progress-value { background: var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .status-bar progress.progress-bar::-moz-progress-bar { background: var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .status-bar .status-value > :not(progress) { background: none; border: 0; outline: 0; color: #fff; font-weight: 700; mix-blend-mode: difference; }
+.application.tg-manga :is(.status-number .status-value, .threshold-section) { border-width: 2px; border-radius: 0; }
+
+/* ---------- ficha do módulo Daggerheart Sleek UI, para quem usa ---------- */
+.application.daggerheart.tg-manga {
+  --sleekUI-color-primary: var(--tg-nanquim);
+  --sleekUI-color-secondary: var(--tg-cinza);
+  --sleekUI-color-tertiary: var(--tg-nanquim);
+  --sleekUI-color-background-primary: var(--tg-quadro);
+  --sleekUI-color-background-secondary: var(--tg-papel);
+  --sleekUI-color-background-input: var(--tg-quadro);
+  --sleekUI-color-background-dark: var(--tg-quadro);
+  --sleekUI-color-background-resourceHover: #0b0b0c1a;
+  --sleekUI-color-border: var(--tg-nanquim);
+  --sleekUI-color-border-spellcast: var(--tg-nanquim);
+  --sleekUI-color-border-equipped: var(--tg-nanquim);
+  --sleekUI-color-tag-text: var(--tg-nanquim);
+  --sleekUI-color-tag-border: var(--tg-nanquim);
+  --sleekUI-color-tag-background: #0b0b0c14;
+  --sleekUI-color-scrollbar: var(--tg-nanquim);
+  --sleekUI-gradient-card: var(--tg-quadro);
+  --sleekUI-gradient-currency: var(--tg-quadro);
+  --sleekUI-gradient-trait: var(--tg-quadro);
+  --sleekUI-gradient-spellcast-trait: var(--tg-quadro);
+  --sleekUI-gradient-line-left: linear-gradient(90deg, transparent, var(--tg-nanquim));
+  --sleekUI-gradient-line-right: linear-gradient(260deg, transparent, var(--tg-nanquim));
+  --sleekUI-gradient-line-middle: linear-gradient(260deg, transparent, var(--tg-nanquim) 50%, transparent);
+}
+.application.tg-manga:is(#sleek-ui-sheet, :has(#sleek-ui-sheet)) { filter: grayscale(1); }

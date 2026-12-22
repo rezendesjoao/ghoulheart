@@ -39,6 +39,12 @@ Use o assistente do próprio sistema: o botão **Criar personagem**, no alto de 
 
 A Pele de Ghoul já entra como armadura. Ao terminar, abre a janela **Escolhas do Kagune**, para as Fundações. Ela sabe quantas a sua variante dá.
 
+## Visual de mangá
+
+As fichas, as janelas do sistema e os diários ficam em preto e branco, com quadros de traço grosso, retícula e linhas de foco. O retrato do personagem também sai em preto e branco, mas o arquivo da imagem não muda. Cada pessoa escolhe até onde vai nas configurações.
+
+As 27 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiais. Cartas que já estavam em fichas trocam o ícone antigo sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está.
+
 ## Subir de nível
 
 A janela de avanço ganha a opção **Evoluir o Kagune**, uma vez por patamar. Ao salvar, o módulo troca a Pele de Ghoul pela do patamar novo e abre as escolhas que chegaram: Especialização no nível 2, Maestria e o Despertar da variante no nível 5.
@@ -51,6 +57,7 @@ A janela também fica no menu do alto da ficha.
 |---|---|
 | Só opções de Tokyo Ghoul na criação de personagem | Ligada de fábrica. Desligue em mesas mistas: as opções oficiais e o Meio-Humano voltam a aparecer. |
 | Abrir as escolhas do Kagune sozinho | Por jogador. Desligada, a janela só abre pelo menu da ficha. |
+| Fichas com visual de mangá | Por jogador: todas as janelas do sistema (de fábrica), só a ficha de personagem, ou o visual original do Daggerheart. |
 | Importar os diários | Copia os 10 diários para a aba Diários, com pasta e permissões. Rodar de novo atualiza o texto e não duplica. |
 
 ## O que fica com você
