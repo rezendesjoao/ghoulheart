@@ -2,12 +2,22 @@
 import { MOD, classeDoAtor, copiaPara, indicePersonagem, marcasDe, ouvir } from './comum.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 
-/** O sistema só trabalha com duas habilidades de ancestralidade; o Fardo entra por aqui, ligado à mesma variante. */
-async function porFardo(item, _opcoes, usuario) {
-  if (usuario !== game.user.id || item.type !== 'ancestry' || item.parent?.type !== 'character') return;
-  const { fardo } = (await marcasDe(item)) ?? {};
-  if (!fardo || item.parent.items.some((i) => i._stats?.compendiumSource === fardo)) return;
-  await item.parent.createEmbeddedDocuments('Item', [await copiaPara(fardo, item)]);
+/**
+ * O sistema só trabalha com duas habilidades de ancestralidade. O Fardo da variante entra junto com elas, na mesma
+ * gravação: assim ele nunca aparece duas vezes, nem com o mesmo jogador conectado em duas abas.
+ */
+function porFardo() {
+  const Item = CONFIG.Item.documentClass;
+  const conceder = Item.prepareGrantedItems;
+  Item.prepareGrantedItems = async function (ator, fontes, operacao) {
+    await conceder.call(this, ator, fontes, operacao);
+    if (ator?.type !== 'character') return;
+    for (const fonte of fontes.filter((f) => f.type === 'ancestry' && f._id)) {
+      const { fardo } = (await marcasDe(fonte)) ?? {};
+      if (!fardo) continue;
+      fontes.push({ ...(await copiaPara(fardo, { id: fonte._id, type: 'ancestry' })), _id: foundry.utils.randomID() });
+    }
+  };
 }
 
 /** A Pele de Ghoul cresce com o patamar. Só mexe na que o módulo entregou, e guarda os PA já marcados. */
@@ -20,8 +30,8 @@ export async function atualizarPele(ator) {
     const m = await marcasDe(item);
     if (!m?.patamar || (m.patamar === patamar && item.system.tier === patamar)) continue;
     const certa = indice.find((e) => {
-      const f = e.flags?.[MOD];
-      return f?.patamar === patamar && f.classes?.includes(classe.chave);
+      const f = e.marcas;
+      return f.patamar === patamar && f.classes?.includes(classe.chave);
     });
     if (!certa) continue;
     const nova = await fromUuid(certa.uuid);
@@ -39,7 +49,7 @@ export async function atualizarPele(ator) {
 }
 
 export function prepararFicha() {
-  ouvir('createItem', porFardo);
+  porFardo();
 
   Hooks.on('preUpdateActor', (ator, _mudancas, opcoes) => {
     if (ator.type === 'character') opcoes.tgNivelAntes = ator.system.levelData?.level?.current ?? 1;

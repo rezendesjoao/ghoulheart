@@ -6,13 +6,14 @@
  *  - arrastar uma opção de fora para dentro dele é recusado com um aviso;
  *  - escolhida a classe, a Pele de Ghoul já entra como armadura.
  */
-import { MOD, PREFIXO, cfg, indicePersonagem } from './comum.mjs';
+import { PREFIXO, cfg, indicePersonagem } from './comum.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 
 // Na subida de nível e nos botões da ficha, só estas escolhas são filtradas. No assistente, tudo.
 const FILTRADOS = new Set(['classes', 'subclasses', 'ancestries', 'communities', 'domains']);
 
 let noAssistente = false;
+const soEmMesaMista = new Set();
 
 const nosso = (uuid) => Boolean(uuid?.startsWith(PREFIXO));
 
@@ -21,7 +22,7 @@ export function permitido(item) {
   if (!item) return true;
   const enderecos = [item.uuid, item._stats?.compendiumSource];
   // Meio-Humano joga com classe oficial: só entra em mesas mistas, com a restrição desligada
-  if (enderecos.some(nosso)) return !item.flags?.[MOD]?.mesaMista;
+  if (enderecos.some(nosso)) return !enderecos.some((u) => soEmMesaMista.has(u));
   // as cartas dos outros domínios (Graça, Valor, Lâmina, Falange) são as oficiais
   return item.type === 'domainCard' && enderecos.some((u) => /^Compendium\.daggerheart(-core)?\./.test(u ?? ''));
 }
@@ -87,7 +88,7 @@ export function prepararNavegador() {
   proto.isEntryExcluded = function (item) {
     return excluido.call(this, item) || Boolean(ui.compendiumBrowser?.soTokyoGhoul && !permitido(item));
   };
-  indicePersonagem();     // deixa as marcas à mão para conferir o que for arrastado
+  indicePersonagem().then((todos) => todos.filter((e) => e.marcas.mesaMista).forEach((e) => soEmMesaMista.add(e.uuid)));
 }
 
 const LEGENDAS = { class: 'Classe', ancestry: 'Ancestralidade', community: 'Comunidade', domainCards: 'Cartas de domínio' };

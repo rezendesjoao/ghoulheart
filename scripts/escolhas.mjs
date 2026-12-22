@@ -39,7 +39,7 @@ export async function situacao(ator) {
   for (const item of ator.items) {
     if (item.type !== 'feature') continue;
     const m = await marcasDe(item);
-    if (m?.grupo && m.classe === classe.chave) tem[m.grupo].push({ item, uuid: indice.find((e) => e.flags?.[MOD]?.chave === m.chave)?.uuid });
+    if (m?.grupo && m.classe === classe.chave) tem[m.grupo].push({ item, uuid: indice.find((e) => e.marcas.chave === m.chave)?.uuid });
   }
   const despertar = origem?.despertar
     ? { uuid: origem.despertar, item: ator.items.find((i) => i._stats?.compendiumSource === origem.despertar) ?? null, liberado: nivel >= 5 }
@@ -95,10 +95,10 @@ export class EscolhasDoKagune extends HandlebarsApplicationMixin(ApplicationV2) 
       this.marcadas = new Set(Object.values(s.tem).flat().map((x) => x.uuid).filter(Boolean));
       if (s.despertar?.item) this.marcadas.add(s.despertar.uuid);
     }
-    const daClasse = s.indice.filter((e) => e.flags?.[MOD]?.classe === s.classe.chave);
+    const daClasse = s.indice.filter((e) => e.marcas.classe === s.classe.chave);
     const grupos = GRUPOS.map((g) => {
-      const opcoes = daClasse.filter((e) => e.flags[MOD].grupo === g.id).sort((a, b) => a.sort - b.sort)
-        .map((e) => ({ uuid: e.uuid, nome: e.name, img: e.img, marcada: this.marcadas.has(e.uuid), ...texto(e.system.description) }));
+      const opcoes = daClasse.filter((e) => e.marcas.grupo === g.id).sort((a, b) => a.sort - b.sort)
+        .map((e) => ({ uuid: e.uuid, nome: e.name, img: e.img, marcada: this.marcadas.has(e.uuid), ...texto(e.descricao) }));
       const n = opcoes.filter((o) => o.marcada).length;
       const limite = s.base[g.id];
       return {
@@ -110,7 +110,7 @@ export class EscolhasDoKagune extends HandlebarsApplicationMixin(ApplicationV2) 
     let despertar = null;
     if (s.despertar) {
       const e = s.indice.find((x) => x.uuid === s.despertar.uuid);
-      despertar = { uuid: e.uuid, nome: e.name, img: e.img, liberado: s.despertar.liberado, marcada: this.marcadas.has(e.uuid), ...texto(e.system.description) };
+      despertar = { uuid: e.uuid, nome: e.name, img: e.img, liberado: s.despertar.liberado, marcada: this.marcadas.has(e.uuid), ...texto(e.descricao) };
     }
     return {
       ator: this.ator, classe: s.classe.item, nivel: s.nivel, grupos, despertar, editavel: this.ator.isOwner,

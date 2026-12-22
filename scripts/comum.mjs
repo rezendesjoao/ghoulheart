@@ -18,9 +18,15 @@ export const ouvir = (nome, fn) => Hooks.on(nome, (...args) => {
 
 let indice = null;
 
-/** Índice do compêndio Personagem, com as marcas que dizem o que é cada documento. */
-export async function indicePersonagem() {
-  indice ??= await game.packs.get(`${MOD}.personagem`).getIndex({ fields: [`flags.${MOD}`, 'system.description'] });
+/**
+ * O que há no compêndio Personagem: nome, imagem, texto e as marcas do módulo.
+ * É uma cópia nossa. O índice vivo do Foundry é relido por outras telas com outros campos, e perderia estes.
+ */
+export function indicePersonagem() {
+  indice ??= game.packs.get(`${MOD}.personagem`).getIndex({ fields: [`flags.${MOD}`, 'system.description'] })
+    .then((vivo) => vivo.map((e) => ({
+      uuid: e.uuid, name: e.name, type: e.type, img: e.img, sort: e.sort, descricao: e.system?.description ?? '', marcas: e.flags?.[MOD] ?? {},
+    })));
   return indice;
 }
 
@@ -31,7 +37,8 @@ export async function marcasDe(item) {
   if (proprias?.chave) return proprias;
   const origem = item._stats?.compendiumSource ?? '';
   if (!origem.startsWith(PREFIXO)) return null;
-  return (await indicePersonagem()).find((e) => e.uuid === origem)?.flags?.[MOD] ?? null;
+  const m = (await indicePersonagem()).find((e) => e.uuid === origem)?.marcas;
+  return m?.chave ? m : null;
 }
 
 /** Qual das quatro classes o personagem tem, ou null se não for ghoul. */
