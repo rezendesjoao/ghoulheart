@@ -8,6 +8,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Reggae+One&display=swap');
 
 .application.tg-manga,
+.tg-manga-chat .chat-log .chat-message,
 .tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style, .dh-card) {
   color-scheme: light;
 

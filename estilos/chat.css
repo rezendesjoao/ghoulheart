@@ -1,0 +1,402 @@
+/*
+ * O chat com cara de página de mangá: cada mensagem é um quadro, e a rolagem mostra só o que importa.
+ * scripts/chat.mjs põe .tg-manga-chat no body, marca o que há em cada mensagem (tg-rolagem, tg-carta, tg-fala...)
+ * e entrega o texto recolhido.
+ * As cores do sistema viram tinta e papel em manga.css. Aqui tudo usa --tg-nanquim (tinta) e --tg-quadro (fundo):
+ * os quadros de Medo e de morte só trocam uma pela outra.
+ * O sistema proíbe borda na mensagem, então a moldura é um outline.
+ */
+
+/* ---------- a página ---------- */
+.tg-manga-chat .chat-sidebar .chat-log { background: #f4f3ee; }
+.tg-manga-chat .chat-sidebar .chat-scroll { scrollbar-color: #0b0b0c transparent; }
+
+/* ---------- o quadro ---------- */
+.tg-manga-chat .chat-log .chat-message {
+  --tg-letreiro: "Reggae One", serif;
+  --tg-tarja: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  position: relative;
+  padding: 3px;
+  background: var(--tg-quadro);
+  border-radius: 0;
+  outline: 3px solid #0b0b0c;
+  outline-offset: -3px;
+}
+.tg-manga-chat .chat-log .chat-message.tg-escuro { --tg-quadro: #0b0b0c; --tg-nanquim: #fff; --tg-cinza: #c9c7c0; }
+/* fora da coluna do chat a mensagem flutua sobre o mapa */
+.tg-manga-chat #chat-notifications .chat-message { box-shadow: 0 0 0 2px #fff, 0 4px 16px rgb(0 0 0 / 55%); }
+
+.tg-manga-chat .chat-message {
+  img:not([src$=".svg"]) { filter: grayscale(1) contrast(1.25); }
+  /* imagem que alguém postou mostra a cor original com o mouse em cima */
+  .message-content > :is(p, figure) img:hover { filter: none; }
+
+  /* quem falou: retrato colado no canto, nome e hora */
+  .message-header { align-items: stretch; gap: 8px; min-height: 36px; padding: 0 8px 0 0; color: inherit; }
+  .portrait .actor-img {
+    display: block; width: 36px; height: 36px; background: #0b0b0c;
+    border: solid var(--tg-nanquim); border-width: 0 2.5px 2.5px 0; border-radius: 0;
+  }
+  .message-header-main { align-content: center; gap: 1px 6px; }
+  .message-header h4 { align-self: center; color: inherit; font: 400 14px/1.2 var(--tg-letreiro); overflow: visible; white-space: normal; }
+  .message-metadata { align-items: center; color: var(--tg-cinza); font-size: 10px; }
+  .message-metadata .message-timestamp { font-size: 10px; }
+  .message-metadata a { opacity: .65; }
+  &:is(:hover, :focus-within) .message-metadata a { opacity: 1; }
+  .subtitle,
+  .subtitle :is(.name, .aside, .whisper-to) { color: var(--tg-cinza); font-size: 11px; font-weight: 400; opacity: 1; }
+
+  /* o texto */
+  .message-content { padding: 6px 10px 9px; color: inherit; line-height: 1.4; }
+  .message-content > p { margin: 0 0 .4em; }
+  .message-content > p:last-child { margin: 0; }
+  .message-content > :is(h1, h2, h3, h4) { margin: 0 0 .25em; border: 0; color: inherit; font: 400 17px/1.2 var(--tg-letreiro); }
+  .message-content a[href] { color: inherit; text-decoration: underline; }
+  .message-content :is(a.content-link, a.inline-roll, .enriched-effect) {
+    padding: 0 4px; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim);
+  }
+  .message-content :is(a.content-link, a.inline-roll) i { color: inherit; }
+  .message-content blockquote { border-left: 4px solid var(--tg-nanquim); }
+  .message-content :is(table, pre, .secret) { background: none; border: 1.5px solid var(--tg-nanquim); border-radius: 0; color: inherit; }
+  .message-content thead { background: var(--tg-nanquim); color: var(--tg-quadro); text-shadow: none; }
+  .message-content tbody tr { background: none; border-top: 1px solid var(--tg-nanquim); }
+  .message-content pre { padding: 4px 7px; }
+  .message-content hr { height: 2px; margin: 10px 0; border: 0; background: var(--tg-nanquim); }
+  .message-content .secret { padding: 5px 7px; border-style: dashed; }
+  .flavor-text { color: var(--tg-cinza); font-size: 11px; line-height: 1.3; }
+
+  /* botões */
+  .message-content button {
+    height: 28px; min-height: 0; padding: 0 8px; background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0;
+    color: var(--tg-nanquim); font-family: var(--dh-font-body, sans-serif); font-size: 12px; font-weight: 700; box-shadow: none; text-shadow: none;
+  }
+  .message-content button:hover:not(:disabled) { background: var(--tg-nanquim); color: var(--tg-quadro); }
+  .message-content button:disabled { border-style: dashed; opacity: .6; }
+  .message-content select { height: 26px; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim); }
+  .roll-buttons { flex-direction: row; flex-wrap: wrap; gap: 5px; margin: 0; padding: 6px 8px 8px; }
+  .roll-buttons > * { flex: 1 1 auto; }
+  .tg-vazio { display: none; }
+
+  /* ---------- falas ---------- */
+  /* personagem falando: retrato ao lado e balão */
+  &.tg-fala {
+    display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 12px; padding: 1px 3px 3px 0; background: none; outline: 0;
+    > .message-header { display: contents; }
+    .portrait { grid-area: 1 / 1 / 3 / 2; }
+    .actor-img { width: 42px; height: 42px; border-width: 2.5px; }
+    h4 { font-size: 12.5px; }
+    > .message-content {
+      position: relative; grid-area: 2 / 2; justify-self: start; min-width: 60px; margin-top: 2px; padding: 7px 13px 8px;
+      background: var(--tg-quadro); border: 2.5px solid var(--tg-nanquim); border-radius: 17px; overflow: visible;
+    }
+    > .message-content::before,
+    > .message-content::after {
+      content: ""; position: absolute; top: 9px; left: -13px; width: 14px; height: 13px; background: var(--tg-nanquim); clip-path: polygon(0 10%, 100% 0, 100% 100%);
+    }
+    > .message-content::after { top: 11px; left: -7px; width: 10px; height: 8.5px; background: var(--tg-quadro); }
+    /* sussurro: no mangá, balão de linha tracejada */
+    &.whisper > .message-content { border-style: dashed; }
+  }
+  &.whisper:not(.tg-fala) { outline-style: dashed; outline-width: 2px; outline-offset: -2px; }
+
+  /* ação narrada: só a caixa de narração */
+  &.emote {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    > .message-header { display: contents; }
+    :is(.portrait, h4, .subtitle) { display: none; }
+    .message-header-main { order: 1; padding-right: 8px; }
+    > .message-content { padding: 8px 6px 9px 11px; font-style: italic; }
+  }
+
+  /* ---------- rolagem ---------- */
+  /* o título da rolagem sobe para o cabeçalho: as caixas do meio do caminho deixam de existir para o layout */
+  &.tg-rolagem {
+    display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; column-gap: 8px;
+    :is(.message-header, .message-header-main, .message-content, .chat-roll, .roll-container) { display: contents; }
+    :is(h4, .roll-container > .roll-part-header) { display: none; }
+    .portrait { grid-area: 1 / 1 / 3 / 2; }
+    .subtitle { grid-area: 2 / 2; align-self: start; min-width: 0; margin-bottom: 3px; }
+    .subtitle .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .message-metadata { grid-area: 2 / 4; align-self: start; margin-right: 8px; line-height: 1.2; }
+    .roll-buttons { grid-area: 7 / 1 / 8 / -1; border-top: 1.5px solid var(--tg-nanquim); }
+    .flavor-text { grid-area: 8 / 1 / 9 / -1; padding: 0 11px 6px; }
+  }
+  .roll-part-title { grid-area: 1 / 2 / 2 / -1; align-self: end; margin: 3px 6px 0 0; color: inherit; font: 400 14px/1.2 var(--tg-letreiro); text-align: left; }
+
+  /* resultado: o número grande, como saiu e os dados. O clique em qualquer ponto da faixa abre a conta */
+  .roll-section {
+    grid-area: 3 / 1 / 4 / -1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    padding: 0 0 0 11px; border-top: 2.5px solid var(--tg-nanquim);
+  }
+  .roll-section > .roll-part-content { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 11px; align-items: center; min-height: 46px; }
+  .roll-section .roll-result-container { display: contents; }
+  .roll-result-value { grid-area: 1 / 1 / 3 / 2; color: var(--tg-nanquim); font: 400 34px/1 var(--tg-letreiro); }
+  .roll-result-desc { align-self: end; margin: 0; color: var(--tg-nanquim); font: 400 14px/1.2 var(--tg-letreiro); }
+  .roll-result-desc span { margin: 0; }
+  .roll-difficulty { grid-area: 2 / 2; align-self: start; justify-self: start; }
+  /* com uma linha só ao lado do número, ela fica no meio da faixa */
+  .roll-result-container:last-child .roll-result-desc,
+  &.tg-sem-palavra .roll-difficulty { grid-row: 1 / 3; align-self: center; }
+
+  /* crítico: as linhas de foco estouram na faixa */
+  &.critical {
+    .roll-section::before { content: ""; position: absolute; inset: 0 0 auto; height: 46px; background: url("../assets/tinta/foco.svg") center / 118% 250% no-repeat; }
+    .roll-section > * { z-index: 0; }
+    .roll-result-value { font-size: 40px; }
+    .roll-result-desc { font-size: 20px; text-transform: uppercase; }
+    :is(.roll-result-value, .roll-result-desc) { -webkit-text-stroke: 6px var(--tg-quadro); paint-order: stroke fill; }
+    /* sem contorno, senão ele come a última letra */
+    .roll-result-desc span::after { content: "!"; -webkit-text-stroke: 0; }
+  }
+
+  /* o dado é uma forma chapada com contorno: Esperança em papel, Medo em tinta */
+  .dice {
+    --tg-forma: polygon(50% 0, 79% 10%, 98% 35%, 98% 65%, 79% 90%, 50% 100%, 21% 90%, 2% 65%, 2% 35%, 21% 10%);
+    color: var(--tg-nanquim); font-family: var(--dh-font-body, sans-serif); font-weight: 800; -webkit-text-stroke: 0;
+  }
+  .dice.d20 { --tg-forma: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+  .dice.d10 { --tg-forma: polygon(50% 0, 100% 38%, 100% 60%, 50% 100%, 0 60%, 0 38%); }
+  .dice.d8 { --tg-forma: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .dice.d6 { --tg-forma: polygon(6% 6%, 94% 6%, 94% 94%, 6% 94%); }
+  .dice.d4 { --tg-forma: polygon(50% 0, 104% 94%, -4% 94%); padding-top: .35em; }
+  .dice.coin { --tg-forma: circle(50%); }
+  .dice::before { inset: 2px; width: auto; height: auto; background: var(--tg-quadro); mask: none; clip-path: var(--tg-forma); }
+  .dice::after { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--tg-nanquim); clip-path: var(--tg-forma); }
+  .dice.color-hope { color: #0b0b0c; }
+  .dice.color-hope::before { background: #fff; }
+  .dice:is(.color-fear, .color-dis) { color: #fff; }
+  .dice:is(.color-fear, .color-dis)::before { background: #0b0b0c; }
+  .roll-dice { gap: 4px; font-family: inherit; }
+  .roll-die .dice { justify-self: center; }
+  .roll-die .font-20 { font: 400 17px/1 var(--tg-letreiro); }
+  .roll-die label { height: auto; color: var(--tg-cinza); font-size: 10px; line-height: 1.2; }
+  .roll-die .dice-rerolled { color: var(--tg-nanquim); filter: none; -webkit-text-stroke: 2px var(--tg-quadro); paint-order: stroke fill; }
+  .roll-formula { background: none; color: var(--tg-cinza); font-size: 11px; }
+
+  .roll-section > .dice-roll { grid-area: 1 / 2; padding-right: 22px; }
+  .roll-section .dice-roll > .roll-part-header { display: none; }
+  .roll-section .dice-tooltip { grid-template-rows: 1fr; }
+  .roll-section .dice-tooltip::after { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 46px; }
+  .roll-section .dice-roll:not(.expanded) {
+    :is(label, .roll-formula) { display: none; }
+    .roll-die { display: flex; align-items: center; gap: 1px; }
+    .roll-die::before { content: none; }
+    .roll-die:has(.color-adv)::before { content: "+"; width: auto; font-size: 13px; }
+    .roll-die:has(.color-dis)::before { content: "−"; width: auto; font-size: 13px; }
+    .wrapper > :first-child { margin: 0; }
+    .dice { height: 27px; font-size: 12px; }
+  }
+  .roll-section > .dice-roll.expanded { grid-area: 2 / 1 / 3 / -1; padding: 0 11px 8px 0; }
+  .roll-section .dice-roll.expanded :is(.roll-part-content, .wrapper) { gap: 4px; }
+  .roll-section .dice-roll.expanded .wrapper > :first-child { margin: 0; }
+
+  /* a seta que diz que dá para abrir */
+  :is(.roll-section > .dice-roll, .damage-section, .message-content > .dice-roll[data-action])::after {
+    content: "\f078"; position: absolute; top: 0; right: 8px; display: grid; place-items: center; height: var(--tg-faixa, 46px);
+    color: var(--tg-nanquim); font: 900 9px/1 var(--font-awesome); transition: rotate .2s; pointer-events: none;
+  }
+  :is(.roll-section > .dice-roll, .damage-section, .message-content > .dice-roll[data-action]).expanded::after { rotate: 180deg; }
+
+  /* dano e cura */
+  .damage-section { --tg-faixa: 32px; grid-area: 4 / 1 / 5 / -1; position: relative; display: block; padding: 5px 24px 5px 8px; border-top: 1.5px solid var(--tg-nanquim); }
+  .damage-section[hidden] { display: none; }
+  .damage-section > .roll-part-header { display: none; }
+  .damage-section .on-reduced { justify-content: start; margin: 0; }
+  .damage-section .on-reduced .wrapper { justify-content: flex-start; gap: 4px 5px; }
+  .damage-section :is(.on-reduced .roll-formula, legend) {
+    margin: 0; padding: 2px 12px; background: var(--tg-nanquim); color: var(--tg-quadro); font: 400 14.5px/1.25 var(--tg-letreiro); clip-path: var(--tg-tarja); border-radius: 0;
+  }
+  .damage-section .on-reduced .roll-formula i { font-size: 11px; }
+  .damage-section .roll-part-content { display: block; }
+  .damage-section .roll-part-content .dice-tooltip .wrapper { gap: 0; }
+  .damage-section .roll-part-content .dice-tooltip .wrapper > fieldset { margin: 0 0 4px; padding: 0; background: none; border: 0; text-align: left; }
+  .damage-section legend .roll-formula { margin: 0; padding: 0; background: none; color: inherit; font: inherit; }
+  .damage-section fieldset > .roll-part-header { display: block; margin: 4px 0; color: var(--tg-cinza); font-size: 11px; text-align: left; }
+  .damage-section fieldset > .roll-part-header span { padding: 0; }
+  .damage-section fieldset > .roll-part-header .roll-formula { display: none; }
+  .damage-section .roll-dice { justify-content: flex-start; }
+  .damage-section .dice { height: 27px; font-size: 12px; }
+
+  /* descrição: um botão pequeno na linha do nome */
+  .description-section { grid-area: 2 / 3; align-self: start; }
+  .description-section.expanded { grid-area: 5 / 1 / 6 / -1; padding: 6px 11px 8px; border-top: 1.5px solid var(--tg-nanquim); }
+  .description-section:not(.expanded) .roll-part-content { display: none; }
+  .description-section .roll-part-header { display: block; margin: 0; color: var(--tg-nanquim); font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+  .description-section .roll-part-header::before,
+  .description-section .roll-part-header::after,
+  .description-section .roll-part-header > div > span::before { content: none; }
+  .description-section .roll-part-header span { gap: 3px; padding: 0; }
+  .description-section .roll-part-header > div > span::after { color: inherit; font-size: 8px; }
+  .description-section .wrapper { font-size: 12.5px; line-height: 1.4; }
+  .description-section .roll-part-content .dice-tooltip .wrapper > i { font-style: normal; text-align: left; }
+  .description-section .wrapper p { margin: 5px 0 0; }
+
+  /* alvos: uma linha para cada */
+  .target-section { grid-area: 6 / 1 / 7 / -1; padding: 5px 8px; border-top: 1.5px solid var(--tg-nanquim); }
+  .target-section .roll-part-content .dice-tooltip .wrapper { flex-flow: row wrap; align-items: center; gap: 4px 8px; margin: 0; }
+  .target-section .roll-part-content .dice-tooltip .wrapper .empty-text { flex: 1 1 0; height: auto; justify-content: flex-start; color: var(--tg-cinza); font-size: 11px; text-align: left; }
+  .target-selector > .roll-part-header { display: none; }
+  /* o jogador só tem uma aba, então ela não diz nada */
+  .button-target-selection:only-child { display: none; }
+  .target-choice { gap: 2px; }
+  .target-choice .button-target-selection {
+    flex: none; margin: 0; padding: 0 8px; color: var(--tg-cinza); font-size: 10.5px; font-weight: 600; line-height: 17px; text-shadow: none; cursor: var(--cursor-pointer);
+  }
+  .target-choice .target-selected { background: var(--tg-nanquim); color: var(--tg-quadro); clip-path: var(--tg-tarja); }
+  :is(.roll-targets, .selected-targets-container) { display: contents; }
+  .roll-targets .roll-target { flex: 1 1 100%; }
+  .selected-targets-container .roll-target { flex: none; }
+  .selected-targets-container .roll-target:not(:first-child) { margin-left: -18px; }
+  .selected-targets-container .targets-tools-container { flex: 1 1 auto; font-size: 11px; }
+  .roll-all-save-button { flex: 1 1 100%; justify-content: flex-start; gap: 6px; margin: 0; font-size: 11px; cursor: var(--cursor-pointer); }
+  .roll-target {
+    gap: 7px; min-height: 24px; border-radius: 0;
+    &:hover { background: color-mix(in srgb, var(--tg-nanquim) 12%, transparent); }
+    .target-img { width: 24px; height: 24px; background: #0b0b0c; border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+    .target-data { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .target-name { flex: 1; min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .target-roll-status { flex: none; margin: 0; }
+    .target-save i { color: inherit; }
+  }
+
+  /* etiquetas: cheia quando deu certo, tracejada quando não */
+  :is(.roll-difficulty, .target-hit-status, .target-resistance-container, .token-resistance-container) {
+    padding: 0 7px; background: var(--tg-nanquim); border: 1.5px solid var(--tg-nanquim); border-radius: 0;
+    color: var(--tg-quadro); font-size: 10.5px; font-weight: 700; line-height: 15px; text-transform: none; white-space: nowrap;
+  }
+  :is(.roll-difficulty, .target-hit-status).is-miss,
+  :is(.target-resistance-container, .token-resistance-container) { background: none; color: var(--tg-nanquim); }
+  :is(.roll-difficulty, .target-hit-status).is-miss { border-style: dashed; }
+
+  /* recarga de arma */
+  .extra-button-row :is(.reload-data, .reload-data.failed-check, .reload-data.passed-check) { background: none; border: 1.5px dashed var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim); font-size: 11px; }
+  .extra-button-row .reload-data.passed-check { background: var(--tg-nanquim); border-style: solid; color: var(--tg-quadro); }
+  .extra-button-row .image-container img { height: 18px; filter: none; }
+  .extra-button-row .image-container .dice-result { color: #0b0b0c; font-size: 11px; font-weight: 800; }
+
+  /* ---------- rolagem comum do Foundry (/r) ---------- */
+  &:is(.tg-dados, .tg-tabela, .tg-carta) .message-content { padding: 0; border-top: 2.5px solid var(--tg-nanquim); }
+  &.tg-dados .roll-buttons { border-top: 1.5px solid var(--tg-nanquim); }
+  &.tg-dados .flavor-text { padding: 5px 11px 7px; border-top: 1.5px solid var(--tg-nanquim); color: inherit; font-size: 12px; }
+  &:is(.tg-dados, .tg-tabela) .dice-roll { position: relative; padding: 0 24px 0 11px; }
+  &:is(.tg-dados, .tg-tabela) .dice-result {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 11px;
+    > .dice-tooltip { grid-area: 2 / 1 / 3 / -1; }
+    fieldset { margin: 0 0 8px; padding: 0; background: none; border: 0; }
+    legend { padding: 0 0 4px; color: var(--tg-cinza); font-size: 10.5px; }
+    .roll-dice { justify-content: flex-start; }
+  }
+  .dice-result > .dice-total { grid-area: 1 / 1; height: auto; min-height: 46px; align-content: center; background: none; border: 0; box-shadow: none; color: inherit; font: 400 34px/1 var(--tg-letreiro); }
+  .dice-result > .dice-formula { grid-area: 1 / 2; height: auto; margin: 0; background: none; border: 0; box-shadow: none; color: var(--tg-cinza); font-size: 11.5px; font-weight: 500; line-height: 1.25; text-align: right; }
+
+  /* tabelas sorteadas */
+  .table-draw {
+    :is(.table-flavor, .table-description) { padding: 6px 11px 0; border: 0; color: var(--tg-cinza); font-size: 11px; font-style: normal; line-height: 1.3; }
+    .dice-result > .dice-total { min-height: 34px; font-size: 24px; }
+    ul.table-results { margin: 0; border-top: 1.5px solid var(--tg-nanquim); }
+    ul.table-results li { gap: 8px; padding: 6px 11px 7px; border-color: var(--tg-nanquim); }
+    ul.table-results li > img { flex-basis: 24px; width: 24px; height: 24px; margin: 0; border: 0; }
+  }
+
+  /* ---------- cartas e habilidades mandadas para o chat ---------- */
+  .chat .fa-chevron-down { color: inherit; font-size: 9px; }
+  .chat .description { margin: 0; padding: 7px 11px 9px; border-top: 1.5px solid var(--tg-nanquim); color: inherit; font-size: 12.5px; line-height: 1.42; }
+  .chat .ability-card-footer { grid-column: 1 / -1; padding: 7px 8px 8px; border-top: 1.5px solid var(--tg-nanquim); }
+  .chat .ability-card-footer button { height: 28px; }
+  .chat.domain-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: stretch;
+    /* a arte é um quadro de corte inclinado ao lado do título; o clique nela passa para o título, que abre o texto */
+    .card-img {
+      position: relative; grid-area: 1 / 2; height: auto; min-height: 54px; background: var(--tg-nanquim); mask-image: none;
+      clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); pointer-events: none;
+    }
+    .card-img img { position: absolute; inset: 0; clip-path: polygon(21px 0, 100% 0, 100% 100%, 3px 100%); }
+    .card-img:has(+ details[open]) { align-self: start; height: 54px; }
+    .domain-card-move { grid-area: 1 / 1 / 2 / -1; }
+    .domain-card-header { min-height: 54px; margin: 0; padding: 6px 90px 6px 11px; border: 0; }
+    .domain-label { gap: 3px; }
+    .domain-label .title { padding: 0; color: inherit; font: 400 16px/1.15 var(--tg-letreiro); text-box: none; }
+    .tags { gap: 0 4px; }
+    .tags .tag { padding: 0; background: none; border: 0; color: var(--tg-cinza); font-size: 10.5px; line-height: 1.3; }
+    .tags .tag:not(:last-child)::after { content: "·"; margin-left: 4px; }
+  }
+
+  /* ações, descanso e morte: imagem pequena, nome e seta */
+  .chat.move {
+    gap: 0; align-items: stretch;
+    :is(.moves-list, .death-moves-list) { gap: 0; margin: 0; }
+    details.move > summary { width: auto; min-height: 46px; margin: 0; padding: 5px 10px 5px 8px; gap: 9px; border: 0; }
+    details.move > summary > img { flex: none; width: 36px; height: 36px; background: #0b0b0c; border: 2px solid var(--tg-nanquim); border-radius: 0; }
+    details.move > summary :is(.action-header, .header-label) { flex: 1; min-width: 0; color: inherit; }
+    details.move > summary .title { margin: 0; border: 0; color: inherit; font: 400 15px/1.2 var(--tg-letreiro); }
+    details.move > summary .label { color: var(--tg-cinza); font-size: 10.5px; line-height: 1.3; }
+    details.move:not(:first-child) { border-top: 1.5px solid var(--tg-nanquim); }
+    .action-use-button-parent { padding: 0 8px 8px; }
+    details[open] + .action-use-button-parent { padding-top: 2px; }
+    :is(.action-use-button, .risk-it-all-button) { width: 100%; height: 28px; margin: 0; }
+    .action-use-target { padding: 5px 0 0; font-size: 11px; }
+    > .result { margin: 0 0 8px; padding: 0 11px; color: inherit; font-size: 12.5px; line-height: 1.4; }
+    > .risk-it-all-button { width: auto; margin: 0 8px 8px; }
+  }
+  .chat :is(.domain-card-header, summary):hover { background: color-mix(in srgb, var(--tg-nanquim) 8%, transparent); }
+
+  /* ---------- resumos: dano sofrido, efeitos aplicados, recursos renovados ---------- */
+  &.tg-resumo .message-content { padding: 6px 8px 8px; border-top: 2.5px solid var(--tg-nanquim); }
+  .chat.damage-summary {
+    gap: 4px; margin: 0;
+    .token-target-container { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 8px; align-items: center; border-radius: 0; }
+    header { display: contents; }
+    header img { grid-area: 1 / 1 / 3 / 2; width: 28px; height: 28px; background: #0b0b0c; border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+    .token-header-data { flex-direction: row; align-items: center; gap: 6px; padding: 0; }
+    .actor-name { overflow: hidden; color: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+    .damage-container { grid-area: 2 / 2; flex-flow: row wrap; justify-content: flex-start; gap: 0 10px; padding: 0; list-style: none; }
+    .damage-row { padding: 0; color: var(--tg-cinza); font-size: 11.5px; line-height: 1.25; }
+    button.undo-damage-button { grid-area: 1 / 3 / 3 / 4; width: 24px; height: 24px; padding: 0; font: 900 10px/1 var(--font-awesome); color: var(--tg-nanquim); }
+    button.undo-damage-button:hover { color: var(--tg-quadro); }
+  }
+  .chat.effect-summary {
+    gap: 4px;
+    .effect-header { display: none; }
+    .actor-header { justify-content: flex-start; margin: 2px 0 0; }
+    .actor-header::before,
+    .actor-header::after { content: none; }
+    .actor-header span { padding: 0; color: var(--tg-cinza); font-size: 10.5px; }
+    .effects-container { gap: 4px; margin: 0; }
+    .effect-target-container:hover { background: none; }
+    .effect-label { width: auto; margin: 0; padding: 0; gap: 8px; border: 0; }
+    :is(.effect-img, .token-target-container img) { width: 28px; height: 28px; background: #0b0b0c; border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+    .effect-label .title { border: 0; color: inherit; font: 400 14px/1.2 var(--tg-letreiro); }
+    .effect-target-container .description { margin-top: 5px; padding: 6px 2px; }
+    .targets-container { gap: 3px; }
+    .token-target-container { gap: 8px; padding: 0; border-radius: 0; }
+    .token-target-container .title { border: 0; color: inherit; font: 600 12.5px/1.25 var(--dh-font-body, sans-serif); }
+    .token-target-immunity { color: var(--tg-cinza); font-size: 10px; white-space: normal; }
+  }
+  .chat:is(.damage-summary, .effect-summary) .clickable:hover { background: color-mix(in srgb, var(--tg-nanquim) 12%, transparent); }
+  .chat.refresh-message header { flex-direction: row; flex-wrap: wrap; gap: 0 6px; font-size: 12.5px; }
+  .chat.refresh-message .subtitle { color: inherit; font-size: 12.5px; font-weight: 700; }
+  .chat.refresh-message .subtitle::after { content: ":"; }
+}
+/* o balão não tem quadro em volta: sobre o mapa, o nome precisa de papel atrás */
+.tg-manga-chat #chat-notifications .chat-message.tg-fala { padding: 5px; background: #f4f3ee; }
+
+/* ---------- onde se escreve ---------- */
+.tg-manga-chat #chat-message {
+  --input-text-color: #0b0b0c; --placeholder-color: #55534e; --color-text-primary: #0b0b0c; color: #0b0b0c; color-scheme: light;
+  > .editor-container { background: #fff; border: 2.5px solid #0b0b0c; border-radius: 0; outline: 2px solid #fff; }
+  > .editor-container .editor-content { color: #0b0b0c; }
+  .menu-container menu { background: #fff; border: 2px solid #0b0b0c; border-radius: 0; }
+  .menu-container menu > li > button { color: #0b0b0c; }
+  .menu-container menu > li > button:hover { background: #0b0b0c; color: #fff; }
+}
+.tg-manga-chat #chat-controls button.ui-control,
+.tg-manga-chat .chat-form .jump-to-bottom { background: #fff; border: 2px solid #0b0b0c; border-radius: 0; color: #0b0b0c; box-shadow: none; }
+.tg-manga-chat #chat-controls button.ui-control:is(:hover, [aria-pressed="true"]),
+.tg-manga-chat .chat-form .jump-to-bottom:hover { background: #0b0b0c; color: #fff; }
+
+/* o chat destacado em janela própria */
+.tg-manga-chat #chat-popout {
+  background: #f4f3ee; border: 3px solid #0b0b0c; border-radius: 0; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #0b0b0c, 0 14px 44px rgb(0 0 0 / 60%);
+  .window-header { background: #0b0b0c; border: 0; border-radius: 0; color: #fff; }
+  .chat-form { padding-block: 6px; }
+}

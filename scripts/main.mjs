@@ -1,6 +1,7 @@
 import { MOD } from './comum.mjs';
 import { prepararAssistente, prepararNavegador } from './assistente.mjs';
 import { prepararAvanco } from './avanco.mjs';
+import { prepararChat } from './chat.mjs';
 import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
@@ -36,6 +37,7 @@ Hooks.once('init', () => {
   });
 
   prepararVisual();
+  prepararChat();
   prepararAssistente();
   prepararAvanco();
   prepararFicha();
@@ -43,6 +45,8 @@ Hooks.once('init', () => {
 });
 
 Hooks.once('i18nInit', aplicarTextos);
+// na frente do sistema, que neste mesmo aviso já lê os nomes dos movimentos de repouso
+Hooks.events.i18nInit.unshift(Hooks.events.i18nInit.pop());
 
 Hooks.once('ready', async () => {
   prepararNavegador();
