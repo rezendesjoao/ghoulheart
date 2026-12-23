@@ -24,7 +24,7 @@ const ASSISTENTE = {
   selectCommunity: 'Escolha a comunidade',
   selectPrimaryWeapon: 'Escolha a arma principal',
   selectSecondaryWeapon: 'Escolha a arma secundária',
-  selectSubclass: 'Escolha o Atributo do Kagune',
+  selectSubclass: 'Escolha a subclasse',
   setupSkipTitle: 'Pular o assistente?',
   setupSkipContent: 'Arrastar isto direto para a ficha pula o assistente de criação, que é o botão piscando no alto da ficha. Quer continuar mesmo assim?',
   startingItems: 'Itens iniciais',

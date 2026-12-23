@@ -18,7 +18,7 @@ const texto = (html) => {
   const [linha, ...resto] = div.children;
   return {
     linha: linha?.textContent.trim().split(' · ').slice(1).join(' · ') ?? '',
-    texto: resto.filter((p) => !/^Na ficha:/.test(p.textContent.trim())).map((p) => p.textContent.trim()).join(' ').replace(/\s*\(Antes: [^)]*\)/g, ''),
+    texto: resto.filter((p) => !/^Na ficha:/.test(p.textContent.trim())).map((p) => p.textContent.trim()).join(' '),
   };
 };
 
@@ -110,7 +110,8 @@ export class EscolhasDoKagune extends HandlebarsApplicationMixin(ApplicationV2) 
     let despertar = null;
     if (s.despertar) {
       const e = s.indice.find((x) => x.uuid === s.despertar.uuid);
-      despertar = { uuid: e.uuid, nome: e.name, img: e.img, liberado: s.despertar.liberado, marcada: this.marcadas.has(e.uuid), ...texto(e.descricao) };
+      // ficha antiga de uma variante que saiu do livro: não há Despertar para oferecer
+      if (e) despertar = { uuid: e.uuid, nome: e.name, img: e.img, liberado: s.despertar.liberado, marcada: this.marcadas.has(e.uuid), ...texto(e.descricao) };
     }
     return {
       ator: this.ator, classe: s.classe.item, nivel: s.nivel, grupos, despertar, editavel: this.ator.isOwner,

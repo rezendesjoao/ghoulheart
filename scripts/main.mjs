@@ -3,8 +3,10 @@ import { prepararAssistente, prepararNavegador } from './assistente.mjs';
 import { prepararAvanco } from './avanco.mjs';
 import { prepararChat } from './chat.mjs';
 import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
+import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
+import { prepararMarcadores } from './marcadores.mjs';
 import { aplicarTextos } from './textos.mjs';
 import { arteNasCartas, prepararVisual } from './visual.mjs';
 
@@ -41,6 +43,8 @@ Hooks.once('init', () => {
   prepararAssistente();
   prepararAvanco();
   prepararFicha();
+  prepararMarcadores();
+  prepararDinheiro();
   game.modules.get(MOD).api = { EscolhasDoKagune, atualizarPele, importarDiarios };
 });
 
@@ -51,5 +55,6 @@ Hooks.events.i18nInit.unshift(Hooks.events.i18nInit.pop());
 Hooks.once('ready', async () => {
   prepararNavegador();
   await arteNasCartas();
+  await umaMoedaSo();
   await boasVindas();
 });

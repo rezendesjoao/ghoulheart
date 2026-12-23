@@ -1,10 +1,11 @@
 /**
  * Deixa o assistente de criação do sistema só com as opções de Tokyo Ghoul.
  *
- * O assistente continua sendo o do Daggerheart. O módulo muda três coisas:
+ * O assistente continua sendo o do Daggerheart. O módulo muda quatro coisas:
  *  - o navegador de compêndios, quando aberto por ele, só mostra o que é permitido;
  *  - arrastar uma opção de fora para dentro dele é recusado com um aviso;
- *  - escolhida a classe, a Pele de Ghoul já entra como armadura.
+ *  - escolhida a classe, a Pele de Ghoul já entra como armadura;
+ *  - o Atributo do Kagune é fixo, então a subclasse que o guarda entra sozinha e o quadro dela some.
  */
 import { PREFIXO, cfg, indicePersonagem } from './comum.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
@@ -25,6 +26,17 @@ export function permitido(item) {
   if (enderecos.some(nosso)) return !enderecos.some((u) => soEmMesaMista.has(u));
   // as cartas dos outros domínios (Graça, Valor, Lâmina, Falange) são as oficiais
   return item.type === 'domainCard' && enderecos.some((u) => /^Compendium\.daggerheart(-core)?\./.test(u ?? ''));
+}
+
+/** Cada classe Kagune tem uma subclasse só: não há o que escolher. */
+async function porSubclasse(app) {
+  const { class: classe, subclass } = app.setup;
+  if (!nosso(classe?.uuid) || subclass?.uuid) return false;
+  const unica = (await classe.system.fetchSubclasses()).find((s) => nosso(s.uuid));
+  if (!unica || app.setup.class !== classe) return false;
+  app.setup.subclass = unica;
+  app.setup.visibility = app.getUpdateVisibility();
+  return true;
 }
 
 export function prepararAssistente() {
@@ -59,6 +71,7 @@ export function prepararAssistente() {
     const antes = this.setup.class?.uuid;
     await soltar.call(this, event);
     const classe = this.setup.class;
+    if (await porSubclasse(this)) this.render();
     if (classe?.uuid !== antes && nosso(classe?.uuid)) {
       const pele = await fromUuid(classe.system.characterGuide.suggestedArmor);
       if (pele) this.equipment.armor = pele;
@@ -107,7 +120,19 @@ function enfeitar(app) {
       if (botao.closest('.window-content')) botao.textContent = nome;
     }
   }
-  if (!nosso(app.setup.class?.uuid)) return;
+  const ghoul = nosso(app.setup.class?.uuid);
+  const quadroSubclasse = raiz.querySelector('.subclass-card');
+  if (quadroSubclasse) quadroSubclasse.hidden = ghoul || (cfg('restringir') && !app.setup.class?.uuid);
+  if (!ghoul) return;
+
+  const atributo = CONFIG.DH.ACTOR.abilities[app.setup.subclass?.system?.spellcastingTrait];
+  const caixaClasse = raiz.querySelector('.class-card')?.closest('fieldset');
+  caixaClasse?.querySelector('.tg-nota')?.remove();
+  if (atributo) {
+    caixaClasse?.append(Object.assign(document.createElement('p'), {
+      className: 'tg-nota', textContent: `Atributo do Kagune: ${game.i18n.localize(atributo.label)}. Já vem com a classe.`,
+    }));
+  }
 
   // o Kagune é uma habilidade, não uma arma: o quadro de armas vira uma explicação
   const armas = raiz.querySelector('.primary-weapon-card')?.closest('fieldset.equipment-selection');

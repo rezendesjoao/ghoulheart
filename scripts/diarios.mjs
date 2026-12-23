@@ -27,11 +27,13 @@ export async function importarDiarios() {
         novos += 1;
         continue;
       }
-      // já está no mundo: atualiza o texto das páginas do módulo e deixa em paz o que o mestre criou
+      // já está no mundo: atualiza o texto das páginas do módulo e tira as que saíram do livro e deixa em paz o que o mestre criou
       const mudar = dados.pages.filter((p) => atual.pages.has(p._id) && atual.pages.get(p._id).text.content !== p.text.content)
         .map((p) => ({ _id: p._id, name: p.name, text: { content: p.text.content } }));
+      const idas = atual.pages.filter((p) => p.getFlag(MOD, 'slug') && !dados.pages.some((n) => n._id === p.id)).map((p) => p.id);
       const faltam = dados.pages.filter((p) => !atual.pages.has(p._id));
       if (mudar.length) await atual.updateEmbeddedDocuments('JournalEntryPage', mudar);
+      if (idas.length) await atual.deleteEmbeddedDocuments('JournalEntryPage', idas);
       if (faltam.length) await atual.createEmbeddedDocuments('JournalEntryPage', faltam, { keepId: true });
       atualizadas += mudar.length + faltam.length;
     }
@@ -47,7 +49,7 @@ export class ImportarDiarios extends ApplicationV2 {
       classes: ['tg-recado'],
       window: { title: 'Importar os diários', icon: 'fa-solid fa-book-open' },
       position: { width: 480 },
-      content: '<p>Copia os 10 diários para a aba Diários deste mundo, em uma pasta própria. Os dos jogadores já entram visíveis para todos, e os do mestre, só para você.</p><p>Se eles já estiverem no mundo, só o texto das páginas do módulo é atualizado.</p>',
+      content: '<p>Copia os 10 diários para a aba Diários deste mundo, em uma pasta própria. Os dos jogadores já entram visíveis para todos, e os do mestre, só para você.</p><p>Se eles já estiverem no mundo, só as páginas do módulo mudam: o texto é atualizado, e as que saíram do livro são apagadas.</p>',
     });
     if (sim) await importarDiarios();
     return this;
