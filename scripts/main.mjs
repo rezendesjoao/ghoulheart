@@ -4,6 +4,7 @@ import { prepararAvanco } from './avanco.mjs';
 import { prepararChat } from './chat.mjs';
 import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
 import { cicloNasFichas, prepararCiclo } from './ciclo.mjs';
+import { nomesDoDescanso, prepararDescanso } from './descanso.mjs';
 import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
@@ -50,6 +51,7 @@ Hooks.once('init', () => {
   prepararFicha();
   prepararMarcadores();
   prepararDinheiro();
+  prepararDescanso();
   prepararCiclo();
   prepararNomes();
   prepararNome();
@@ -64,6 +66,7 @@ Hooks.once('ready', async () => {
   prepararNavegador();
   await arteNasCartas();
   await umaMoedaSo();
+  await nomesDoDescanso();
   await cicloNasFichas();
   await nomesNasFichas();
   await nomeNoMundo();

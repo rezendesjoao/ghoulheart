@@ -2,10 +2,10 @@
   "id": "tokyo-ghoul-dh",
   "title": "Ghoulheart",
   "description": "Homebrew de Tokyo Ghoul para Daggerheart, em português: as 4 classes Kagune, o domínio Kagune, 20 Kagunes de exemplo, o Ghoul e suas 7 variantes, 9 comunidades, Quinques, adversários, ambientes e os diários completos, com fichas, diários, chat e a interface do Foundry em visual de mangá. Restringe o assistente de criação de personagem às opções do cenário.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "url": "https://github.com/rezendesjoao/ghoulheart",
   "manifest": "https://github.com/rezendesjoao/ghoulheart/releases/latest/download/module.json",
-  "download": "https://github.com/rezendesjoao/ghoulheart/releases/download/v1.3.0/module.zip",
+  "download": "https://github.com/rezendesjoao/ghoulheart/releases/download/v1.3.1/module.zip",
   "bugs": "https://github.com/rezendesjoao/ghoulheart/issues",
   "compatibility": { "minimum": "14", "verified": "14.371" },
   "relationships": {
