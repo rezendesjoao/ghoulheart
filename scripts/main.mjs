@@ -8,6 +8,7 @@ import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
 import { nomeNoMundo, prepararNome } from './ghoulheart.mjs';
+import { prepararInterface } from './interface.mjs';
 import { prepararMarcadores } from './marcadores.mjs';
 import { nomesNasFichas, prepararNomes } from './nomes.mjs';
 import { aplicarTextos } from './textos.mjs';
@@ -42,6 +43,7 @@ Hooks.once('init', () => {
   });
 
   prepararVisual();
+  prepararInterface();
   prepararChat();
   prepararAssistente();
   prepararAvanco();

@@ -6,8 +6,21 @@ const tem = (el, ...classes) => classes.some((c) => el.classList.contains(c));
 const TEMAS = ['themed', 'theme-light', 'theme-dark'];
 
 /** Janelas do sistema: fichas, diálogos e configurações. Medo, contagens e barra lateral são da tela, não janelas. */
-const janelaDoSistema = (el) => el instanceof HTMLElement && tem(el, 'daggerheart') && tem(el, 'dh-style')
+export const janelaDoSistema = (el) => el instanceof HTMLElement && tem(el, 'daggerheart') && tem(el, 'dh-style')
   && tem(el, 'sheet', 'dialog', 'setting') && !tem(el, 'sidebar-tab');
+
+/** O papel é claro: o que é papel usa sempre o tema claro, mesmo com o Foundry no escuro, e devolve o de antes ao sair. */
+export function temaClaro(el, sim) {
+  if (sim) {
+    el.dataset.tgTema ??= TEMAS.filter((c) => tem(el, c)).join(' ');
+    el.classList.remove(...TEMAS);
+    el.classList.add('themed', 'theme-light');
+  } else if (el.dataset.tgTema !== undefined) {
+    el.classList.remove(...TEMAS);
+    el.classList.add(...el.dataset.tgTema.split(' ').filter(Boolean));
+    delete el.dataset.tgTema;
+  }
+}
 
 /** PV, PF e PA mostram uma casa por ponto. Com mais de 12 as casas não caberiam, e a tira vira uma barra só. */
 function contarCasas(el) {
@@ -24,16 +37,7 @@ function vestir(app) {
   const sim = modo === 'janelas' || (modo === 'ficha' && tem(el, 'sheet') && tem(el, 'character'));
   if (sim === tem(el, 'tg-manga')) return;
   el.classList.toggle('tg-manga', sim);
-  // o papel é claro, então a janela vestida usa sempre o tema claro do sistema, mesmo com o Foundry no escuro
-  if (sim) {
-    el.dataset.tgTema = TEMAS.filter((c) => tem(el, c)).join(' ');
-    el.classList.remove(...TEMAS);
-    el.classList.add('themed', 'theme-light');
-  } else {
-    el.classList.remove(...TEMAS);
-    el.classList.add(...(el.dataset.tgTema ?? '').split(' ').filter(Boolean));
-    delete el.dataset.tgTema;
-  }
+  temaClaro(el, sim);
 }
 
 /** Os balões das cartas não são janelas; seguem a mesma escolha por uma marca no body. */

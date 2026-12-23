@@ -8,6 +8,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Reggae+One&display=swap');
 
 .application.tg-manga,
+.tg-mesa .tg-folha,
 .tg-manga-chat .chat-log .chat-message,
 .tg-manga-tudo :is(#tooltip, .locked-tooltip):has(.dh-style, .dh-card) {
   color-scheme: light;
@@ -287,7 +288,11 @@
 }
 .application.tg-manga .character-sidebar-sheet .armor-slots .status-value > :is(.bar-label, .bar-input + span) { font-size: 13px; }
 
+/* em português os botões do grupo pedem duas linhas */
+.application.tg-manga.party .actions-section button { height: auto; min-height: 28px; padding-block: 3px; line-height: 1.1; }
+
 /* quem liga as casas do próprio sistema, nas opções de aparência */
+.application.tg-manga .slot-bar.armor .slot .fa-shield-halved { color: rgb(11 11 12 / 45%); }
 .application.tg-manga .slot-section .slot-bar { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0; outline: 2px solid var(--tg-quadro); }
 .application.tg-manga .slot-section .slot-bar .slot:not(:has(i)) { border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
 .application.tg-manga .slot-section .slot-label { border-radius: 0; }

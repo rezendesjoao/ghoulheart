@@ -59,7 +59,7 @@ O tipo do personagem vem da classe. O do adversário fica na ficha dele, em **Ka
 
 ## Visual de mangá
 
-As fichas, as janelas do sistema, os diários e o chat ficam em preto e branco, com quadros de traço grosso, retícula e linhas de foco. O retrato do personagem também sai em preto e branco, mas o arquivo da imagem não muda. Cada pessoa escolhe até onde vai nas configurações.
+As fichas, as janelas do sistema, os diários, o chat e a interface do Foundry ficam em preto e branco, com quadros de traço grosso, retícula e linhas de foco. O retrato do personagem também sai em preto e branco, mas o arquivo da imagem não muda. Cada pessoa escolhe até onde vai nas configurações.
 
 As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiais. Cartas que já estavam em fichas trocam o ícone antigo sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está.
 
@@ -68,6 +68,12 @@ As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiai
 Cada mensagem é um quadro. A rolagem mostra o número, se saiu com Esperança ou com Medo e os dados; um clique nela abre a fórmula. Com Medo, o quadro fica preto. No crítico, saem as linhas de foco. A descrição das habilidades e o texto das cartas começam recolhidos, e também abrem com um clique.
 
 Fala de personagem vira balão, sussurro tem linha tracejada, e cada alvo ocupa uma linha.
+
+### A interface do Foundry
+
+A barra lateral, as ferramentas, as macros, as cenas, o Medo, as contagens, os menus, os avisos, a pausa e as janelas seguem o mesmo traço. O que flutua sobre o mapa é preto, e o que se lê é papel. No combate, quem está com a vez ganha linhas de foco em volta.
+
+A cor fica onde ela informa: nos mapas e tokens, em cada jogador e na lateral das pastas. As imagens das listas voltam à cor quando você passa o mouse. As janelas de outros módulos recebem só a moldura e mantêm as cores delas; as de modelo antigo viram papel também.
 
 ## Em português
 
@@ -88,6 +94,7 @@ A janela também fica no menu do alto da ficha.
 | Só opções de Ghoulheart na criação de personagem | Ligada de fábrica. Desligue em mesas mistas: as opções oficiais e o Meio-Humano voltam a aparecer. |
 | Abrir as escolhas do Kagune sozinho | Por jogador. Desligada, a janela só abre pelo menu da ficha. |
 | Fichas com visual de mangá | Por jogador: todas as janelas do sistema (de fábrica), só a ficha de personagem, ou o visual original do Daggerheart. |
+| Interface do Foundry com visual de mangá | Por jogador. Ligada de fábrica. Desligada, a barra, os menus e as janelas do Foundry voltam ao visual original. |
 | Chat com visual de mangá | Por jogador: mangá com o texto recolhido (de fábrica), mangá com o texto aberto, ou o visual original do Daggerheart. |
 | Importar os diários | Copia os 11 diários para a aba Diários, com pasta e permissões. Rodar de novo atualiza o texto, apaga as páginas do módulo que saíram do livro e não duplica. |
 

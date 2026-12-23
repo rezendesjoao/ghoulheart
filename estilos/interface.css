@@ -1,0 +1,377 @@
+/*
+ * A interface do Foundry no traço das fichas. A regra do desenho: o que flutua sobre o mapa é nanquim, o que se lê é papel.
+ * scripts/interface.mjs põe .tg-mesa no body, .tg-folha no que é papel (as abas da barra e as janelas da casa) e
+ * .tg-moldura em toda janela que não é do Daggerheart: as dele têm a opção delas, e quem escolhe o original fica com ele.
+ * Quase tudo sai das cores de base do Foundry, trocadas uma vez só: peça nova e módulo de fora acompanham sozinhos.
+ */
+
+/* ---------- tinta: as cores de base ---------- */
+body.tg-mesa {
+  --tg-papel: #f4f3ee;
+  --tg-quadro: #fff;
+  --tg-nanquim: #0b0b0c;
+  --tg-cinza: #55534e;
+  --tg-claro: #f4f3ee;
+
+  --color-cool-5: #0b0b0c;
+  --color-cool-5-90: rgb(11 11 12 / 92%);
+  --color-cool-5-75: rgb(11 11 12 / 82%);
+  --color-cool-5-50: rgb(11 11 12 / 55%);
+  --color-cool-5-25: rgb(11 11 12 / 28%);
+  --color-cool-4: #2b2b2d;
+  --color-cool-3: #55534e;
+  --color-light-1: #fff;
+  --color-light-2: #f4f3ee;
+  --color-light-3: #dedcd5;
+  --color-light-4: #c4c2ba;
+  --color-light-5: #a09e97;
+  --color-light-6: #7d7b75;
+  --color-dark-1: #0b0b0c;
+  --color-dark-2: #161617;
+  --color-dark-3: #2b2b2d;
+  --color-dark-4: #3f3e3b;
+  --color-dark-5: #55534e;
+  --color-dark-6: #6d6b66;
+  --color-warm-1: #fff;
+  --color-warm-2: #7d7b75;
+  --color-warm-3: #3f3e3b;
+
+  --color-text-hyperlink: currentColor;
+  --color-border-highlight: #f4f3ee;
+  --color-border-highlight-alt: #fff;
+  --color-shadow-primary: transparent;
+  --color-shadow-highlight: transparent;
+  --color-scrollbar: #7d7b75;
+  --color-ownership-none: #7d7b75;
+  --color-ownership-observer: #c4c2ba;
+  --color-ownership-owner: #fff;
+  --color-level-error: #fff;
+  --color-level-error-border: #fff;
+  --color-level-info: #dedcd5;
+  --color-level-success: #fff;
+  --color-level-warning: #dedcd5;
+
+  --font-primary: 'Montserrat', 'Signika', sans-serif;
+  --font-sans: 'Montserrat', 'Signika', sans-serif;
+  --font-body: 'Montserrat', 'Signika', sans-serif;
+  --font-h1: 'Reggae One', 'Montserrat', sans-serif;
+  --font-h2: 'Reggae One', 'Montserrat', sans-serif;
+  --font-h3: 'Reggae One', 'Montserrat', sans-serif;
+  --font-serif: 'Reggae One', 'Montserrat', serif;
+}
+
+/* as do Daggerheart, só no que ele põe sobre o mapa: medo, contagens e efeitos */
+.tg-mesa :is(#resources, .countdowns, .effects-display) {
+  --golden: #fff;
+  --golden-40: rgb(255 255 255 / 25%);
+  --golden-bg: rgb(255 255 255 / 10%);
+  --dark-blue: #0b0b0c;
+  --beige: #f4f3ee;
+}
+
+/* ---------- papel: a mesma troca, do outro lado ---------- */
+.tg-mesa .tg-folha {
+  --color-warm-1: #0b0b0c;
+  --color-warm-2: #0b0b0c;
+  --color-warm-3: #0b0b0c;
+  --color-border-highlight: #0b0b0c;
+  --color-scrollbar: #0b0b0c;
+  --color-text-accent: #0b0b0c;
+  --color-text-hyperlink: #0b0b0c;
+  --color-level-error: #0b0b0c;
+  --color-level-error-border: #0b0b0c;
+  --color-level-info: #55534e;
+  --color-level-success: #0b0b0c;
+  --color-level-warning: #55534e;
+  --hr-border: 0 solid transparent;
+  --hr-gradient: none;
+
+  --background: var(--tg-papel);
+  --color-header-background: transparent;
+  --color-tabs-border: var(--tg-nanquim);
+  --color-form-label: var(--tg-nanquim);
+  --color-form-hint: var(--tg-cinza);
+  --color-form-hint-hover: var(--tg-nanquim);
+  --color-select-option-bg: var(--tg-quadro);
+  --color-data-border: var(--tg-nanquim);
+  --color-data-background: var(--tg-quadro);
+
+  --sidebar-background: var(--tg-papel);
+  --sidebar-folder-color: var(--tg-nanquim);
+  --sidebar-separator: 1px solid rgb(11 11 12 / 16%);
+  --sidebar-entry-hover-bg: rgb(11 11 12 / 8%);
+  --content-link-background: var(--tg-quadro);
+  --content-link-border-color: var(--tg-nanquim);
+  --content-link-icon-color: var(--tg-nanquim);
+  --content-link-text-color: var(--tg-nanquim);
+  --table-background-color: var(--tg-quadro);
+  --table-header-bg-color: var(--tg-nanquim);
+  --table-header-border-color: var(--tg-nanquim);
+  --table-header-text-color: var(--tg-quadro);
+  --table-row-color-even: rgb(11 11 12 / 5%);
+  --table-row-color-highlight: rgb(11 11 12 / 14%);
+}
+
+/* ---------- ferramentas, abas e cenas: blocos de nanquim com fio de papel ---------- */
+.tg-mesa .ui-control {
+  --control-bg-color: rgb(11 11 12 / 88%);
+  --control-border-color: rgb(244 243 238 / 42%);
+  --control-icon-color: var(--tg-claro);
+  --control-hover-bg-color: #0b0b0c;
+  --control-hover-border-color: #fff;
+  --control-hover-icon-color: #fff;
+  --control-active-bg-color: var(--tg-claro);
+  --control-active-border-color: var(--tg-claro);
+  --control-active-icon-color: #0b0b0c;
+  --control-button-border-color: rgb(244 243 238 / 42%);
+  --control-button-hover-bg-color: #0b0b0c;
+  --control-button-hover-border-color: #fff;
+  --toggle-bg-color: rgb(11 11 12 / 88%);
+  --toggle-border-color: rgb(244 243 238 / 42%);
+  --toggle-active-bg-color: var(--tg-claro);
+  --toggle-active-border-color: var(--tg-claro);
+  border-radius: 0; border-width: 1.5px; box-shadow: 0 0 0 1.5px #0b0b0c; transition: background-color .12s, color .12s, border-color .12s;
+}
+.tg-mesa .ui-control:is(.active, [aria-pressed="true"]) { font-weight: 700; }
+
+/* a cena que se vê é a tarja clara */
+.tg-mesa #scene-navigation .scene { padding: 6px 10px; }
+.tg-mesa #scene-navigation .scene.view { --control-bg-color: var(--tg-claro); --control-icon-color: #0b0b0c; --control-hover-bg-color: #fff; --control-hover-icon-color: #0b0b0c; font-weight: 700; }
+.tg-mesa #scene-navigation .scene.view .icons { color: inherit; opacity: .8; }
+
+/* ---------- jogadores ---------- */
+.tg-mesa #players :is(#players-active, #players-inactive) { background: rgb(11 11 12 / 90%); border: 1.5px solid rgb(244 243 238 / 42%); border-radius: 0; box-shadow: 0 0 0 1.5px #0b0b0c; }
+.tg-mesa #players { --player-name-color: var(--tg-claro); --player-name-self-color: #fff; --player-name-idle-color: #a09e97; --color-rating-good: #dedcd5; --color-rating-fair: #a09e97; --color-rating-poor: #fff; }
+.tg-mesa #players .player.self .player-name { font-weight: 700; }
+/* a cor de cada jogador fica: é por ela que se sabe de quem é o cursor no mapa */
+.tg-mesa #players .player::before { border: 1.5px solid #fff; border-radius: 0; transform: rotate(45deg) scale(.72); }
+
+/* ---------- barra de macros ---------- */
+.tg-mesa #hotbar #action-bar { gap: 6px; }
+.tg-mesa #hotbar #action-bar .slot { background: rgb(11 11 12 / 82%); border: 1.5px solid rgb(244 243 238 / 42%); border-radius: 0; box-shadow: 0 0 0 1.5px #0b0b0c; transition: border-color .12s, transform .12s; }
+.tg-mesa #hotbar #action-bar .slot.full { border-color: var(--tg-claro); }
+.tg-mesa #hotbar #action-bar .slot .slot-icon { border-radius: 0; filter: grayscale(1) contrast(1.15); }
+.tg-mesa #hotbar #action-bar .slot .key { width: 21px; line-height: 17px; padding: 0 4px 0 0; background: none; border-radius: 0; color: #a09e97; font: 700 11px/17px 'Montserrat', sans-serif; }
+.tg-mesa #hotbar #action-bar .slot.full .key { background: var(--tg-claro); color: #0b0b0c; clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%); }
+.tg-mesa #hotbar #action-bar .slot:hover { border: 1.5px solid #fff; transform: translateY(-2px); }
+.tg-mesa #hotbar #action-bar .slot:hover .slot-icon { filter: none; }
+.tg-mesa #hotbar #action-bar .slot.drop-target { background: #55534e; border: 1.5px dashed #fff; }
+.tg-mesa #hotbar #hotbar-page-controls .hotbar-page-control { --button-text-color: var(--tg-claro); --button-hover-text-color: #fff; filter: drop-shadow(0 0 1px #0b0b0c) drop-shadow(0 0 1px #0b0b0c); }
+.tg-mesa #hotbar #hotbar-page-controls .hotbar-page-number { color: #fff; font-weight: 700; text-shadow: 0 0 3px #0b0b0c, 0 0 3px #0b0b0c; }
+
+/* ---------- medo, contagens e efeitos do Daggerheart ---------- */
+.tg-mesa #resources { backdrop-filter: none; }
+.tg-mesa #resources::before { background: rgb(11 11 12 / 88%); border: 1.5px solid rgb(244 243 238 / 42%); border-radius: 0; box-shadow: 0 0 0 1.5px #0b0b0c; }
+.tg-mesa #resources .fear-tokens a.fear-token { background: var(--tg-claro); border: 0; color: #0b0b0c; opacity: 1; filter: none !important; }
+.tg-mesa #resources .fear-tokens a.fear-token.inactive { background: none; box-shadow: inset 0 0 0 1.5px rgb(244 243 238 / 38%); color: rgb(244 243 238 / 48%); }
+.tg-mesa #resources.fear-tracker .isGM a.fear-token:hover { box-shadow: inset 0 0 0 2.5px #fff; }
+.tg-mesa #resources .fear-tokens i.fear-token { width: auto; background: none; border: 0; color: inherit; }
+.tg-mesa #resources .resource-bar .progress-bar, .tg-mesa #resources .resource-bar .progress-bar::-webkit-progress-bar { background: #0b0b0c; border-color: var(--tg-claro); border-radius: 0; }
+.tg-mesa #resources .resource-bar .progress-bar::-webkit-progress-value { background: var(--tg-claro); border-radius: 0; }
+.tg-mesa #resources .resource-bar .progress-bar::-moz-progress-bar { background: var(--tg-claro); border-radius: 0; }
+.tg-mesa #resources .resource-bar .label { color: #fff; mix-blend-mode: difference; }
+.tg-mesa .daggerheart.dh-style.countdowns { --background: rgb(11 11 12 / 88%); --color-text-primary: var(--tg-claro); backdrop-filter: none; }
+.tg-mesa .daggerheart.dh-style.countdowns::before { border: 1.5px solid rgb(244 243 238 / 42%); border-radius: 0; box-shadow: 0 0 0 1.5px #0b0b0c; }
+.tg-mesa .countdowns .countdowns-header .header-type-toggles .header-type { background: var(--tg-claro); border: 1.5px solid var(--tg-claro); border-radius: 0; color: #0b0b0c; font-weight: 700; }
+.tg-mesa .countdowns .countdowns-header .header-type-toggles .header-type.inactive { background: transparent; border-color: rgb(244 243 238 / 42%); color: var(--tg-claro); font-weight: 400; opacity: .8; }
+.tg-mesa :is(.countdowns, .effects-display) img { border: 1.5px solid var(--tg-claro); border-radius: 0; filter: grayscale(1) contrast(1.15); }
+
+/* ---------- pausa: um quadro de respiro ---------- */
+.tg-mesa #pause { height: 170px; gap: .3rem; background: rgb(11 11 12 / 84%); box-shadow: 0 -1.5px 0 #0b0b0c, 0 -4.5px 0 var(--tg-claro), 0 -7px 0 #0b0b0c, 0 1.5px 0 #0b0b0c, 0 4.5px 0 var(--tg-claro), 0 7px 0 #0b0b0c; }
+.tg-mesa #pause.paused { animation: none; }
+.tg-mesa #pause img { content: url("../assets/kagune.svg"); width: 74px; height: 74px; animation: none; filter: brightness(0) invert(1); opacity: 1; }
+.tg-mesa #pause figcaption { color: #fff; font: 400 34px/1.1 'Reggae One', 'Montserrat', sans-serif; letter-spacing: .14em; text-transform: none; }
+
+/* ---------- barra lateral: a coluna de papel ---------- */
+.tg-mesa #sidebar-content { box-shadow: -3px 0 0 var(--tg-nanquim); background: var(--tg-papel); }
+.tg-mesa .sidebar-tab { border-radius: 0; }
+.tg-mesa .sidebar-tab.tg-folha:not(#chat, .sidebar-popout) { background: url("../assets/tinta/reticula-alto.png") left -92px / 8px 136px repeat-x, var(--tg-papel); }
+/* letra que cai em cima da retícula ganha contorno de papel */
+.tg-mesa .sidebar-tab.tg-folha :is(h1, h2, .encounter-title, .encounter-battlepoints) { -webkit-text-stroke: 5px var(--tg-papel); paint-order: stroke fill; }
+.tg-mesa #sidebar-content #chat { background: var(--tg-papel); }
+/* quem deixou o chat no visual original do Daggerheart: ele fica escuro, como foi feito */
+.tg-mesa #sidebar-content #chat:not(.tg-folha) { background: #161617; }
+.tg-mesa #chat:not(.tg-folha) .whisper-to { color: inherit; }
+.tg-mesa .tg-folha .directory-header { margin-block: 10px 8px; }
+.tg-mesa .tg-folha .directory-list { border-top: 2px solid var(--tg-nanquim); }
+
+/* pasta: tarja de nanquim; a cor que o mestre escolheu vira uma lombada fina */
+.tg-mesa .tg-folha li.folder > .folder-header { background-image: linear-gradient(90deg, transparent 0 6px, var(--tg-nanquim) 6px); color: #fff; padding-left: 14px; text-shadow: none; }
+.tg-mesa .tg-folha li.folder > .folder-header .folder-name { font: 400 15px/var(--sidebar-folder-height) 'Reggae One', 'Montserrat', sans-serif; }
+.tg-mesa .tg-folha li.folder > .folder-header .create-button.icon-plus::after { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa .tg-folha .directory-item.folder { border-top: 1px solid var(--tg-papel); }
+.tg-mesa .tg-folha .directory-item .subdirectory { border-left: 6px solid var(--sidebar-folder-color, var(--tg-nanquim)); }
+.tg-mesa .tg-folha .directory-item .subdirectory > .directory-item:first-child { border-top: 0; }
+
+/* cada linha vira nanquim ao passar o mouse, e a imagem ganha cor */
+.tg-mesa .tg-folha .directory-item.entry { transition: background-color .1s, color .1s; }
+.tg-mesa .tg-folha .directory-item :is(img, .thumbnail) { filter: grayscale(1) contrast(1.15); }
+/* os desenhos em svg do Foundry são brancos: ganham um ladrilho de nanquim para aparecer no papel */
+.tg-mesa .tg-folha .directory-item img[src$=".svg"] { padding: 5px; background: var(--tg-nanquim); background-clip: border-box; }
+.tg-mesa .tg-folha .directory-item :is(.entry-name, .entry-subtitle) { letter-spacing: -.015em; }
+.tg-mesa .tg-folha .directory-item .entry-name { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.tg-mesa .tg-folha .directory-item.entry:not(.compendium, .scene):hover { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa .tg-folha .directory-item.entry:not(.compendium, .scene):hover :is(.entry-name, .entry-subtitle, span, strong, i) { color: #fff; }
+.tg-mesa .tg-folha .directory-item.entry:hover img { filter: none; }
+.tg-mesa .tg-folha .directory-item:is(.context, .active)::after { border: 2px solid var(--tg-nanquim); }
+
+/* cenas e compêndios: um quadro por linha, com o nome numa etiqueta */
+.tg-mesa .tg-folha .directory-item.entry:is(.scene, .compendium) { margin: 5px 6px; border: 2px solid var(--tg-nanquim); }
+.tg-mesa .tg-folha .directory-item.scene { background-color: var(--tg-quadro); }
+.tg-mesa .tg-folha .directory-item:is(.scene, .compendium) .entry-name { position: absolute; inset: 0; width: fit-content; max-width: 88%; height: fit-content; margin: auto; padding: 3px 14px 4px; box-shadow: none; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); color: var(--tg-nanquim); font-size: 14px; font-weight: 700; line-height: 1.25; text-shadow: none; transition: background-color .1s, color .1s; }
+.tg-mesa .tg-folha .directory-item:is(.scene, .compendium):hover .entry-name { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa .tg-folha .compendium .compendium-name strong { font-size: inherit; font-weight: inherit; text-shadow: none; }
+.tg-mesa .tg-folha .compendium .compendium-footer { padding: 1px 7px; background: var(--tg-nanquim); border-radius: 0; color: #fff; text-shadow: none; }
+.tg-mesa .tg-folha .compendium .status-icons { padding: 2px 5px; background: var(--tg-nanquim); color: #fff; }
+
+/* a janela de um compêndio: o mesmo quadro, com o nome na etiqueta */
+.tg-mesa .tg-folha .header-banner { border-block: 2px solid var(--tg-nanquim); }
+.tg-mesa .tg-folha .header-banner > img { filter: grayscale(1) contrast(1.15); -webkit-mask-image: none; mask-image: none; }
+.tg-mesa .tg-folha .header-banner .compendium-name strong { flex: none; width: fit-content; max-width: 88%; margin: auto; padding: 3px 16px 4px; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); color: var(--tg-nanquim); font: 400 18px/1.25 'Reggae One', 'Montserrat', sans-serif; text-shadow: none; }
+
+/* ---------- botões, campos e títulos no papel ---------- */
+.tg-mesa .tg-folha :is(button, a.button):not(.ui-control, .plain, .header-control) {
+  --button-background-color: var(--tg-quadro); --button-border-color: var(--tg-nanquim); --button-text-color: var(--tg-nanquim); --button-focus-outline-color: var(--tg-nanquim);
+  --button-hover-background-color: var(--tg-nanquim); --button-hover-border-color: var(--tg-nanquim); --button-hover-text-color: #fff;
+  border-radius: 0; transition: background-color .12s, color .12s, border-color .12s;
+}
+.tg-mesa .tg-folha :is(button, a.button):not(.ui-control, .plain, .header-control, .icon, .inline-control) { height: auto; min-height: var(--button-size); border-width: 1.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+/* botão que é só ícone fica solto na página, e vira nanquim ao passar o mouse */
+.tg-mesa .tg-folha :is(button, a.button):is(.icon, .inline-control):not(.ui-control, .plain, .header-control) { --button-background-color: transparent; --button-border-color: transparent; }
+.tg-mesa .tg-folha :is(button, a.button):is(.icon, .inline-control).active:not(.ui-control, .plain, .header-control) { --button-background-color: var(--tg-nanquim); --button-border-color: var(--tg-nanquim); --button-text-color: #fff; }
+.tg-mesa .tg-folha li.folder > .folder-header .create-button { --button-text-color: #dedcd5; --button-hover-text-color: #fff; --button-hover-background-color: transparent; }
+.tg-mesa .tg-folha :is(button, a.button):is([disabled], :disabled):not(.ui-control, .plain) { --button-background-color: transparent; --button-border-color: #a09e97; --button-text-color: var(--tg-cinza); border-style: dashed; }
+.tg-mesa .tg-folha :is(input, select, textarea, search, code-mirror, formula-input, color-picker, file-picker, document-tags, string-tags, multi-select) {
+  --input-background-color: var(--tg-quadro); --input-border-color: var(--tg-nanquim); --input-box-shadow: none; --input-text-color: var(--tg-nanquim); --input-placeholder-color: #6d6b66; --input-focus-outline-color: var(--tg-nanquim);
+  border-radius: 0;
+}
+.tg-mesa .tg-folha :is(h1, h2, h3, h4) { line-height: 1.15; }
+.tg-mesa .tg-folha :is(h1, h2, h3, h4).divider::before, .tg-mesa .tg-folha :is(h1, h2, h3, h4).divider::after { height: 4px; background: var(--tg-nanquim); }
+.tg-mesa .tg-folha .divider::before { clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+.tg-mesa .tg-folha .divider::after { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.tg-mesa .tg-folha fieldset { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0; }
+.tg-mesa .tg-folha fieldset > legend { padding: 2px 16px 3px; background: var(--tg-nanquim); color: #fff; font-weight: 700; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+
+/* ---------- abas próprias da barra ---------- */
+.tg-mesa #settings :is(h1.title) { font-size: 24px; }
+.tg-mesa #settings h4 { font-size: 16px; }
+.tg-mesa #settings img { filter: grayscale(1) contrast(1.3); }
+.tg-mesa #daggerheartMenu h2 { font-size: 22px; }
+.tg-mesa .combat-sidebar .combatant { border-bottom: 1px solid rgb(11 11 12 / 16%); }
+.tg-mesa .combat-sidebar .combatant:is(:hover, .hover) { background: rgb(11 11 12 / 9%); }
+.tg-mesa .combat-sidebar .combatant.active, .tg-mesa .combat-sidebar .combatant.active:is(:hover, .hover) { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa .combat-sidebar .combatant img { border: 1.5px solid var(--tg-nanquim); border-radius: 0; filter: grayscale(1) contrast(1.15); }
+.tg-mesa .combat-sidebar .combatant.active img { border-color: #fff; filter: none; }
+
+/* ---------- janelas: a moldura vale para todas; o papel, para as do Foundry ---------- */
+.tg-mesa .tg-moldura {
+  border: 3px solid var(--tg-nanquim); border-radius: 0; backdrop-filter: none;
+  box-shadow: 0 0 0 4px var(--tg-quadro), 0 0 0 6px var(--tg-nanquim), 0 14px 40px rgb(0 0 0 / 50%);
+}
+.tg-mesa .tg-moldura > .window-header { border-bottom: 1.5px solid rgb(244 243 238 / 35%); }
+.tg-mesa .tg-moldura > .window-header .window-title { font-weight: 700; }
+.tg-mesa :is(.application, .window-app).tg-folha { background: var(--tg-papel); }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-header { background: url("../assets/tinta/reticula-faixa.png") left top / 8px 40px repeat-x; border-bottom: 0; color: var(--tg-nanquim); }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-header :is(.window-title, .window-icon) { color: var(--tg-nanquim); -webkit-text-stroke: 5px var(--tg-quadro); paint-order: stroke fill; }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-header button.header-control { background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim); transition: background-color .1s, color .1s; }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-header button.header-control:is(:hover, :focus-visible) { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-content { background: var(--tg-papel); }
+.tg-mesa :is(.application, .window-app).tg-folha > .window-resize-handle { filter: none; }
+
+.tg-mesa .window-app.tg-folha > .window-header :is(.window-title, .header-button) { color: var(--tg-nanquim); font: 700 13px 'Montserrat', sans-serif; -webkit-text-stroke: 5px var(--tg-quadro); paint-order: stroke fill; }
+.tg-mesa .window-app.tg-folha .window-content { background: var(--tg-papel); }
+.tg-mesa .window-app.tg-folha :is(button, .dialog-button) { background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+.tg-mesa .window-app.tg-folha :is(button, .dialog-button):hover { background: var(--tg-nanquim); box-shadow: none; color: #fff; }
+.tg-mesa .window-app.tg-folha :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) { background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+.tg-mesa .damage-reduction :is(h2, h3, h4) { font-size: 16px; white-space: normal; }
+
+/* abas: a que está aberta vira tarja */
+.tg-mesa .tg-folha nav.tabs:not(.vertical) { gap: 0; border-top: 0; border-bottom: 2px solid var(--tg-nanquim); }
+.tg-mesa .tg-folha nav.tabs [data-tab] { color: var(--tg-nanquim); text-shadow: none; }
+.tg-mesa .tg-folha nav.tabs:not(.vertical) a[data-tab] { padding: 3px 10px; font-size: 13px; letter-spacing: -.02em; line-height: 1.9; }
+/* a cena tem sete abas: o ícone sobe e todas cabem */
+.tg-mesa .tg-folha nav.tabs:not(.vertical):has(> :nth-child(7)) a[data-tab] { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 7px 3px; font-size: 11.5px; line-height: 1.4; }
+.tg-mesa .tg-folha nav.tabs [data-tab] img { filter: brightness(0); }
+.tg-mesa .tg-folha nav.tabs [data-tab].active { background: var(--tg-nanquim); color: #fff; }
+.tg-mesa .tg-folha nav.tabs [data-tab].active :is(span, i, label) { color: inherit; }
+.tg-mesa .tg-folha nav.tabs [data-tab].active img { filter: brightness(0) invert(1); }
+.tg-mesa .tg-folha nav.tabs:not(.vertical) a[data-tab].active { clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.tg-mesa .tg-folha nav.tabs:not(.vertical) a[data-tab]:not(.active):hover { background: rgb(11 11 12 / 9%); }
+.tg-mesa .tg-folha nav.tabs.vertical { gap: 2px; }
+.tg-mesa .tg-folha nav.tabs.vertical [data-tab], .tg-mesa .tg-folha nav.tabs.vertical [data-tab]:first-of-type { padding: 7px 8px; border: 0; border-left: 3px solid transparent; font-weight: 600; }
+.tg-mesa .tg-folha nav.tabs.vertical [data-tab]:not(.active):hover { border-left-color: var(--tg-nanquim); background: rgb(11 11 12 / 7%); }
+
+/* campos */
+.tg-mesa .tg-folha :is(color-picker, file-picker, formula-input, .input-group) > input { --input-background-color: transparent; --input-border-color: transparent; }
+.tg-mesa .tg-folha :is(color-picker, file-picker, formula-input, .input-group) > button { --button-background-color: transparent; --button-border-color: transparent; border-width: 0; }
+.tg-mesa .tg-folha input:is([type="checkbox"], [type="radio"]) { --checkbox-background-color: var(--tg-nanquim); --checkbox-checked-color: var(--tg-nanquim); --checkbox-checkmark-color: #fff; --checkbox-disabled-color: #a09e97; }
+.tg-mesa .tg-folha :is(.form-group, .package) > .hint { color: var(--tg-cinza); }
+.tg-mesa .tg-folha kbd { padding-inline: 6px; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; box-shadow: 2px 2px 0 var(--tg-nanquim); }
+.tg-mesa .tg-folha :is(table, .table) thead, .tg-mesa .tg-folha :is(table, .table) :is(thead th, tr:first-child > th) { background: var(--tg-nanquim); border-radius: 0; color: #fff; }
+.tg-mesa .tg-folha :is(.prosemirror, prose-mirror) menu.editor-menu { background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+.tg-mesa .tg-folha :is(.tag, .version-tag) { filter: grayscale(1); border-radius: 0; }
+.tg-mesa .tg-folha .package-list .tags > * { filter: grayscale(1) brightness(.72); border-radius: 0; }
+.tg-mesa .tg-folha pre { border-color: var(--tg-nanquim); }
+.tg-mesa .tg-folha code-mirror { --active-line-color: rgb(11 11 12 / 8%); --gutter-background-color: var(--tg-papel); --gutter-border-color: var(--tg-nanquim); --gutter-text-color: var(--tg-cinza); }
+.tg-mesa .tg-folha .files-list { background: var(--tg-quadro); }
+.tg-mesa .tg-folha .files-list :is(li, a.file) { background: none; }
+.tg-mesa .tg-folha a.content-link { border-radius: 0; }
+.tg-mesa .tg-folha .window-content :is(td, .result-image, header) img[src^="icons/svg/"] { padding: 3px; background: var(--tg-nanquim); }
+
+/* diário: índice em nanquim, página em papel */
+.tg-mesa .tg-folha.journal-sheet .journal-sidebar { background: var(--tg-nanquim); color: var(--tg-claro); }
+.tg-mesa .tg-folha.journal-sheet .journal-sidebar .page-index { color: #b9b7b0; }
+.tg-mesa .tg-folha.journal-sheet .journal-header .title { background: var(--tg-nanquim); border: 0; color: #fff; font-family: 'Reggae One', 'Montserrat', sans-serif; }
+.tg-mesa .tg-folha .journal-entry-page:not(:has(.tg-codex)) :is(h1, h2, h3) { font-family: 'Reggae One', 'Montserrat', sans-serif; border-bottom-color: var(--tg-nanquim); }
+.tg-mesa .tg-folha blockquote { padding: 6px 14px; border: 0; border-left: 4px solid var(--tg-nanquim); font-family: inherit; font-style: italic; }
+
+/* ---------- avisos: o tom vem do quadro, não da cor ---------- */
+.tg-mesa #notifications { gap: 14px; }
+.tg-mesa .notification {
+  --background-color: var(--tg-quadro); --border-color: var(--tg-nanquim);
+  border: 2.5px solid var(--tg-nanquim); border-radius: 0; box-shadow: 0 0 0 3px var(--tg-quadro), 0 0 0 4.5px var(--tg-nanquim), 0 8px 24px rgb(0 0 0 / 40%); color: var(--tg-nanquim); font-weight: 600; text-shadow: none;
+}
+.tg-mesa .notification::before { font-size: 18px; }
+/* cuidado ganha uma faixa de retícula; erro, o quadro em preto */
+.tg-mesa .notification.warning { padding-left: 34px; background: linear-gradient(90deg, transparent 20px, var(--tg-nanquim) 20px 22px, var(--tg-quadro) 22px), radial-gradient(circle, var(--tg-nanquim) 32%, transparent 36%) 0 0 / 6px 6px, var(--tg-quadro); color: var(--tg-nanquim); }
+.tg-mesa .notification.error { --background-color: var(--tg-nanquim); --border-color: #fff; border-color: #fff; box-shadow: 0 0 0 3px var(--tg-nanquim), 0 0 0 4.5px #fff, 0 8px 24px rgb(0 0 0 / 40%); color: #fff; }
+.tg-mesa .notification.progress { background: linear-gradient(90deg, rgb(11 11 12 / 16%) var(--pct), var(--tg-nanquim) var(--pct) calc(var(--pct) + 2px), var(--tg-quadro) calc(var(--pct) + 2px)), var(--tg-quadro); }
+.tg-mesa #notifications > .notification::after { top: -11px; right: -11px; width: 20px; height: 20px; background: var(--tg-quadro); border: 1.5px solid var(--tg-nanquim); color: var(--tg-nanquim); font-size: 12px; line-height: 17px; text-align: center; }
+.tg-mesa .notification-pip { background: #fff; border: 1.5px solid #0b0b0c; }
+
+/* ---------- dicas e menus ---------- */
+.tg-mesa :is(#tooltip, .locked-tooltip):not(:has(.dh-style, .dh-card)) { padding: 6px 12px; background: #0b0b0c; border: 1.5px solid var(--tg-claro); border-radius: 0; outline: 1.5px solid #0b0b0c; box-shadow: none; color: #fff; }
+.tg-mesa #context-menu { --background-color: var(--tg-quadro); --text-color: var(--tg-nanquim); --hover-text-color: #fff; --hover-entry-background: var(--tg-nanquim); --hover-entry-border: transparent; --group-separator: rgb(11 11 12 / 18%); border: 2.5px solid var(--tg-nanquim); border-radius: 0; box-shadow: 0 0 0 3px var(--tg-quadro), 0 0 0 4.5px var(--tg-nanquim), 0 8px 24px rgb(0 0 0 / 40%); font-weight: 600; }
+.tg-mesa #context-menu li.context-item { transition: none; }
+.tg-mesa #context-menu li.context-item > i { width: 1.2em; text-align: center; }
+.tg-mesa #autocomplete { --background-color: var(--tg-quadro); --border-color: var(--tg-nanquim); --active-background-color: var(--tg-nanquim); --active-color: #fff; border-radius: 0; color: var(--tg-nanquim); }
+.tg-mesa #menu { background: #0b0b0c; border: 2.5px solid var(--tg-claro); border-radius: 0; box-shadow: 0 0 0 3px #0b0b0c, 0 0 0 4.5px var(--tg-claro); }
+.tg-mesa #menu #main-menu-items { gap: 2px; padding: 12px; }
+.tg-mesa #menu #main-menu-items li { padding: 9px 14px; }
+.tg-mesa #menu #main-menu-items li > i { opacity: .85; }
+.tg-mesa #menu #main-menu-items li h2 { border: 0; color: inherit; font-size: 20px; }
+.tg-mesa #menu #main-menu-items li:hover { background: var(--tg-claro); color: #0b0b0c; }
+.tg-mesa :is(#tooltip, .locked-tooltip) :is(kbd, .reference) { background: none; border: 1px solid var(--tg-claro); border-radius: 0; box-shadow: none; color: inherit; }
+.tg-mesa :is(#tooltip, .locked-tooltip) .toolclip p.faint { color: #c4c2ba; }
+.tg-mesa .tour-center-step { padding: 8px 14px; background: #0b0b0c; border: 1.5px solid var(--tg-claro); border-radius: 0; outline: 1.5px solid #0b0b0c; box-shadow: none; }
+.tg-mesa .tour-fadeout { border-radius: 0; }
+
+/* ---------- em cima do mapa: o balão de fala e a régua ---------- */
+.tg-mesa .chat-bubble:not(.chatter) { padding: 10px 18px; background: #fff; border: 2.5px solid #0b0b0c; border-radius: 26px 26px 26px 6px; box-shadow: 0 0 0 2.5px #fff; color: #0b0b0c; font-weight: 600; }
+.tg-mesa .chat-bubble.right:not(.chatter) { border-radius: 26px 26px 6px 26px; }
+.tg-mesa .chat-bubble.emote:not(.chatter) { border-style: dashed; }
+.tg-mesa #measurement .waypoint-label { background: #0b0b0c; border: 1.5px solid var(--tg-claro); border-radius: 0; box-shadow: none; color: #fff; }
+.tg-mesa #prosemirror-dropdown { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0; color: var(--tg-nanquim); }
+
+/* ---------- em volta do token ---------- */
+.tg-mesa .placeable-hud {
+  --control-bg-color: rgb(11 11 12 / 90%); --control-border-color: rgb(244 243 238 / 55%); --control-icon-color: var(--tg-claro); --control-hover-bg-color: #0b0b0c; --control-hover-border-color: #fff; --control-hover-icon-color: #fff;
+  --control-active-bg-color: var(--tg-claro); --control-active-border-color: var(--tg-claro); --control-active-icon-color: #0b0b0c; --control-icon-filter: none;
+}
+.tg-mesa .placeable-hud :is(.control-icon, input, .palette) { border-width: 1.5px; border-radius: 0; box-shadow: 0 0 0 1.5px #0b0b0c; }
+.tg-mesa .placeable-hud .control-icon.active { background: var(--tg-claro); color: #0b0b0c; }
+.tg-mesa .placeable-hud .control-icon.active > img { filter: invert(1); }
+.tg-mesa #token-hud .attribute:is(.bar1, .bar2) input { border: 1.5px solid var(--tg-claro); }
+.tg-mesa #token-hud .status-effects .effect-control { filter: grayscale(1) brightness(1.2); opacity: .72; }
+.tg-mesa #token-hud .status-effects .effect-control:is(:hover, .active) { opacity: 1; }
+.tg-mesa #token-hud .status-effects .effect-control.active { outline: 2px solid #fff; outline-offset: -2px; }

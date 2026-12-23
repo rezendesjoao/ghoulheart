@@ -184,7 +184,7 @@ export const CORRECOES = {
         removeThing: '[Botão direito] Remover {thing}', increaseStacks: '[Botão esquerdo] Somar 1', decreaseStacks: '[Botão direito] Tirar 1',
       },
       ItemBrowser: {
-        columnName: 'Nome', spellcasting: 'Conjuração', thresholds: 'Limiares',
+        browserSettings: 'Ajustar', columnName: 'Nome', spellcasting: 'Conjuração', thresholds: 'Limiares',
         hitPointsMin: 'PV (mín.)', hitPointsMax: 'PV (máx.)', stressMin: 'PF (mín.)', stressMax: 'PF (máx.)',
         armorScoreMin: 'PA (mín.)', armorScoreMax: 'PA (máx.)', recallCostMin: 'Custo de Troca (mín.)', recallCostMax: 'Custo de Troca (máx.)',
         folders: {

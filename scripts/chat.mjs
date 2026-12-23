@@ -1,5 +1,6 @@
 /** O chat: cada mensagem é um quadro de mangá, e o texto comprido começa recolhido. */
 import { MOD, cfg } from './comum.mjs';
+import { revestir } from './interface.mjs';
 
 const LONGOS = '.daggerheart.chat details';
 
@@ -45,7 +46,7 @@ export function prepararChat() {
       aberto: 'Mangá, com o texto aberto',
       nao: 'Visual original do Daggerheart',
     },
-    onChange: arrumar,
+    onChange: () => { arrumar(); revestir(); },
   });
   marcar();
 

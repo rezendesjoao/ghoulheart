@@ -394,9 +394,9 @@
 .tg-manga-chat #chat-controls button.ui-control:is(:hover, [aria-pressed="true"]),
 .tg-manga-chat .chat-form .jump-to-bottom:hover { background: #0b0b0c; color: #fff; }
 
-/* o chat destacado em janela própria */
-.tg-manga-chat #chat-popout {
+/* o chat destacado em janela própria; com a interface em mangá, a janela já vem vestida */
+.tg-manga-chat #chat-popout .chat-form { padding-block: 6px; }
+.tg-manga-chat:not(.tg-mesa) #chat-popout {
   background: #f4f3ee; border: 3px solid #0b0b0c; border-radius: 0; box-shadow: 0 0 0 4px #fff, 0 0 0 6px #0b0b0c, 0 14px 44px rgb(0 0 0 / 60%);
   .window-header { background: #0b0b0c; border: 0; border-radius: 0; color: #fff; }
-  .chat-form { padding-block: 6px; }
 }
