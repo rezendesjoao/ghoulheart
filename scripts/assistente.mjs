@@ -161,15 +161,6 @@ function enfeitar(app) {
   if (quadroSubclasse) quadroSubclasse.hidden = ghoul || (cfg('restringir') && !app.setup.class?.uuid);
   if (!ghoul) return;
 
-  const atributo = CONFIG.DH.ACTOR.abilities[app.setup.subclass?.system?.spellcastingTrait];
-  const caixaClasse = raiz.querySelector('.class-card')?.closest('fieldset');
-  caixaClasse?.querySelector('.tg-nota')?.remove();
-  if (atributo) {
-    caixaClasse?.append(Object.assign(document.createElement('p'), {
-      className: 'tg-nota', textContent: `Atributo do Kagune: ${game.i18n.localize(atributo.label)}. Já vem com a classe.`,
-    }));
-  }
-
   // o Kagune é uma habilidade, não uma arma: o quadro de armas vira uma explicação
   const armas = raiz.querySelector('.primary-weapon-card')?.closest('fieldset.equipment-selection');
   if (armas) {

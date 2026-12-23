@@ -1,7 +1,9 @@
 /**
  * O sistema só existe em inglês. Aqui estão, no vocabulário dos livros, os textos do assistente de criação,
  * os nomes que aparecem nele (atributos, domínios, tipos de item) e o que se lê nas mensagens do chat.
+ * O que a mesa escolheu para a ficha e os ajustes na tradução instalada ficam em correcoes.mjs.
  */
+import { CORRECOES, FICHA, LACUNAS } from './correcoes.mjs';
 
 const ASSISTENTE = {
   tabs: {
@@ -83,20 +85,20 @@ const CHAT = {
     Downtime: {
       shortRest: {
         title: 'Descanso curto',
-        tendToWounds: { name: 'Cuidar dos ferimentos', description: 'Descreva como você se remenda às pressas e limpe PV iguais a 1d4 + seu patamar. Pode fazer isso por um aliado em vez de por você.' },
-        clearStress: { name: 'Limpar PF', description: 'Descreva como você desabafa ou se recompõe e limpe PF iguais a 1d4 + seu patamar.' },
-        repairArmor: { name: 'Consertar a armadura', description: 'Descreva como você conserta a armadura às pressas e recupere PA iguais a 1d4 + seu patamar. Pode fazer isso na armadura de um aliado em vez da sua.' },
+        tendToWounds: { name: 'Tratar Feridas', description: 'Descreva como você se remenda às pressas e limpe PV iguais a 1d4 + seu patamar. Pode fazer isso por um aliado em vez de por você.' },
+        clearStress: { name: 'Reduzir Fadiga', description: 'Descreva como você desabafa ou se recompõe e limpe PF iguais a 1d4 + seu patamar.' },
+        repairArmor: { name: 'Reparar Armadura', description: 'Descreva como você conserta a armadura às pressas e recupere PA iguais a 1d4 + seu patamar. Pode fazer isso na armadura de um aliado em vez da sua.' },
         prepare: { name: 'Preparar-se', description: 'Descreva como você se prepara para o que vem pela frente e ganhe 1 PE.' },
         prepareWithFriends: { name: 'Preparar-se em grupo', description: 'Você se prepara com uma ou mais pessoas do grupo, e cada uma ganha 2 PE.' },
       },
       longRest: {
         title: 'Descanso longo',
-        tendToWounds: { name: 'Cuidar dos ferimentos', description: 'Descreva como você cuida dos ferimentos e limpe todos os PV marcados. Pode fazer isso por um aliado em vez de por você.' },
-        clearStress: { name: 'Limpar PF', description: 'Descreva como você desabafa ou se recompõe e limpe todos os PF marcados.' },
-        repairArmor: { name: 'Consertar a armadura', description: 'Descreva como você passa um tempo consertando a armadura e recupere todos os PA dela. Pode fazer isso na armadura de um aliado em vez da sua.' },
+        tendToWounds: { name: 'Tratar Todas as Feridas', description: 'Descreva como você cuida dos ferimentos e limpe todos os PV marcados. Pode fazer isso por um aliado em vez de por você.' },
+        clearStress: { name: 'Zerar Fadiga', description: 'Descreva como você desabafa ou se recompõe e limpe todos os PF marcados.' },
+        repairArmor: { name: 'Reparar Armadura por Completo', description: 'Descreva como você passa um tempo consertando a armadura e recupere todos os PA dela. Pode fazer isso na armadura de um aliado em vez da sua.' },
         prepare: { name: 'Preparar-se', description: 'Descreva como você se prepara para o dia seguinte e ganhe 1 PE.' },
         prepareWithFriends: { name: 'Preparar-se em grupo', description: 'Você se prepara com uma ou mais pessoas do grupo, e cada uma ganha 2 PE.' },
-        workOnAProject: { name: 'Trabalhar em um projeto', description: 'Comece um projeto ou continue um que já está em andamento.' },
+        workOnAProject: { name: 'Trabalhar em um Projeto', description: 'Comece um projeto ou continue um que já está em andamento.' },
       },
     },
   },
@@ -108,9 +110,9 @@ const CHAT = {
     DeathMoves: {
       avoidDeath: { name: 'Evitar a Morte', description: 'Seu personagem escapa da morte e encara as consequências. Ele cai inconsciente por um tempo, e você e o mestre descrevem como a situação piora. Enquanto estiver assim, ele não se move, não age e não pode ser alvo de ataques. Ele acorda quando um aliado limpar 1 PV dele ou mais, ou quando o grupo terminar um descanso longo. Depois de cair, role o seu Dado de Esperança. Se o valor for igual ou menor que o nível do personagem, ele ganha uma cicatriz: risque para sempre um espaço de PE e combine com o mestre o que ela muda na história e como pode ser curada, se puder. Se você riscar o último espaço de PE, a jornada do personagem termina.' },
       riskItAll: { name: 'Arriscar Tudo', description: 'Role os seus Dados de Dualidade. Se o Dado de Esperança for maior, seu personagem continua de pé e limpa PV e PF no valor desse dado, divididos como você quiser. Se o Dado de Medo for maior, ele atravessa o véu da morte. Se os dois derem o mesmo valor, ele continua de pé e limpa todos os PV e PF.' },
-      blazeOfGlory: { name: 'Chama de Glória', description: 'Seu personagem abraça a morte e parte em uma chama de glória. Faça uma última ação: ela é um sucesso crítico automático, se o mestre aprovar, e depois você atravessa o véu da morte. ATENÇÃO: o personagem recebeu o efeito Chama de Glória, e toda Rolagem de Dualidade dele será um crítico.' },
+      blazeOfGlory: { name: 'Sacrifício Glorioso', description: 'Seu personagem abraça a morte e deixa o mundo em um sacrifício glorioso. Faça uma última ação: ela é um sucesso crítico automático, se o mestre aprovar, e depois você atravessa o véu da morte. ATENÇÃO: o personagem recebeu o efeito Sacrifício Glorioso, e toda Rolagem de Dualidade dele será um crítico.' },
     },
-    DomainCardTypes: { ability: 'Habilidade', spell: 'Feitiço', grimoire: 'Grimório' },
+    DomainCardTypes: { ability: 'Talento', spell: 'Feitiço', grimoire: 'Grimório' },
     HealingType: {
       hitPoints: { name: 'PV', inChatRoll: 'Dano' }, stress: { name: 'PF', inChatRoll: 'PF' }, hope: { name: 'PE', inChatRoll: 'PE' },
       armor: { name: 'PA', inChatRoll: 'PA' }, fear: { name: 'Medo', inChatRoll: 'Medo' }, resource: { name: 'Recurso', inChatRoll: 'Recurso' },
@@ -139,7 +141,7 @@ const CHAT = {
         gainScar: 'Você ganhou uma cicatriz.',
         avoidScar: 'Você escapou de uma nova cicatriz.',
         journeysEnd: 'Com {scars} cicatrizes, você riscou o último espaço de PE. A jornada do seu personagem termina aqui.',
-        blazeOfGlory: 'O efeito Chama de Glória foi aplicado.',
+        blazeOfGlory: 'O efeito Sacrifício Glorioso foi aplicado.',
         riskItAllCritical: 'Crítico! Todos os PV e PF marcados foram limpos.',
         riskItAllFailure: 'O Dado de Medo foi maior. Você atravessou o véu da morte.',
         riskItAllSuccess: 'O Dado de Esperança foi maior: limpe até {hope} PV e PF.',
@@ -167,19 +169,56 @@ const CHAT = {
   },
 };
 
+/** Entrega cada texto de um grupo com o caminho completo dele. */
+function percorrer(textos, fazer, caminho = '') {
+  for (const [chave, valor] of Object.entries(textos)) {
+    const aqui = caminho ? `${caminho}.${chave}` : chave;
+    if (typeof valor === 'object') percorrer(valor, fazer, aqui);
+    else fazer(aqui, valor);
+  }
+}
+
+/** A tradução do TaylorHo grava todos os textos dela de novo depois deste aviso, sem hora certa para acabar. */
+const TRADUCAO = 'daggerheart-translations-pt-br';
+
+/**
+ * O grupo onde um texto mora e o nome dele ali. De uma versão para outra o sistema troca texto por grupo e grupo por texto:
+ * o que não cabe mais fica de fora, sem levar os outros junto.
+ */
+function lugar(translations, caminho) {
+  const partes = caminho.split('.');
+  const nome = partes.pop();
+  let grupo = translations;
+  for (const p of partes) {
+    grupo = grupo[p] ??= {};
+    if (typeof grupo !== 'object') return null;
+  }
+  return typeof grupo[nome] === 'object' ? null : { grupo, nome };
+}
+
 export function aplicarTextos() {
   const { translations, lang } = game.i18n;
-  const emPortugues = lang.startsWith('pt');
-  const por = (caminho, valor, sempre = false) => {
-    if (typeof valor === 'object') return Object.entries(valor).forEach(([k, v]) => por(`${caminho}.${k}`, v, sempre));
-    // em português, quem já tem uma tradução do sistema instalada fica com a dela
-    if (sempre || !foundry.utils.hasProperty(translations, caminho)) foundry.utils.setProperty(translations, caminho, valor);
+  const foundryEmPortugues = lang.startsWith('pt');
+
+  // o que já veio traduzido fica; com o Foundry em inglês, a tradução instalada ainda vai chegar e passar por cima
+  const completar = (caminho, valor) => {
+    const l = lugar(translations, caminho);
+    if (l && (!foundryEmPortugues || l.grupo[l.nome] === undefined)) l.grupo[l.nome] = valor;
   };
-  por('DAGGERHEART.APPLICATIONS.CharacterCreation', ASSISTENTE, !emPortugues);
-  if (!emPortugues) return;
-  for (const [k, [nome, sigla]] of Object.entries(ATRIBUTOS)) por(`DAGGERHEART.CONFIG.Traits.${k}`, { name: nome, short: sigla });
-  for (const [k, nome] of Object.entries(DOMINIOS)) por(`DAGGERHEART.GENERAL.Domain.${k}.label`, nome);
-  for (const [k, nome] of Object.entries(TIPOS)) por(`TYPES.Item.${k}`, nome);
-  por('DAGGERHEART.UI.ItemBrowser', NAVEGADOR);
-  por('DAGGERHEART', CHAT);
+  // este texto vale mais do que qualquer tradução: quem gravar por cima depois não muda nada
+  const fixar = (caminho, valor) => {
+    const l = lugar(translations, caminho);
+    if (l) Object.defineProperty(l.grupo, l.nome, { configurable: true, enumerable: true, get: () => valor, set() {} });
+  };
+
+  percorrer({ DAGGERHEART: { APPLICATIONS: { CharacterCreation: ASSISTENTE } } }, fixar);
+  if (!foundryEmPortugues && !game.modules.get(TRADUCAO)?.active) return;
+
+  const comRotulo = Object.fromEntries(Object.entries(DOMINIOS).map(([k, label]) => [k, { label }]));
+  const comSigla = Object.fromEntries(Object.entries(ATRIBUTOS).map(([k, [name, short]]) => [k, { name, short }]));
+  percorrer({ TYPES: { Item: TIPOS }, DAGGERHEART: { CONFIG: { Traits: comSigla }, GENERAL: { Domain: comRotulo }, UI: { ItemBrowser: NAVEGADOR } } }, completar);
+  percorrer({ DAGGERHEART: CHAT }, completar);
+  percorrer(LACUNAS, completar);
+  percorrer(CORRECOES, fixar);
+  percorrer(FICHA, fixar);
 }

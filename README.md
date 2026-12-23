@@ -67,7 +67,13 @@ As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiai
 
 Cada mensagem é um quadro. A rolagem mostra o número, se saiu com Esperança ou com Medo e os dados; um clique nela abre a fórmula. Com Medo, o quadro fica preto. No crítico, saem as linhas de foco. A descrição das habilidades e o texto das cartas começam recolhidos, e também abrem com um clique.
 
-Fala de personagem vira balão, sussurro tem linha tracejada, e cada alvo ocupa uma linha. Com o Foundry em português, as palavras do chat também ficam em português, a não ser que você já use uma tradução do sistema.
+Fala de personagem vira balão, sussurro tem linha tracejada, e cada alvo ocupa uma linha.
+
+## Em português
+
+Com o Foundry em português, o módulo já traduz o assistente, os nomes da ficha, o repouso e o chat, com os termos do livro básico brasileiro. Para o resto do sistema, use junto a [tradução do TaylorHo](https://github.com/TaylorHo/fvtt-daggerheart-translations-pt-br): os dois se completam, e o módulo ajusta os textos em que ela ainda não usa os termos do livro.
+
+Na ficha, os rótulos são curtos, **PV, PF e PA**, e a biografia tem **Alcunha** e **Filiação** no lugar de Pronomes e Fé.
 
 ## Subir de nível
 
