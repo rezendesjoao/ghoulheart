@@ -4,7 +4,8 @@
  * A Fome é o contador que já mora na habilidade Kakugan e liga sozinho o dano de Voraz: aqui só se mexe nele.
  * A Exposição não tem lugar no sistema, então fica guardada como marca do módulo no próprio personagem.
  */
-import { MOD, PREFIXO, ouvir } from './comum.mjs';
+import { classesNaFicha, tiposDe } from './ciclo.mjs';
+import { CLASSES, MOD, PREFIXO, ouvir } from './comum.mjs';
 
 const ESTAGIOS = ['Saciado', 'Faminto', 'Voraz', 'Selvagem'];
 const MARCOS = [[10, 'Cerco'], [8, 'Nome'], [5, 'Dossiê'], [3, 'Suspeita'], [0, 'Ninguém desconfia']];
@@ -52,8 +53,40 @@ function trilha({ nome, valor, max, estado, dica, editavel, mudar }) {
   return linha;
 }
 
+/** Com que tipo a ficha conta no ciclo de vantagens. */
+function escolhaDeTipo(ator, nome, opcoes, editavel) {
+  const linha = document.createElement('label');
+  linha.className = 'tg-tipo';
+  const lista = document.createElement('select');
+  lista.disabled = !editavel;
+  const tipos = tiposDe(ator);
+  const atual = tipos.length === CLASSES.length ? 'todos' : tipos[0] ?? '';
+  for (const [valor, texto] of opcoes) lista.add(new Option(texto, valor, false, valor === atual));
+  lista.addEventListener('change', (evento) => {
+    // não é um campo da ficha: o formulário do sistema não precisa saber dele
+    evento.stopPropagation();
+    ator.setFlag(MOD, 'kagune', lista.value);
+  });
+  linha.append(Object.assign(document.createElement('strong'), { textContent: nome }), lista);
+  linha.dataset.tooltipText = 'Ciclo de vantagens: Ukaku vence Bikaku, que vence Rinkaku, que vence Koukaku, que vence Ukaku. Quem vence causa +2 de dano, somado sozinho.';
+  return linha;
+}
+const comNome = (classes) => classes.map((c) => [c, c[0].toUpperCase() + c.slice(1)]);
+
+function desenharAdversario(app, ator) {
+  if (!game.user.isGM) return;
+  const depoisDe = app.element.querySelector('.adversary-sidebar-sheet .info-section') ?? app.element.querySelector('.sidebar-content .portrait');
+  if (!depoisDe) return;
+  app.element.querySelector('.tg-marcadores')?.remove();
+  const quadro = document.createElement('section');
+  quadro.className = 'tg-marcadores';
+  quadro.append(escolhaDeTipo(ator, 'Kagune', [['', 'Nenhum'], ...comNome(CLASSES), ['todos', 'Os quatro']], app.isEditable));
+  depoisDe.after(quadro);
+}
+
 function desenhar(app) {
   const ator = app.document;
+  if (ator?.documentName === 'Actor' && ator.type === 'adversary' && app.element instanceof HTMLElement) desenharAdversario(app, ator);
   if (ator?.documentName !== 'Actor' || ator.type !== 'character' || !(app.element instanceof HTMLElement)) return;
   const depoisDe = app.element.querySelector('.character-sidebar-sheet .info-section') ?? app.element.querySelector('.sidebar-content .portrait');
   if (!depoisDe) return;
@@ -77,6 +110,8 @@ function desenhar(app) {
     dica: 'Marcos: 3 Suspeita, 5 Dossiê, 8 Nome, 10 Cerco.', editavel,
     mudar: (v) => ator.setFlag(MOD, 'exposicao', v),
   }));
+  const duplas = classesNaFicha(ator);
+  if (duplas.length > 1) quadro.append(escolhaDeTipo(ator, 'Kagune à mostra', comNome(duplas), editavel));
   depoisDe.after(quadro);
 }
 

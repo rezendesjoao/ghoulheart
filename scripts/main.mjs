@@ -3,10 +3,12 @@ import { prepararAssistente, prepararNavegador } from './assistente.mjs';
 import { prepararAvanco } from './avanco.mjs';
 import { prepararChat } from './chat.mjs';
 import { ImportarDiarios, boasVindas, importarDiarios } from './diarios.mjs';
+import { cicloNasFichas, prepararCiclo } from './ciclo.mjs';
 import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
 import { prepararMarcadores } from './marcadores.mjs';
+import { nomesNasFichas, prepararNomes } from './nomes.mjs';
 import { aplicarTextos } from './textos.mjs';
 import { arteNasCartas, prepararVisual } from './visual.mjs';
 
@@ -34,7 +36,7 @@ Hooks.once('init', () => {
   game.settings.registerMenu(MOD, 'importarDiarios', {
     name: 'Diários na barra lateral',
     label: 'Importar os diários',
-    hint: 'Copia os 10 diários para a aba Diários deste mundo, com pasta e permissões prontas. Rodar de novo atualiza o texto.',
+    hint: 'Copia os 11 diários para a aba Diários deste mundo, com pasta e permissões prontas. Rodar de novo atualiza o texto.',
     icon: 'fa-solid fa-book-open', type: ImportarDiarios, restricted: true,
   });
 
@@ -45,6 +47,8 @@ Hooks.once('init', () => {
   prepararFicha();
   prepararMarcadores();
   prepararDinheiro();
+  prepararCiclo();
+  prepararNomes();
   game.modules.get(MOD).api = { EscolhasDoKagune, atualizarPele, importarDiarios };
 });
 
@@ -56,5 +60,7 @@ Hooks.once('ready', async () => {
   prepararNavegador();
   await arteNasCartas();
   await umaMoedaSo();
+  await cicloNasFichas();
+  await nomesNasFichas();
   await boasVindas();
 });

@@ -20,12 +20,12 @@ Tudo fica na pasta **Tokyo Ghoul × Daggerheart** da aba de compêndios.
 
 | Compêndio | Quem vê | O que tem |
 |---|---|---|
-| Personagem | Todos | 4 classes Kagune, 116 Fundações, Especializações e Maestrias, o Ghoul e 7 variantes, Meio-Humano, 9 comunidades, 27 cartas do domínio Kagune, Pele de Ghoul |
+| Personagem | Todos | 4 classes Kagune, 156 Fundações, Especializações e Maestrias, o Ghoul e 7 variantes, Meio-Humano, 9 comunidades, 39 cartas do domínio Kagune, Pele de Ghoul |
 | Itens e Peças Únicas | Todos | 17 consumíveis e 10 peças únicas |
 | Quinques e Arsenal | Mestre | 15 Quinques, 9 truques de oficina e o arsenal da Comissão |
 | Adversários | Mestre | 39 adversários, do recruta ao Colosso do Subsolo |
 | Ambientes | Mestre | 13 ambientes |
-| Diários dos Jogadores | Todos | Manual, classes, domínio, Kakuja e itens |
+| Diários dos Jogadores | Todos | Manual, classes, Kagunes de Exemplo, domínio, Kakuja e itens |
 | Diários do Mestre | Mestre | Mundo, Quinques, bestiário e caderno do mestre |
 
 ## Criar um personagem
@@ -39,17 +39,29 @@ Use o assistente do próprio sistema: o botão **Criar personagem**, no alto de 
 
 A Pele de Ghoul já entra como armadura. Ao terminar, abre a janela **Escolhas do Kagune**, para as Fundações. Ela sabe quantas a sua variante dá.
 
+## Kagunes de Exemplo
+
+Quer jogar com um Kagune igual ao do Ayato? O diário **Kagunes de Exemplo** traz 20 já montados do nível 1 ao 10, cinco de cada tipo: Touka, Ayato, Yomo, Eto e Takizawa; Tsukiyama, Urie, Naki, Hinami e Donato; Kaneki, Rize, Yamori, Saiko e Kurona; Nishiki, Koma, Noro, Tatara e Mutsuki. A última página tem a receita curta de todos os outros.
+
+Cada nome de habilidade ali é um link: clique para ler ou arraste para a ficha.
+
 ## Fome, Exposição e Dinheiro
 
 Embaixo do retrato, na ficha, ficam a **Fome** (0 a 3) e a **Exposição** (0 a 10), com o nome do estágio atual. Clique em uma casa para marcar até ela, e na última marcada para voltar uma. A Fome é a mesma do contador do Kakugan: em Voraz, o dano extra entra sozinho.
 
 O ouro vira uma moeda só, **Dinheiro**. Na primeira vez que o mestre entra no mundo, o módulo muda a configuração de moedas do sistema e converte o que as fichas já tinham: 1 punhado vale 10, 1 bolsa vale 100 e 1 baú vale 1.000.
 
+## Ciclo de vantagens
+
+Ukaku vence Bikaku, que vence Rinkaku, que vence Koukaku, que vence Ukaku. Quem ataca o tipo que vence causa **+2 de dano**, e o módulo soma sozinho: marque o alvo e role. O bônus aparece com o nome na conta do dano. Com vários alvos de tipos diferentes, ele entra só em quem deve, na hora de aplicar.
+
+O tipo do personagem vem da classe. O do adversário fica na ficha dele, em **Kagune**, que só o mestre vê: os do bestiário já vêm marcados, e os que trocam de tipo você escolhe ali.
+
 ## Visual de mangá
 
 As fichas, as janelas do sistema, os diários e o chat ficam em preto e branco, com quadros de traço grosso, retícula e linhas de foco. O retrato do personagem também sai em preto e branco, mas o arquivo da imagem não muda. Cada pessoa escolhe até onde vai nas configurações.
 
-As 27 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiais. Cartas que já estavam em fichas trocam o ícone antigo sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está.
+As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiais. Cartas que já estavam em fichas trocam o ícone antigo sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está.
 
 ### O chat
 
@@ -71,7 +83,7 @@ A janela também fica no menu do alto da ficha.
 | Abrir as escolhas do Kagune sozinho | Por jogador. Desligada, a janela só abre pelo menu da ficha. |
 | Fichas com visual de mangá | Por jogador: todas as janelas do sistema (de fábrica), só a ficha de personagem, ou o visual original do Daggerheart. |
 | Chat com visual de mangá | Por jogador: mangá com o texto recolhido (de fábrica), mangá com o texto aberto, ou o visual original do Daggerheart. |
-| Importar os diários | Copia os 10 diários para a aba Diários, com pasta e permissões. Rodar de novo atualiza o texto, apaga as páginas do módulo que saíram do livro e não duplica. |
+| Importar os diários | Copia os 11 diários para a aba Diários, com pasta e permissões. Rodar de novo atualiza o texto, apaga as páginas do módulo que saíram do livro e não duplica. |
 
 ## O que fica com você
 

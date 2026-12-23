@@ -49,7 +49,7 @@ export class ImportarDiarios extends ApplicationV2 {
       classes: ['tg-recado'],
       window: { title: 'Importar os diários', icon: 'fa-solid fa-book-open' },
       position: { width: 480 },
-      content: '<p>Copia os 10 diários para a aba Diários deste mundo, em uma pasta própria. Os dos jogadores já entram visíveis para todos, e os do mestre, só para você.</p><p>Se eles já estiverem no mundo, só as páginas do módulo mudam: o texto é atualizado, e as que saíram do livro são apagadas.</p>',
+      content: '<p>Copia os 11 diários para a aba Diários deste mundo, em uma pasta própria. Os dos jogadores já entram visíveis para todos, e os do mestre, só para você.</p><p>Se eles já estiverem no mundo, só as páginas do módulo mudam: o texto é atualizado, e as que saíram do livro são apagadas.</p>',
     });
     if (sim) await importarDiarios();
     return this;
@@ -64,7 +64,7 @@ export async function boasVindas() {
     window: { title: 'Tokyo Ghoul × Daggerheart', icon: 'fa-solid fa-eye' },
     position: { width: 520 },
     content: `<div class="tg-boas-vindas"><p>O módulo está ativo. Os compêndios ficam na pasta <strong>Tokyo Ghoul × Daggerheart</strong>, e o assistente de criação já mostra só as opções do cenário.</p>
-      <p>Quer copiar os 10 diários para a aba Diários deste mundo? Os dos jogadores já entram visíveis para todos. Eles também funcionam direto do compêndio, e dá para importar depois em <em>Configurações do Jogo</em>.</p></div>`,
+      <p>Quer copiar os 11 diários para a aba Diários deste mundo? Os dos jogadores já entram visíveis para todos. Eles também funcionam direto do compêndio, e dá para importar depois em <em>Configurações do Jogo</em>.</p></div>`,
     buttons: [
       { action: 'importar', label: 'Importar os diários', icon: 'fa-solid fa-book-open', default: true },
       { action: 'depois', label: 'Agora não', icon: 'fa-solid fa-xmark' },

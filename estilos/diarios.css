@@ -166,6 +166,8 @@
 }
 .tg-codex tr:last-child td{border-bottom:0}
 .tg-codex td:first-child{font-weight:600}
+/* nome em negrito e explicação na mesma célula: só o nome pesa */
+.tg-codex td:first-child:has(> strong){font-weight:400}
 .tg-codex td strong{color:var(--nanquim);font-weight:700}
 
 /* ---------- CHIP ---------- */
@@ -496,6 +498,14 @@
 .tg-codex .quinque-item.rare-lendario .qhead{margin:-12px -14px 10px;padding:10px 14px;background:var(--nanquim);color:#fff}
 .tg-codex .quinque-item.rare-lendario .qhead .rare{color:#fff}
 
+/* ---------- KAGUNES DE EXEMPLO: rótulos em uma coluna, escolhas na outra ---------- */
+.tg-codex .exemplos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin:18px 0}
+.tg-codex .exemplo .row{position:relative;margin:0;padding:6px 0 6px 7.2rem;border-top:1px solid var(--nanquim);line-height:1.5}
+.tg-codex .exemplo .row > b{position:absolute;top:8px;left:0;width:6.8rem;margin:0}
+.tg-codex .exemplo .qhead + .row{border-top:0}
+.tg-codex .receitas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:14px 0}
+.tg-codex .receita p{margin:0 0 6px;font-size:.95rem;font-style:italic;line-height:1.45}
+
 /* ---------- responsivo ---------- */
 @media(max-width:640px){
   .tg-codex .hunger-stages{grid-template-columns:repeat(2,1fr)}
@@ -525,6 +535,8 @@
 .tg-codex a.content-link{
   padding:0 5px;background:var(--quadro);border:1.5px solid var(--nanquim);border-radius:0;color:var(--nanquim);
 }
+/* em coluna estreita, o nome comprido quebra a linha em vez de empurrar a tabela para fora do quadro */
+.tg-codex :is(td,.exemplo,.receita) a.content-link{display:inline-block;margin:1px 0;white-space:normal;word-break:normal;line-height:1.35}
 .tg-codex a.content-link:hover{background:var(--nanquim);color:#fff;text-shadow:none}
 .tg-codex a.content-link i{color:inherit}
 .tg-codex :is(.feat-item.mastery,.kakuja-box,.risk-extreme,.t-sss,.warn) a.content-link{border-color:#fff}

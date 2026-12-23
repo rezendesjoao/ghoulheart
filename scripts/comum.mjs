@@ -17,6 +17,7 @@ export const ouvir = (nome, fn) => Hooks.on(nome, (...args) => {
 });
 
 let indice = null;
+let pronto = [];
 
 /**
  * O que há no compêndio Personagem: nome, imagem, texto e as marcas do módulo.
@@ -26,7 +27,8 @@ export function indicePersonagem() {
   indice ??= game.packs.get(`${MOD}.personagem`).getIndex({ fields: [`flags.${MOD}`, 'system.description'] })
     .then((vivo) => vivo.map((e) => ({
       uuid: e.uuid, name: e.name, type: e.type, img: e.img, sort: e.sort, descricao: e.system?.description ?? '', marcas: e.flags?.[MOD] ?? {},
-    })));
+    })))
+    .then((lista) => (pronto = lista));
   return indice;
 }
 
@@ -39,6 +41,14 @@ export async function marcasDe(item) {
   if (!origem.startsWith(PREFIXO)) return null;
   const m = (await indicePersonagem()).find((e) => e.uuid === origem)?.marcas;
   return m?.chave ? m : null;
+}
+
+/** O mesmo, sem espera, para contas que não podem parar no meio. Vale depois que o mundo abriu. */
+export function marcasJa(item) {
+  const proprias = item?.flags?.[MOD];
+  if (proprias?.chave) return proprias;
+  const origem = item?._stats?.compendiumSource ?? '';
+  return origem.startsWith(PREFIXO) ? pronto.find((e) => e.uuid === origem)?.marcas ?? null : null;
 }
 
 /** Qual das quatro classes o personagem tem, ou null se não for ghoul. */
