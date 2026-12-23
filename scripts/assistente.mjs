@@ -1,5 +1,5 @@
 /**
- * Deixa o assistente de criação do sistema só com as opções de Tokyo Ghoul.
+ * Deixa o assistente de criação do sistema só com as opções de Ghoulheart.
  *
  * O assistente continua sendo o do Daggerheart. O módulo muda quatro coisas:
  *  - o navegador de compêndios, quando aberto por ele, só mostra o que é permitido;
@@ -7,7 +7,7 @@
  *  - escolhida a classe, a Pele de Ghoul já entra como armadura;
  *  - o Atributo do Kagune é fixo, então a subclasse que o guarda entra sozinha e o quadro dela some.
  */
-import { MOD, PREFIXO, cfg, indicePersonagem } from './comum.mjs';
+import { MOD, NOME, PREFIXO, cfg, indicePersonagem } from './comum.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 
 // Na subida de nível e nos botões da ficha, só estas escolhas são filtradas. No assistente, tudo.
@@ -107,7 +107,7 @@ export function prepararAssistente() {
     // a leitura do que foi arrastado precisa ser imediata: depois de um await, o navegador esvazia o evento
     const { uuid } = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (cfg('restringir') && uuid && !permitido(fromUuidSync(uuid))) {
-      ui.notifications.warn('Esta opção não faz parte de Tokyo Ghoul × Daggerheart. Escolha uma da lista do assistente.');
+      ui.notifications.warn(`Esta opção não faz parte de ${NOME}. Escolha uma da lista do assistente.`);
       return;
     }
     await soltar.call(this, event);

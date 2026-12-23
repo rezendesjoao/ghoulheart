@@ -1,6 +1,7 @@
 /** Nomes e consultas que os outros scripts usam. */
 
 export const MOD = 'tokyo-ghoul-dh';
+export const NOME = 'Ghoulheart';
 export const PREFIXO = `Compendium.${MOD}.`;
 export const CLASSES = ['ukaku', 'koukaku', 'rinkaku', 'bikaku'];
 

@@ -1,5 +1,5 @@
 /** Copia os diários do compêndio para a barra lateral do mundo, já com pasta, permissões e links entre si. */
-import { MOD } from './comum.mjs';
+import { MOD, NOME } from './comum.mjs';
 
 const { ApplicationV2, DialogV2 } = foundry.applications.api;
 const PACOTES = ['diarios', 'diarios-mestre'];
@@ -10,7 +10,7 @@ export async function importarDiarios() {
   const marca = (f) => f.getFlag(MOD, 'pasta');
   const pasta = game.folders.find((f) => f.type === 'JournalEntry' && marca(f))
     ?? await Folder.implementation.create({
-      name: 'Tokyo Ghoul × Daggerheart', type: 'JournalEntry', color: '#7c1d1d', sorting: 'm', flags: { [MOD]: { pasta: true } },
+      name: NOME, type: 'JournalEntry', color: '#7c1d1d', sorting: 'm', flags: { [MOD]: { pasta: true } },
     });
 
   let novos = 0;
@@ -38,7 +38,7 @@ export async function importarDiarios() {
       atualizadas += mudar.length + faltam.length;
     }
   }
-  ui.notifications.info(`Diários de Tokyo Ghoul: ${novos} importados, ${atualizadas} páginas atualizadas.`);
+  ui.notifications.info(`Diários de ${NOME}: ${novos} importados, ${atualizadas} páginas atualizadas.`);
   return { novos, atualizadas };
 }
 
@@ -61,9 +61,9 @@ export async function boasVindas() {
   await game.settings.set(MOD, 'boasVindas', true);
   const resposta = await DialogV2.wait({
     classes: ['tg-recado'],
-    window: { title: 'Tokyo Ghoul × Daggerheart', icon: 'fa-solid fa-eye' },
+    window: { title: NOME, icon: 'fa-solid fa-eye' },
     position: { width: 520 },
-    content: `<div class="tg-boas-vindas"><p>O módulo está ativo. Os compêndios ficam na pasta <strong>Tokyo Ghoul × Daggerheart</strong>, e o assistente de criação já mostra só as opções do cenário.</p>
+    content: `<div class="tg-boas-vindas"><p>O módulo está ativo. Os compêndios ficam na pasta <strong>${NOME}</strong>, e o assistente de criação já mostra só as opções do cenário.</p>
       <p>Quer copiar os 11 diários para a aba Diários deste mundo? Os dos jogadores já entram visíveis para todos. Eles também funcionam direto do compêndio, e dá para importar depois em <em>Configurações do Jogo</em>.</p></div>`,
     buttons: [
       { action: 'importar', label: 'Importar os diários', icon: 'fa-solid fa-book-open', default: true },

@@ -1,6 +1,6 @@
-# Tokyo Ghoul × Daggerheart
+# Ghoulheart
 
-Módulo do Foundry VTT com o homebrew de Tokyo Ghoul para o sistema [Daggerheart](https://github.com/Foundryborne/daggerheart), em português.
+Homebrew de Tokyo Ghoul para [Daggerheart](https://github.com/Foundryborne/daggerheart), em português, como módulo do Foundry VTT.
 
 Feito e testado no **Foundry 14.371** com o **Daggerheart 2.14.1**.
 
@@ -9,14 +9,14 @@ Feito e testado no **Foundry 14.371** com o **Daggerheart 2.14.1**.
 No Foundry, abra **Instalar Módulo** e cole este endereço no campo do manifesto:
 
 ```
-https://github.com/rezendesjoao/tokyo-ghoul-dh/releases/latest/download/module.json
+https://github.com/rezendesjoao/ghoulheart/releases/latest/download/module.json
 ```
 
 Depois entre no mundo e ligue o módulo em **Gerenciar Módulos**. Na primeira vez, ele pergunta ao mestre se quer copiar os diários para a barra lateral.
 
 ## O que vem
 
-Tudo fica na pasta **Tokyo Ghoul × Daggerheart** da aba de compêndios.
+Tudo fica na pasta **Ghoulheart** da aba de compêndios.
 
 | Compêndio | Quem vê | O que tem |
 |---|---|---|
@@ -85,7 +85,7 @@ A janela também fica no menu do alto da ficha.
 
 | Opção | O que faz |
 |---|---|
-| Só opções de Tokyo Ghoul na criação de personagem | Ligada de fábrica. Desligue em mesas mistas: as opções oficiais e o Meio-Humano voltam a aparecer. |
+| Só opções de Ghoulheart na criação de personagem | Ligada de fábrica. Desligue em mesas mistas: as opções oficiais e o Meio-Humano voltam a aparecer. |
 | Abrir as escolhas do Kagune sozinho | Por jogador. Desligada, a janela só abre pelo menu da ficha. |
 | Fichas com visual de mangá | Por jogador: todas as janelas do sistema (de fábrica), só a ficha de personagem, ou o visual original do Daggerheart. |
 | Chat com visual de mangá | Por jogador: mangá com o texto recolhido (de fábrica), mangá com o texto aberto, ou o visual original do Daggerheart. |

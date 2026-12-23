@@ -1,4 +1,4 @@
-import { MOD } from './comum.mjs';
+import { MOD, NOME } from './comum.mjs';
 import { prepararAssistente, prepararNavegador } from './assistente.mjs';
 import { prepararAvanco } from './avanco.mjs';
 import { prepararChat } from './chat.mjs';
@@ -7,6 +7,7 @@ import { cicloNasFichas, prepararCiclo } from './ciclo.mjs';
 import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
+import { nomeNoMundo, prepararNome } from './ghoulheart.mjs';
 import { prepararMarcadores } from './marcadores.mjs';
 import { nomesNasFichas, prepararNomes } from './nomes.mjs';
 import { aplicarTextos } from './textos.mjs';
@@ -23,7 +24,7 @@ Hooks.once('init', () => {
   };
 
   game.settings.register(MOD, 'restringir', {
-    name: 'Só opções de Tokyo Ghoul na criação de personagem',
+    name: `Só opções de ${NOME} na criação de personagem`,
     hint: 'O assistente de criação, a subida de nível e os botões da ficha mostram só as classes, ancestralidades, comunidades e cartas do cenário. As cartas de Graça, Valor, Lâmina e Falange continuam sendo as oficiais. Desligue em mesas mistas.',
     scope: 'world', config: true, type: Boolean, default: true,
   });
@@ -49,6 +50,7 @@ Hooks.once('init', () => {
   prepararDinheiro();
   prepararCiclo();
   prepararNomes();
+  prepararNome();
   game.modules.get(MOD).api = { EscolhasDoKagune, atualizarPele, importarDiarios };
 });
 
@@ -62,5 +64,6 @@ Hooks.once('ready', async () => {
   await umaMoedaSo();
   await cicloNasFichas();
   await nomesNasFichas();
+  await nomeNoMundo();
   await boasVindas();
 });
