@@ -224,12 +224,14 @@
   content: ""; position: absolute; inset: auto 0 0; height: 110px; pointer-events: none;
   background: url("../assets/tinta/reticula.png") left bottom / 7px 110px repeat-x;
 }
-/* o número inverte onde a tinta da barra passa por baixo dele */
-.application.tg-manga .status-bar progress.progress-bar { background: #fff; border: 2px solid #fff; border-radius: 0; outline: 2px solid var(--tg-nanquim); }
-.application.tg-manga .status-bar progress.progress-bar::-webkit-progress-bar { background: #fff; border-radius: 0; }
-.application.tg-manga .status-bar progress.progress-bar::-webkit-progress-value { background: var(--tg-nanquim); border-radius: 0; }
-.application.tg-manga .status-bar progress.progress-bar::-moz-progress-bar { background: var(--tg-nanquim); border-radius: 0; }
-.application.tg-manga .status-bar .status-value > :not(progress) { background: none; border: 0; outline: 0; color: #fff; font-weight: 700; mix-blend-mode: difference; }
+/* o número inverte onde a tinta da barra passa por baixo dele; o seletor vai pelo conteúdo, porque o quadro em volta
+   se chama .status-bar até a 2.13 do sistema e .status-section da 2.14 em diante */
+.application.tg-manga .status-value > progress.progress-bar { background: #fff; border: 2px solid #fff; border-radius: 0; outline: 2px solid var(--tg-nanquim); }
+.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-bar { background: #fff; border-radius: 0; }
+.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-value { background: var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .status-value > progress.progress-bar::-moz-progress-bar { background: var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .status-value:has(> progress) { border-radius: 0; }
+.application.tg-manga .status-value:has(> progress) > :not(progress) { background: none; border: 0; outline: 0; color: #fff; font-weight: 700; mix-blend-mode: difference; }
 .application.tg-manga :is(.status-number .status-value, .threshold-section) { border-width: 2px; border-radius: 0; }
 
 /* ---------- ficha do módulo Daggerheart Sleek UI, para quem usa ---------- */

@@ -38,6 +38,9 @@ function tiposDoAtaque({ actor, item, action }) {
   return m?.classe && item.type === 'feature' ? daMarca(m.classe) : [];
 }
 
+/** Quem é o alvo. No chat vem o endereço do ator; na rolagem automática da 2.14 em diante, o próprio token. */
+const atorDe = (alvo) => alvo.actor ?? (alvo.actorId ? foundry.utils.fromUuidSync(alvo.actorId) : null);
+
 const protegido = (ator) => ator.effects.some((e) => !e.disabled && e.name === 'Adaptação RC');
 const vence = (tipos, alvo) => {
   if (!alvo || protegido(alvo)) return false;
@@ -49,47 +52,94 @@ function atingidos({ targets, evaluated, message, source }) {
   // pelo botão do chat, o sistema 2.13.6 entrega a lista vazia: os alvos estão na mensagem do ataque
   const naMensagem = message?.system?.targets ?? game.messages.get(source?.message)?.system?.targets;
   return (targets?.length ? targets : naMensagem ?? []).filter((t) => {
-    if (t.hitResult) return t.hitResult.success;
-    const alvo = t.difficulty || t.evasion;
-    return !evaluated || !alvo || evaluated.isCritical || evaluated.total >= alvo;
+    const ficha = atorDe(t)?.system;
+    const alvo = t.difficulty || t.evasion || ficha?.difficulty || ficha?.evasion;
+    // conta própria primeiro: com a automação ligada, a 2.14.1 marca como erro até quem foi atingido
+    if (evaluated && alvo) return evaluated.isCritical || evaluated.total >= alvo;
+    return t.hitResult?.success ?? true;
   });
 }
 
-export function prepararCiclo() {
-  game.settings.register(MOD, 'cicloMais2', { scope: 'world', config: false, type: Boolean, default: false });
+/** O que o ciclo faz com uma rolagem de dano, ou null se não é ataque de Kagune nem de Quinque. */
+function contar(rolagem) {
+  const tipos = rolagem.hasHealing ? [] : tiposDoAtaque(rolagem);
+  if (!tipos.length) return null;
+  const alvos = atingidos(rolagem);
+  return { tipos, somado: alvos.length > 0 && alvos.every((t) => vence(tipos, atorDe(t))) ? BONUS : 0 };
+}
 
-  const { prototype: rolagem } = CONFIG.Dice.daggerheart.DamageRoll;
+/** Até a 2.13, cada rolagem de dano junta os próprios bônus. */
+function somarNaRolagem(rolagem) {
   const bonus = rolagem.getRollBonuses;
   rolagem.getRollBonuses = function (formula) {
     const lista = bonus.call(this, formula);
     try {
-      const tipos = this.options.hasHealing ? [] : tiposDoAtaque(this.options);
-      if (!tipos.length || !formula?.roll) return lista;
-      const alvos = atingidos(this.options);
-      const soma = alvos.length > 0 && alvos.every((t) => vence(tipos, foundry.utils.fromUuidSync(t.actorId)));
-      if (soma) lista.push({ label: NOME, value: BONUS });
-      formula.roll.options.tgCiclo = { tipos, somado: soma ? BONUS : 0 };
+      const ciclo = formula?.roll ? contar(this.options) : null;
+      if (ciclo?.somado) lista.push({ label: NOME, value: BONUS });
+      if (ciclo) formula.roll.options.tgCiclo = ciclo;
     } catch (e) {
       console.error(`${MOD} | ciclo na rolagem`, e);
     }
     return lista;
   };
+}
+
+/** Da 2.14 em diante, quem monta a conta do dano é o contexto da ação. A janela do dano também passa por aqui. */
+function somarNoContexto(contexto) {
+  const calcular = contexto.calculateDamage;
+  contexto.calculateDamage = function (...args) {
+    const dano = calcular.apply(this, args);
+    try {
+      const ciclo = dano?.main ? contar(this) : null;
+      if (ciclo?.somado) {
+        const { OperatorTerm, NumericTerm } = foundry.dice.terms;
+        dano.main.terms.push(new OperatorTerm({ operator: '+' }), new NumericTerm({ number: BONUS }));
+        dano.main.resetFormula();
+        dano.main.options.breakdown?.push({ label: NOME, value: BONUS });
+      }
+      if (ciclo) dano.main.options.tgCiclo = ciclo;
+    } catch (e) {
+      console.error(`${MOD} | ciclo na rolagem`, e);
+    }
+    return dano;
+  };
+}
+
+export function prepararCiclo() {
+  game.settings.register(MOD, 'cicloMais2', { scope: 'world', config: false, type: Boolean, default: false });
+
+  const contexto = game.system.api.data.actions.MoveContext?.prototype;
+  const rolagem = CONFIG.Dice.daggerheart.DamageRoll.prototype;
+  if (contexto?.calculateDamage) somarNoContexto(contexto);
+  else if (rolagem.getRollBonuses) somarNaRolagem(rolagem);
+  else console.warn(`${MOD} | esta versão do Daggerheart mudou a rolagem de dano: o +${BONUS} do ciclo entra só ao aplicar`);
 
   const { prototype: ator } = CONFIG.Actor.documentClass;
   const sofrer = ator.takeDamage;
-  ator.takeDamage = function (dano, ...resto) {
-    const ciclo = dano?.main?.options?.tgCiclo;
-    if (ciclo) {
-      const deve = vence(ciclo.tipos, this) ? BONUS : 0;
-      const falta = deve - ciclo.somado;
-      if (falta) {
-        const { total, options } = dano.main;
-        dano = { main: { total: Math.max(0, total + falta), options }, resources: dano.resources };
-        if (falta > 0) ui.notifications.info(`${NOME}: +${BONUS} de dano em ${this.name}.`);
-      }
+  ator.takeDamage = async function (dano, opcoes, ...resto) {
+    try {
+      dano = await acertar(this, dano, opcoes);
+    } catch (e) {
+      console.error(`${MOD} | ciclo ao aplicar`, e);
     }
-    return sofrer.call(this, dano, ...resto);
+    return sofrer.call(this, dano, opcoes, ...resto);
   };
+}
+
+/** Na hora de aplicar, cada alvo recebe o que deve, seja lá o que a rolagem tenha somado para todos. */
+async function acertar(alvo, dano, opcoes) {
+  if (!dano?.main) return dano;
+  const { total, options } = dano.main;
+  let ciclo = options?.tgCiclo;
+  if (!ciclo && opcoes?.actionUuid) {
+    // a rolagem não passou por nós: pergunta à própria ação
+    const action = await fromUuid(opcoes.actionUuid);
+    ciclo = { tipos: tiposDoAtaque({ actor: action?.actor, item: action?.item, action }), somado: 0 };
+  }
+  const falta = ciclo ? (vence(ciclo.tipos, alvo) ? BONUS : 0) - ciclo.somado : 0;
+  if (!falta) return dano;
+  if (falta > 0) ui.notifications.info(`${NOME}: +${BONUS} de dano em ${alvo.name}.`);
+  return { main: { total: Math.max(0, total + falta), options }, resources: dano.resources };
 }
 
 /** Uma vez por mundo: tira o botão da regra antiga das fichas prontas e marca o tipo dos adversários que já estavam lá. */

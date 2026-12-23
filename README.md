@@ -2,7 +2,7 @@
 
 Módulo do Foundry VTT com o homebrew de Tokyo Ghoul para o sistema [Daggerheart](https://github.com/Foundryborne/daggerheart), em português.
 
-Feito e testado no **Foundry 14.371** com o **Daggerheart 2.13.6**.
+Feito e testado no **Foundry 14.371** com o **Daggerheart 2.14.1**.
 
 ## Instalar
 

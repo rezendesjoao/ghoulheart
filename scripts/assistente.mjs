@@ -7,7 +7,7 @@
  *  - escolhida a classe, a Pele de Ghoul já entra como armadura;
  *  - o Atributo do Kagune é fixo, então a subclasse que o guarda entra sozinha e o quadro dela some.
  */
-import { PREFIXO, cfg, indicePersonagem } from './comum.mjs';
+import { MOD, PREFIXO, cfg, indicePersonagem } from './comum.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 
 // Na subida de nível e nos botões da ficha, só estas escolhas são filtradas. No assistente, tudo.
@@ -28,15 +28,57 @@ export function permitido(item) {
   return item.type === 'domainCard' && enderecos.some((u) => /^Compendium\.daggerheart(-core)?\./.test(u ?? ''));
 }
 
-/** Cada classe Kagune tem uma subclasse só: não há o que escolher. */
-async function porSubclasse(app) {
-  const { class: classe, subclass } = app.setup;
-  if (!nosso(classe?.uuid) || subclass?.uuid) return false;
-  const unica = (await classe.system.fetchSubclasses()).find((s) => nosso(s.uuid));
-  if (!unica || app.setup.class !== classe) return false;
-  app.setup.subclass = unica;
+/** Até a 2.13 o assistente guarda as escolhas na memória. Da 2.14 em diante, guarda no personagem e relê a cada desenho. */
+function gravar(app) {
+  if (typeof app.save === 'function') return app.save();
   app.setup.visibility = app.getUpdateVisibility();
-  return true;
+  return app.render();
+}
+
+/** A classe Kagune escolhida, enquanto ainda falta algo que entra junto com ela. */
+function incompleta(app) {
+  const uuid = app.setup.class?.uuid;
+  return nosso(uuid) && !(app.setup.subclass?.uuid && app.equipment.armor?.uuid) ? uuid : null;
+}
+
+async function preencher(app, uuid) {
+  const indice = await indicePersonagem();
+  const classe = indice.find((e) => e.uuid === uuid)?.marcas.classe;
+  const [subclasse, pele] = await Promise.all([
+    indice.find((e) => e.type === 'subclass' && e.marcas.classe === classe),
+    indice.find((e) => e.type === 'armor' && e.marcas.patamar === 1 && e.marcas.classes?.includes(classe)),
+  ].map((e) => (e ? fromUuid(e.uuid) : null)));
+  // a pessoa pode ter trocado de classe enquanto isto carregava
+  if (!subclasse || app.setup.class?.uuid !== uuid) return;
+  if (!app.setup.subclass?.uuid) app.setup.subclass = subclasse;
+  if (pele) app.equipment.armor = pele;
+  await gravar(app);
+}
+
+const ocupado = new WeakSet();
+const semJeito = new WeakMap();
+
+/**
+ * Cada classe Kagune tem uma subclasse só, que guarda o Atributo do Kagune, e a Pele de Ghoul faz o papel de armadura.
+ * As duas entram sozinhas sempre que faltam: ao soltar a classe e também ao reabrir uma criação que parou no meio.
+ */
+async function completar(app) {
+  // gravar desenha de novo e volta aqui no meio do trabalho: quem confere o resultado é o laço
+  if (ocupado.has(app)) return;
+  ocupado.add(app);
+  try {
+    let classe = null;
+    let vezes = 0;
+    for (let uuid = incompleta(app); uuid && semJeito.get(app) !== uuid; uuid = incompleta(app)) {
+      // trocou de classe no meio: recomeça a conta. A mesma classe três vezes sem colar: para, em vez de gravar para sempre
+      vezes = uuid === classe ? vezes + 1 : 1;
+      classe = uuid;
+      if (vezes > 3) semJeito.set(app, uuid);
+      else await preencher(app, uuid);
+    }
+  } finally {
+    ocupado.delete(app);
+  }
 }
 
 export function prepararAssistente() {
@@ -68,21 +110,15 @@ export function prepararAssistente() {
       ui.notifications.warn('Esta opção não faz parte de Tokyo Ghoul × Daggerheart. Escolha uma da lista do assistente.');
       return;
     }
-    const antes = this.setup.class?.uuid;
     await soltar.call(this, event);
-    const classe = this.setup.class;
-    if (await porSubclasse(this)) this.render();
-    if (classe?.uuid !== antes && nosso(classe?.uuid)) {
-      const pele = await fromUuid(classe.system.characterGuide.suggestedArmor);
-      if (pele) this.equipment.armor = pele;
-      this.render();
-    }
   };
 
   const desenhar = CharacterCreation.prototype._onRender;
   CharacterCreation.prototype._onRender = async function (contexto, opcoes) {
     await desenhar.call(this, contexto, opcoes);
     enfeitar(this);
+    // sem esperar: completar pede um desenho novo, que só começa quando este acaba
+    completar(this).catch((e) => console.error(`${MOD} | assistente`, e));
   };
 
   const terminar = acoes.finish;
