@@ -9,9 +9,17 @@ const TEMAS = ['themed', 'theme-light', 'theme-dark'];
 const janelaDoSistema = (el) => el instanceof HTMLElement && tem(el, 'daggerheart') && tem(el, 'dh-style')
   && tem(el, 'sheet', 'dialog', 'setting') && !tem(el, 'sidebar-tab');
 
+/** PV, PF e PA mostram uma casa por ponto. Com mais de 12 as casas não caberiam, e a tira vira uma barra só. */
+function contarCasas(el) {
+  for (const barra of el.querySelectorAll('.status-value > progress.progress-bar')) {
+    barra.style.setProperty('--tg-casas', barra.max >= 1 && barra.max <= 12 ? barra.max : 1);
+  }
+}
+
 function vestir(app) {
   const el = app.element;
   if (!janelaDoSistema(el)) return;
+  contarCasas(el);
   const modo = cfg('visual');
   const sim = modo === 'janelas' || (modo === 'ficha' && tem(el, 'sheet') && tem(el, 'character'));
   if (sim === tem(el, 'tg-manga')) return;

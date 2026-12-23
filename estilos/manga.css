@@ -224,15 +224,73 @@
   content: ""; position: absolute; inset: auto 0 0; height: 110px; pointer-events: none;
   background: url("../assets/tinta/reticula.png") left bottom / 7px 110px repeat-x;
 }
-/* o número inverte onde a tinta da barra passa por baixo dele; o seletor vai pelo conteúdo, porque o quadro em volta
-   se chama .status-bar até a 2.13 do sistema e .status-section da 2.14 em diante */
-.application.tg-manga .status-value > progress.progress-bar { background: #fff; border: 2px solid #fff; border-radius: 0; outline: 2px solid var(--tg-nanquim); }
-.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-bar { background: #fff; border-radius: 0; }
-.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-value { background: var(--tg-nanquim); border-radius: 0; }
-.application.tg-manga .status-value > progress.progress-bar::-moz-progress-bar { background: var(--tg-nanquim); border-radius: 0; }
-.application.tg-manga .status-value:has(> progress) { border-radius: 0; }
-.application.tg-manga .status-value:has(> progress) > :not(progress) { background: none; border: 0; outline: 0; color: #fff; font-weight: 700; mix-blend-mode: difference; }
 .application.tg-manga :is(.status-number .status-value, .threshold-section) { border-width: 2px; border-radius: 0; }
+
+/*
+ * PV, PF e PA: o número inteiro em cima e, embaixo, uma casa por ponto, que enche de tinta quando é marcado.
+ * O seletor vai pelo conteúdo, porque o quadro em volta se chama .status-bar até a 2.13 do sistema e .status-section da
+ * 2.14 em diante. scripts/visual.mjs conta as casas em --tg-casas; sem a conta, a tira vira uma barra só.
+ */
+.application.tg-manga .status-value:has(> progress.progress-bar) {
+  --traco: var(--tg-nanquim);
+  --fundo: var(--tg-quadro);
+  --numero: 25px;
+  --alto: 8px;
+  --lado: 8px;
+  --fio: 1.5px;
+  --vao: 3px;
+  box-sizing: border-box; align-items: baseline; justify-content: center; gap: 2px; height: 48px; padding: 3px 0 0; overflow: visible;
+  background: var(--fundo); border: 2px solid var(--traco); border-radius: 0; outline: 2px solid var(--fundo);
+  color: var(--traco); line-height: 1;
+}
+.application.tg-manga .status-value:has(> progress.progress-bar) > :not(progress) { width: auto; color: inherit; font: 700 15px/1 'Montserrat', sans-serif; }
+.application.tg-manga .status-value:has(> progress.progress-bar) > .bar-label { min-width: calc(var(--numero) * 1.3); text-align: left; }
+.application.tg-manga .status-value:has(> progress.progress-bar) > input.bar-input[type="number"] {
+  appearance: textfield; width: calc(var(--numero) * 1.3); height: calc(var(--numero) + 1px); padding: 0; background: none; backdrop-filter: none;
+  border: 0; border-radius: 0; outline: 0; box-shadow: none; color: inherit; font: 400 var(--numero)/1 'Reggae One', 'Montserrat', sans-serif; text-align: right;
+}
+.application.tg-manga .status-value:has(> progress.progress-bar) > input.bar-input[type="number"]:not(:disabled) { cursor: text; }
+.application.tg-manga .status-value:has(> progress.progress-bar) > input.bar-input[type="number"]:focus { background: color-mix(in srgb, var(--traco) 14%, transparent); }
+.application.tg-manga .status-value > progress.progress-bar {
+  --casa: calc(100% / var(--tg-casas, 1));
+  --cheio: calc(var(--casa) - var(--vao));
+  position: absolute; inset: auto auto 5px var(--lado); width: calc(100% - var(--lado) * 2 + var(--vao)); height: var(--alto);
+  appearance: none; border: 0; border-radius: 0; outline: 0;
+  background:
+    linear-gradient(var(--traco) 0 0) top / 100% var(--fio) no-repeat,
+    linear-gradient(var(--traco) 0 0) bottom / 100% var(--fio) no-repeat,
+    repeating-linear-gradient(90deg, var(--traco) 0 var(--fio), transparent var(--fio) calc(var(--cheio) - var(--fio)), var(--traco) calc(var(--cheio) - var(--fio)) var(--cheio), transparent var(--cheio) var(--casa));
+  mask: repeating-linear-gradient(90deg, #000 0 var(--cheio), transparent var(--cheio) var(--casa));
+  clip-path: inset(0 var(--vao) 0 0);
+}
+.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-bar { background: none; border-radius: 0; }
+.application.tg-manga .status-value > progress.progress-bar::-webkit-progress-value { background: var(--traco); border-radius: 0; }
+.application.tg-manga .status-value > progress.progress-bar::-moz-progress-bar { background: var(--traco); border-radius: 0; }
+/* ficha ainda sem classe: não há casas, e o número fica no meio */
+.application.tg-manga .status-value > progress.progress-bar[max="0"] { display: none; }
+.application.tg-manga .status-value:has(> progress.progress-bar[max="0"]) { flex-wrap: wrap; align-content: center; padding: 0; }
+
+.application.tg-manga .companion-header-sheet .status-value:has(> progress.progress-bar) { --numero: 21px; --alto: 6px; height: 40px; padding-top: 2px; outline: 0; }
+
+/* a linha de Evasão, PA e Proficiência: mesma altura e mesma letra, em nanquim */
+.application.tg-manga :is(.character-sidebar-sheet, .adversary-sidebar-sheet) .status-number .status-value { height: 38px; font: 400 20px/1 'Reggae One', 'Montserrat', sans-serif; }
+.application.tg-manga :is(.character-sidebar-sheet, .adversary-sidebar-sheet) .status-number .status-value > p { font: inherit; }
+/* nesta letra o sinal de mais parece estrela, e o traço, uma seta: o bônus do adversário e o PA sem armadura usam a outra */
+.application.tg-manga :is(.adversary-sidebar-sheet .status-number, .character-sidebar-sheet .armor-slots) .status-value > p { font: 700 18px/1 'Montserrat', sans-serif; }
+.application.tg-manga .character-sidebar-sheet .armor-slots .status-value:has(> progress.progress-bar) {
+  --traco: #fff;
+  --fundo: var(--tg-nanquim);
+  --numero: 20px;
+  --alto: 6px;
+  --fio: 1px;
+  height: 38px; padding-top: 2px; border-bottom: 0; outline: 0;
+}
+.application.tg-manga .character-sidebar-sheet .armor-slots .status-value > :is(.bar-label, .bar-input + span) { font-size: 13px; }
+
+/* quem liga as casas do próprio sistema, nas opções de aparência */
+.application.tg-manga .slot-section .slot-bar { background: var(--tg-quadro); border: 2px solid var(--tg-nanquim); border-radius: 0; outline: 2px solid var(--tg-quadro); }
+.application.tg-manga .slot-section .slot-bar .slot:not(:has(i)) { border: 1.5px solid var(--tg-nanquim); border-radius: 0; }
+.application.tg-manga .slot-section .slot-label { border-radius: 0; }
 
 /* ---------- ficha do módulo Daggerheart Sleek UI, para quem usa ---------- */
 .application.daggerheart.tg-manga {
