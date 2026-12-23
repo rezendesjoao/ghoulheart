@@ -20,7 +20,7 @@ Tudo fica na pasta **Ghoulheart** da aba de compêndios.
 
 | Compêndio | Quem vê | O que tem |
 |---|---|---|
-| Personagem | Todos | 4 classes Kagune, 156 Fundações, Especializações e Maestrias, o Ghoul e 7 variantes, Meio-Humano, 9 comunidades, 39 cartas do domínio Kagune, Pele de Ghoul |
+| Personagem | Todos | 4 classes Kagune, 156 Fundações, Especializações e Maestrias, o Ghoul e 7 variantes, Meio-Humano, 25 comunidades, 39 cartas do domínio Kagune, Pele de Ghoul |
 | Itens e Peças Únicas | Todos | 17 consumíveis e 10 peças únicas |
 | Quinques e Arsenal | Mestre | 15 Quinques, 9 truques de oficina e o arsenal da Comissão |
 | Adversários | Mestre | 39 adversários, do recruta ao Colosso do Subsolo |
@@ -34,7 +34,7 @@ Use o assistente do próprio sistema: o botão **Criar personagem**, no alto de 
 
 - as classes **Ukaku, Koukaku, Rinkaku e Bikaku**, cada uma com o seu Atributo do Kagune fixo (Agilidade, Força, Instinto e Acuidade). Não há subclasse para escolher;
 - o **Ghoul** e suas 7 variantes;
-- as **9 comunidades** da cidade;
+- as **25 comunidades** da cidade, do barista ao preso, cobrindo a origem de todo mundo da história;
 - as cartas do domínio **Kagune** e do outro domínio da classe (Graça, Valor, Lâmina ou Falange, que são as oficiais do sistema).
 
 A Pele de Ghoul já entra como armadura. Ao terminar, abre a janela **Escolhas do Kagune**, para as Fundações. Ela sabe quantas a sua variante dá.

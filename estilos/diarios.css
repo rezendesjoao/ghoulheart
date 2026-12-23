@@ -344,6 +344,8 @@
 .tg-codex .faction h4{margin:0 0 4px;font-size:1.12rem}
 .tg-codex .faction .pos{display:block;margin-bottom:8px;font-family:var(--rotulo);font-size:.78rem;color:var(--cinza)}
 .tg-codex .faction .desc{display:block;font-size:.95rem;line-height:1.52;color:var(--nanquim)}
+.tg-codex .faction .desc p{margin:0 0 .6em;font-size:inherit;line-height:inherit}
+.tg-codex .faction .desc p:last-child{margin-bottom:0}
 
 /* ---------- AVALIAÇÃO DE AMEAÇA: de papel a nanquim ---------- */
 .tg-codex .threat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
