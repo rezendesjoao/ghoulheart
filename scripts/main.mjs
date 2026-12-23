@@ -9,6 +9,7 @@ import { prepararDinheiro, umaMoedaSo } from './dinheiro.mjs';
 import { EscolhasDoKagune } from './escolhas.mjs';
 import { atualizarPele, prepararFicha } from './ficha.mjs';
 import { nomeNoMundo, prepararNome } from './ghoulheart.mjs';
+import { iconesNasFichas, prepararIcones } from './icones.mjs';
 import { prepararInterface } from './interface.mjs';
 import { prepararMarcadores } from './marcadores.mjs';
 import { nomesNasFichas, prepararNomes } from './nomes.mjs';
@@ -54,6 +55,7 @@ Hooks.once('init', () => {
   prepararDescanso();
   prepararCiclo();
   prepararNomes();
+  prepararIcones();
   prepararNome();
   game.modules.get(MOD).api = { EscolhasDoKagune, atualizarPele, importarDiarios };
 });
@@ -69,6 +71,7 @@ Hooks.once('ready', async () => {
   await nomesDoDescanso();
   await cicloNasFichas();
   await nomesNasFichas();
+  await iconesNasFichas();
   await nomeNoMundo();
   await boasVindas();
 });

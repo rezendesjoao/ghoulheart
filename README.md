@@ -63,6 +63,19 @@ As fichas, as janelas do sistema, os diários, o chat e a interface do Foundry f
 
 As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiais. Cartas que já estavam em fichas trocam o ícone antigo sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está.
 
+### Ícones
+
+Cada habilidade, ancestralidade, comunidade e classe tem um ícone próprio, a tinta. São 272 desenhos, e o fundo diz o que a peça é:
+
+| Fundo | O que é |
+|---|---|
+| Preto | Habilidade de classe, de ancestralidade ou de comunidade, Fundação e Pele de Ghoul |
+| Branco, com linhas de velocidade | Especialização e item da classe |
+| Preto, com explosão | Maestria |
+| Retícula | Classe, subclasse, ancestralidade e comunidade |
+
+As fichas que já existiam trocam os ícones sozinhas, uma vez, quando o mestre entra no mundo. Imagem que você mesmo escolheu fica como está. Itens, Quinques, adversários e ambientes usam as imagens do Foundry.
+
 ### O chat
 
 Cada mensagem é um quadro. A rolagem mostra o número, se saiu com Esperança ou com Medo e os dados; um clique nela abre a fórmula. Com Medo, o quadro fica preto. No crítico, saem as linhas de foco. A descrição das habilidades e o texto das cartas começam recolhidos, e também abrem com um clique.
@@ -107,5 +120,7 @@ A janela também fica no menu do alto da ficha.
 - **Kakuja, Quimera e mutações** estão só nos diários.
 
 ## Aviso
+
+Os ícones das habilidades são desenhos originais, gerados por inteligência artificial (ChatGPT).
 
 Conteúdo de fã, gratuito e não oficial. Tokyo Ghoul é de Sui Ishida e da Shueisha. Daggerheart é da Darrington Press. Este módulo não é afiliado a nenhum deles nem endossado por eles.

@@ -98,6 +98,8 @@
 /* o sistema desfoca o que fica atrás de campos e janelas, e isso alisa a retícula */
 .application.tg-manga * { backdrop-filter: none; }
 .application.tg-manga :is(img:not([src$=".svg"]), video) { filter: grayscale(1) contrast(1.25); }
+/* os ícones das habilidades já nascem em tinta e com a moldura do quadro, que o canto arredondado do sistema cortava */
+.application.tg-manga img[src*="tokyo-ghoul-dh/assets/icones/"] { filter: none; border-radius: 0 !important; }
 /* na rolagem, o dado de Esperança sai claro e o de Medo, preto */
 .application.tg-manga img[src*="/icons/dice/"] { filter: grayscale(1) contrast(1.35); }
 .application.tg-manga .window-header button { background: var(--tg-quadro); color: var(--tg-nanquim); }
