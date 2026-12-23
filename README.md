@@ -65,7 +65,7 @@ As 39 cartas do domínio Kagune usam a mesma arte, no padrão das cartas oficiai
 
 ### Ícones
 
-Cada habilidade, ancestralidade, comunidade e classe tem um ícone próprio, a tinta. São 272 desenhos, e o fundo diz o que a peça é:
+Cada habilidade, ancestralidade, comunidade e classe tem um ícone próprio, em traço limpo de mangá. São 272 desenhos, e o fundo diz o que a peça é:
 
 | Fundo | O que é |
 |---|---|
